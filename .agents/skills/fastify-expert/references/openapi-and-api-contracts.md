@@ -1,6 +1,6 @@
 # OpenAPI, API contracts and documentation
 
-When API documentation is part of the project contract, use the existing generator and document UI. @fastify/swagger supports dynamic generation from routes and static specifications; dynamic registration must occur before routes in a scope that sees them. Wait for ready before reading the generated document. @fastify/swagger-ui and @scalar/fastify-api-reference are UI options, not mandatory dependencies or substitutes for the generator. Inspect exact version compatibility, documented integration/transform and UI assets; obey local/offline asset or CSP policy when declared. Do not expose a UI publicly merely because the package is installed.
+When API documentation is part of the project contract, use the existing generator and document UI. @fastify/swagger supports dynamic generation from routes and static specifications; dynamic registration must occur before routes in a scope that sees them. Wait for ready before reading the generated document. @fastify/swagger-ui and @scalar/fastify-api-reference are UI options, not mandatory dependencies or substitutes for the generator. Inspect exact version compatibility, documented integration/transform and UI assets; obey local/offline asset or CSP policy when declared. Do not expose a UI publicly merely because the package is installed. Scalar's current plugin is ESM; verify import interoperability in CommonJS projects. It may register its own OpenAPI JSON/YAML endpoints and supports route hooks in documented versions. Protect or disable both document and UI endpoints as required; verify the actual routes rather than assuming UI authentication protects the spec.
 
 ## Contract and schema review
 
@@ -31,4 +31,4 @@ export async function assertItemsDocumentation(app: FastifyInstance) {
 
 The test caller owns app.close(); verify generator typings and document shape for the installed version. A route's presence alone does not establish contract correctness.
 
-Sources: [@fastify/swagger](https://github.com/fastify/fastify-swagger), [@fastify/swagger-ui](https://github.com/fastify/fastify-swagger-ui), [Scalar Fastify integration](https://guides.scalar.com/scalar/scalar-api-references/integrations/fastify), [OpenAPI](https://spec.openapis.org/oas/latest.html).
+Sources: [@fastify/swagger](https://github.com/fastify/fastify-swagger), [@fastify/swagger-ui](https://github.com/fastify/fastify-swagger-ui), [Scalar Fastify integration](https://scalar.com/products/api-references/integrations/fastify), [OpenAPI](https://spec.openapis.org/oas/latest.html).

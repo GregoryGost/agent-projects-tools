@@ -5,7 +5,7 @@
 | Phase | Appropriate work and limits |
 | --- | --- |
 | onRequest | Early policy/identity based on headers or connection; parsed body is unavailable. |
-| preParsing | Transform incoming stream only when needed; maintain size/length accounting and propagate stream errors. |
+| preParsing | Transform incoming stream only when needed; preserve size/length accounting (including receivedEncodedLength on replacement streams where required by the installed API) and propagate stream errors. |
 | preValidation | Normalize parsed input deliberately before schema checks; do not assume validated types yet. |
 | preHandler | Async business or resource-level checks requiring validated input; stop after a denied response. |
 | handler | Translate HTTP to domain operations and return/send one response. |
@@ -40,10 +40,14 @@ export const requestContextPlugin: FastifyPluginAsync = async (app) => {
   app.addHook('onRequest', async (request) => {
     request.requestContext = { labels: [] }
   })
+  // Routes registered here (or in descendant plugins) see this decorator and hook.
+  app.get('/context', async (request) => ({
+    labelCount: request.requestContext?.labels.length ?? 0
+  }))
 }
 ```
 
-The augmentation is global at compile time but the decorator is scoped at runtime. Register the plugin in the context whose routes use it; do not assume a sibling can see the value, and narrow null/missing cases where relevant. A separate scoped wrapper with explicit shared visibility may be appropriate. Use normal functions when relying on Fastify's this binding (arrow functions capture lexical this). Async instance decorations should be initialized in an awaited plugin, not passed as an unready promise accidentally.
+The augmentation is global at compile time but the decorator is scoped at runtime. Register request-context setup and consuming routes inside the same encapsulated plugin or its descendants, as illustrated. A plain register of the setup plugin followed by register of a sibling route plugin does not share the decorator/hook. If a capability really must be shared, install it in the parent scope (or intentionally use fastify-plugin) before registering consumers. Narrow null/missing cases where relevant. The example's route only illustrates visibility, not a required endpoint. Use normal functions when relying on Fastify's this binding (arrow functions capture lexical this). Async instance decorations should be initialized in an awaited plugin, not passed as an unready promise accidentally.
 
 ## Review and tests
 

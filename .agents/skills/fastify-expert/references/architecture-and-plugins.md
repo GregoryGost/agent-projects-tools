@@ -58,6 +58,10 @@ export function buildApp(findItem: ItemRoutesOptions['findItem']) {
 
 This example does not dictate public auth, config, logging or folder policy. Apply those project contracts when building a real endpoint. Use plugin options for local dependencies or shared decorators when multiple scopes legitimately need a common resource. Avoid service locator lookups on every request.
 
+## Authoring reusable or published plugins
+
+For reusable packages (when publishing/packaging is in scope), follow Fastify's official plugin quality guidance: a focused capability, documented options/decorators, errors and lifecycle, a runnable usage example, isolated tests, applicable compatibility tests and license/metadata. Declare the supported Fastify version range in plugin metadata when using fastify-plugin; check actual peer/runtime ranges, emitted ESM/CJS entrypoints, package exports and TypeScript declarations against consumers. Do not assume compatibility from a successful type-check. Use the existing lint/CI/packaging workflow and test installation of the packed artifact when that contract matters. These are package-level obligations, not a mandate to publish internal feature plugins or change their tooling.
+
 ## Registration review
 
 - Trace dependency provider, registration order, scope, plugin name and version; detect duplicate registration/resource creation.
@@ -66,4 +70,4 @@ This example does not dictate public auth, config, logging or folder policy. App
 - For existing @fastify/autoload, inspect directory mapping, file filter/extension (source vs build), dirNameRoutePrefix, autoHooks/cascadeHooks and plugin metadata; do not register the same modules manually and automatically. Verify build artifacts and route prefixes in the actual runtime.
 - Prefer native hooks/plugins over Express middleware adapters. If already selected, inspect compatibility, raw request/reply timing and scope; middleware is not automatically equivalent to Fastify hooks.
 
-Sources: [Plugins](https://fastify.dev/docs/latest/Reference/Plugins/), [Encapsulation](https://fastify.dev/docs/latest/Reference/Encapsulation/), [plugin guide](https://fastify.dev/docs/latest/Guides/Plugins-Guide/), [fastify-plugin](https://github.com/fastify/fastify-plugin), [autoload](https://github.com/fastify/fastify-autoload), [middleware](https://fastify.dev/docs/latest/Reference/Middleware/).
+Sources: [Plugins](https://fastify.dev/docs/latest/Reference/Plugins/), [Encapsulation](https://fastify.dev/docs/latest/Reference/Encapsulation/), [plugin guide](https://fastify.dev/docs/latest/Guides/Plugins-Guide/), [plugin quality guide](https://fastify.dev/docs/latest/Guides/Write-Plugin/), [fastify-plugin](https://github.com/fastify/fastify-plugin), [autoload](https://github.com/fastify/fastify-autoload), [middleware](https://fastify.dev/docs/latest/Reference/Middleware/).

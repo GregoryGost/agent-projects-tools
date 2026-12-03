@@ -6,6 +6,10 @@ This profile targets Fastify 5.x with TypeScript on Node.js. The v5 migration gu
 
 When sources disagree, prioritize the actual applicable version's supported API, project contract/security policy, and reproducible tests over blog posts, generated snippets or demo conventions. A deprecated or vulnerable deployment is a reported risk, not blanket permission to upgrade. Use the existing documentation workflow, including Context7 only when independently active and authorized.
 
+## Technical principles in practice
+
+Prefer public supported APIs, avoid monkeypatching internals/global prototypes, preserve HTTP/JSON Schema semantics, and minimize overhead without trading away correctness/security or maintainability. Keep plugin ergonomics and compatibility deliberate, and make changes testable. Follow the actual supported release and project style instead of adopting all conventions from framework internals.
+
 ## Fastify maintainers' guidance
 
 - [Technical Principles](https://fastify.dev/docs/latest/Reference/Principles/): low overhead, plugin architecture, ergonomics, standards, security and support.

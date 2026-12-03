@@ -30,7 +30,7 @@ The mutual Fastify rule/skill dependency is intentional. All materials must be i
 - Use typed request/reply boundaries and application-owned schemas. Validate raw input with the effective runtime validator; preserve type-provider inference across plugin contexts, and model response status/content types deliberately.
 - Choose one asynchronous completion style; use hooks at the correct phase, keep I/O out of initial schema validation and avoid mutable request state shared across requests.
 - Separate server construction from listen; compose the same application for runtime and tests. Assign ownership and cancellation to dependencies; use preClose/onClose appropriately.
-- Enforce resource-level authorization, trusted proxy boundaries, bounded payloads and safe error/log output. OpenAPI, CORS and response serialization are not authorization.
+- Enforce applicable resource-level authorization, trusted proxy boundaries, bounded payloads and safe error/log output; distinguish intentionally public routes from protected resources. Do not introduce identity infrastructure without a requirement. OpenAPI, CORS and response serialization are not authorization.
 - Prefer inject for route, schema, hooks, error and plugin tests; use real sockets for transport behavior. Verify release of owned resources even on failure. No universal dependency on a test runner, TypeBox, ORM, Redis, OpenAPI, observability or deployment tool.
 - Follow project policies and the request routing gate. New safeguards must address a verified failure/requirement; optional features and dependencies need authorization.
 
