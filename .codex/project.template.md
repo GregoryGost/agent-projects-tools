@@ -224,6 +224,7 @@ Selection examples:
 - `eslint-typescript`
 - `prettier-formatting`
 - `nodejs-service-e2e-testing`
+- `fastify`
 - `node-red-contrib`
 - `node-red-contrib-testing`
 - `vue3-typescript-vite`
@@ -272,7 +273,7 @@ List only additional rule files active in this project.
 - Language rules: `<csharp_core.md / typescript_core.md / typescript_jest_testing.md / none / other>`
 - Game/engine rules: `<unity_core.md / unity_editor.md / unity_testing.md / unity_cli.md / none>`
 - DCC/asset rules: `<blender_core.md / blender_modeling.md / blender_materials_texturing.md / blender_rigging_animation.md / blender_mcp.md / blender_unity.md / none>`
-- Framework rules: `<vue3_typescript_vite.md / vue_svg_graphics.md / vue_router.md / pinia.md / vueuse.md / none / other>`
+- Framework rules: `<fastify.md / vue3_typescript_vite.md / vue_svg_graphics.md / vue_router.md / pinia.md / vueuse.md / none / other>`
 - Node-RED rules: `<node_red_contrib.md / node_red_contrib_testing.md / none>`
 - Styling rules: `<css.md / css_animation.md / tailwind_css.md / scss_styling.md / none>`
 - Apple design guidance rule: `<apple_design.md / none>` (requires independently selected `apple-hig-design`)
@@ -295,7 +296,7 @@ List only reusable skills active in this project.
 - Formatting/linting skills: `<csharp-style / prettier-formatting / eslint-typescript / none>`
 - Game/engine skills: `<unity-core / unity-editor / unity-testing / unity-cli / none>`
 - DCC/asset skills: `<blender-core / blender-modeling / blender-materials-texturing / blender-rigging-animation / blender-mcp / blender-unity / none>`
-- Framework skills: `<vue3-typescript-vite-expert / vue-svg-graphics-expert / vue-router-expert / pinia-expert / vueuse-expert / none>`
+- Framework skills: `<fastify-expert / vue3-typescript-vite-expert / vue-svg-graphics-expert / vue-router-expert / pinia-expert / vueuse-expert / none>`
 - Node-RED skills: `<node-red-contrib-expert / node-red-contrib-testing / none>`
 - Styling skills: `<css-expert / css-animation-expert / tailwind-expert / scss-expert / none>`
 - Apple design guidance skill: `<apple-hig-design / none>`
@@ -1165,7 +1166,7 @@ Keep only when TypeScript or JavaScript is active.
 - TypeScript/JavaScript enabled: `<yes/no>`
 - Runtime: `<Node.js / browser / Deno / Bun / none / other>`
 - Package manager: `<npm / pnpm / yarn / none / other>`
-- Framework: `<Node-RED / Vue / Express / NestJS / none / other>`
+- Framework: `<Node-RED / Vue / Fastify / Express / NestJS / none / other>`
 - Build tool: `<Vite / Webpack / Rollup / tsc / none / other>`
 - TypeScript config paths: `<tsconfig paths / none>`
 
@@ -1181,6 +1182,38 @@ Keep only for non-browser Node.js services.
 - Real dependency policy for tests: `<Testcontainers / Docker Compose / local services / none / project-specific>`
 - Active Node.js service E2E rule: `<nodejs_service_e2e_testing.md / none>`
 - Active Node.js service E2E skill: `<nodejs-service-e2e-testing / none>`
+
+## TypeScript Fastify Profile
+
+Keep only for TypeScript-authored Fastify 5.x HTTP applications on Node.js. JavaScript-only applications, other major versions and framework-owned adapters such as NestJS require separate project-specific materials. Do not migrate versions, language or module format merely to activate this profile.
+
+The enabled specialized section names the exact Fastify pair and required TypeScript base pair. Select both pairs explicitly (or through the enabled section) and validate the full dependency closure; disabled, conflicting or missing required entries make activation invalid. A package mention alone is not activation. Node.js Service E2E and generic Jest profiles are independent optional overlays.
+
+- Fastify enabled: `<yes/no>`
+- Fastify major: `5.x`
+- Fastify resolved version and plugin compatibility sources: `<package.json / lockfile / runtime / project-specific>`
+- Node.js version and support evidence: `<engines + CI/runtime + LTS / project-specific>`
+- Runtime authoring language: `TypeScript`
+- Source extension: `<.ts / .mts / .cts per project>`
+- Execution strategy: `<tsc / tsx / native type stripping / project-specific>`
+- TypeScript configuration and version source: `<tsconfig paths + lockfile / project-specific>`
+- Module format: `<ESM / CommonJS / project-specific>`
+- Application composition root and server entrypoint: `<paths>`
+- Plugin registration strategy: `<manual / autoload / mixed / project-specific>`
+- Schema/validator/serializer strategy: `<JSON Schema / TypeBox / Zod / project-specific>`
+- Type provider: `<provider and version source / none>`
+- HTTP error and authorization policies: `<policy / not applicable for authorization only if justified>`
+- OpenAPI and docs exposure/validation: `<policy / none>`
+- Configuration and secret source policy: `<policy>`
+- Logging, redaction and request ID policy: `<policy>`
+- Proxy/trust and HTTP protocol policy: `<policy / no proxy>`
+- Request limits, receive/handler/upstream deadlines: `<policy>`
+- Startup/shutdown, cancellation and resource ownership: `<policy>`
+- HTTP testing strategy: `<inject / real HTTP / mixed>`
+- Test runner: `<node:test / Jest / Vitest / project-specific>`
+- Type-check, test and applicable build/contract commands: `<commands / unavailable with reason>`
+- Required TypeScript base rule/skill: `<typescript_core.md + typescript-core / none>`
+- Active Fastify rule/skill: `<fastify.md + fastify-expert / none>`
 
 ## TypeScript Node-RED Contrib Profile
 

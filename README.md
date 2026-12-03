@@ -88,7 +88,8 @@
 13. Для `jira-data-center` сохраните специализированный Jira Data Center profile: exact rule/skill pair, declared `8.22.x` или точную `8.22.z`, instance/environment и источники configuration. Runtime version проверяется через `/rest/api/2/serverInfo`; другая major/minor версия требует отдельных проверенных материалов.
 14. Для параметризуемой SVG-графики во Vue активируйте `vue3-typescript-vite`, профиль `vue-svg-graphics` и exact `vue_svg_graphics.md + vue-svg-graphics-expert` pair. CSS, CSS animation, Tailwind, UI validation и testing остаются отдельными опциональными overlays.
 15. Для custom/contrib nodes Node-RED используйте TypeScript-стандарт: одновременно активируйте `typescript-core`, `node-red-contrib`, exact `typescript_core.md + typescript-core` и `node_red_contrib.md + node-red-contrib-expert` pairs. Runtime source хранится в `.ts`, Node-RED загружает сгенерированный `.js`; project-owned postbuild или явно эквивалентный workflow собирает/валидирует Node-RED artifacts после компиляции, а канонический `.agents/skills/node-red-contrib-expert/scripts/node-red-postbuild.mjs` используется только как переносимый источник для проектной копии. Node-RED runtime/component tests подключаются отдельным `node-red-contrib-testing` profile, а Jest/browser/separate-process E2E остаются независимыми overlays.
-16. Для Blender 5.2 используйте профильные пары `blender-core`, `blender-modeling`, `blender-materials-texturing`, `blender-rigging-animation`, `blender-mcp` и `blender-unity` только по фактической области задачи. `blender-core` является базой предметных Blender-профилей; официальный `blender-mcp` остаётся независимым automation overlay, а `blender-unity` задаёт Blender-side контракт подготовки ассетов для Unity без переноса Unity-owned importer/runtime state в Blender.
+16. Для TypeScript Fastify 5.x активируйте профиль `fastify` с точными парами `fastify.md + fastify-expert` и `typescript_core.md + typescript-core`. Зафиксируйте подтверждённый runtime, версии плагинов, composition, HTTP/schema/lifecycle и testing policies; JavaScript-only не поддерживается этим профилем.
+17. Для Blender 5.2 используйте профильные пары `blender-core`, `blender-modeling`, `blender-materials-texturing`, `blender-rigging-animation`, `blender-mcp` и `blender-unity` только по фактической области задачи. `blender-core` является базой предметных Blender-профилей; официальный `blender-mcp` остаётся независимым automation overlay, а `blender-unity` задаёт Blender-side контракт подготовки ассетов для Unity без переноса Unity-owned importer/runtime state в Blender.
 
 `CODEX_PROJECT.md` описывает возможности проекта, активные материалы и project-specific policy, но сам по себе не разрешает side effects. Максимальная область разрешённых действий определяется текущим сообщением пользователя через `request_routing.md`; активные rules/skills могут только сузить эту область, но не расширить её. Перед mutation каждое планируемое действие должно удовлетворять и request-routing gate, и всем применимым активным материалам.
 
@@ -208,6 +209,7 @@ max_concurrent_threads_per_session = 4
 | Python backend | `python-fastapi-expert`, `python-cashews-cache`, `python-sqlalchemy-core`, `python-sqlalchemy-sqlite`, `python-sqlalchemy-mysql`, `python-httpx-client`, `python-backend-security` |
 | Python distributed cache | `python_nats_kv_cache.md`, `python-nats-kv-cache` для NATS JetStream Key/Value |
 | TypeScript и Node.js | `typescript-core`, `typescript-jest-testing`, `eslint-typescript`, `prettier-formatting`, `nodejs-service-e2e-testing` |
+| TypeScript Fastify 5.x | `fastify.md + fastify-expert` поверх обязательной пары `typescript_core.md + typescript-core`: plugins, HTTP contracts, schemas, security, lifecycle и framework tests |
 | TypeScript Node-RED contrib и runtime testing | `node_red_contrib.md`, `node-red-contrib-expert`, canonical `node-red-postbuild.mjs`, `node_red_contrib_testing.md`, `node-red-contrib-testing` поверх обязательного `typescript-core` |
 | Vue 3 + TypeScript + Vite | `vue3-typescript-vite-expert`, `vue-svg-graphics-expert`, `vue-router-expert`, `pinia-expert`, `vueuse-expert` |
 | Vue testing и browser E2E | `vitest-vue-testing`, `vue-router-testing`, `pinia-testing`, `vueuse-testing`, `vue-playwright-e2e-testing` |
@@ -288,6 +290,16 @@ Hard dependencies существуют между repository materials, а Blend
 Предметные Blender-профили не требуют друг друга без необходимости. Например, modeling-only задача может активировать `blender-core + blender-modeling`, а material/bake задача — `blender-core + blender-materials-texturing`. `blender-mcp` добавляется только когда агент действительно управляет Blender через официальный MCP.
 
 Unity-specific данные остаются на своей стороне границы: Blender отвечает за source authoring/export preparation, Unity — за ModelImporter/TextureImporter, runtime Materials/Shaders, Avatar/AnimationClip settings, Prefabs, colliders и `LODGroup`.
+
+## Профиль TypeScript Fastify 5.x
+
+Пакет `fastify.md + fastify-expert` предназначен для TypeScript-authored HTTP API/сервисов Fastify 5.x на Node.js. JavaScript-only, другие major-версии и framework-owned adapters (например, NestJS) не входят в переносимый профиль; миграция не выполняется автоматически.
+
+- Выберите `fastify` и `typescript-core` в Active Stack Profiles либо активируйте exact rule/skill pairs в соответствующих списках или включённом TypeScript Fastify Profile. Обе пары обязательны; `material_dependencies.md` проверяет полное замыкание. Наличие пакета, файла или упоминания технологии не активирует профиль.
+- Зафиксируйте фактические версии Fastify, Node.js, TypeScript, плагинов, module format, runtime/build и команды в CODEX_PROJECT.md. Fastify v5 изначально требует Node.js 20+, но поддерживаемость выбранного runtime и API проверяется по конкретной версии и LTS; не навязывайте обновление.
+- Используйте plugin-first composition, encapsulation, типизированные границы, runtime schemas, безопасную сериализацию, scope-aware hooks, явное управление ресурсами и проверяемые HTTP/OpenAPI contracts. TypeScript и корректная runtime validation дополняют друг друга.
+- TypeBox, Swagger/Scalar, ORM, Redis, rate-limit storage, observability, autoload, CLI и build/test runner не являются обязательными runtime-зависимостями профиля; используйте выбранные проектом средства. Jest, E2E, ESLint, Prettier и code-comment quality — независимые overlays.
+- Framework-specific тесты используют `fastify.inject()` или реальную сеть по проверяемому поведению; teardown освобождает только ресурсы текущего приложения/теста. Примеры, антипаттерны, checklist, официальные источники и оценка upstream-навыка находятся в `.agents/skills/fastify-expert/references/`.
 
 ## Профиль TypeScript Node-RED contrib
 

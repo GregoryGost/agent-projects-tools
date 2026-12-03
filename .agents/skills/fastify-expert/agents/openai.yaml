@@ -1,0 +1,4 @@
+interface:
+  display_name: "TypeScript Fastify Expert"
+  short_description: "Fastify 5.x HTTP APIs, plugins, contracts and lifecycle"
+  default_prompt: "Use $fastify-expert with $typescript-core and the active Fastify and TypeScript rules for version-aware implementation, testing and review."
