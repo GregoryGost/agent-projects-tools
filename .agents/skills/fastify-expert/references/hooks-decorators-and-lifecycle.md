@@ -31,7 +31,7 @@ interface RequestContext {
 
 declare module 'fastify' {
   interface FastifyRequest {
-    requestContext: RequestContext | null
+    requestContext?: RequestContext | null
   }
 }
 
@@ -41,13 +41,26 @@ export const requestContextPlugin: FastifyPluginAsync = async (app) => {
     request.requestContext = { labels: [] }
   })
   // Routes registered here (or in descendant plugins) see this decorator and hook.
-  app.get('/context', async (request) => ({
-    labelCount: request.requestContext?.labels.length ?? 0
-  }))
+  app.get('/context', {
+    schema: {
+      response: {
+        200: {
+          type: 'object',
+          required: ['labelCount'],
+          properties: { labelCount: { type: 'integer', minimum: 0 } }
+        }
+      }
+    }
+  }, async (request) => {
+    if (!request.requestContext) {
+      throw new Error('Request context was not initialized')
+    }
+    return { labelCount: request.requestContext.labels.length }
+  })
 }
 ```
 
-The augmentation is global at compile time but the decorator is scoped at runtime. Register request-context setup and consuming routes inside the same encapsulated plugin or its descendants, as illustrated. A plain register of the setup plugin followed by register of a sibling route plugin does not share the decorator/hook. If a capability really must be shared, install it in the parent scope (or intentionally use fastify-plugin) before registering consumers. Narrow null/missing cases where relevant. The example's route only illustrates visibility, not a required endpoint. Use normal functions when relying on Fastify's this binding (arrow functions capture lexical this). Async instance decorations should be initialized in an awaited plugin, not passed as an unready promise accidentally.
+The augmentation is global at compile time but the decorator is scoped at runtime. The optional property models absence in contexts without the decorator; null models initialization before the hook. Check the invariant in a consuming route rather than masking missing setup with a default value. Register request-context setup and consuming routes inside the same encapsulated plugin or its descendants, as illustrated. A plain register of the setup plugin followed by register of a sibling route plugin does not share the decorator/hook. If a capability really must be shared, install it in the parent scope (or intentionally use fastify-plugin) before registering consumers. Narrow null/missing cases where relevant. The example's route only illustrates visibility, not a required endpoint. Use normal functions when relying on Fastify's this binding (arrow functions capture lexical this). Async instance decorations should be initialized in an awaited plugin, not passed as an unready promise accidentally.
 
 ## Review and tests
 
