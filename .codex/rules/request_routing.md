@@ -111,6 +111,12 @@ A request to prepare text, inspect, analyse, review, explain, report status, or
 answer a question is read-only unless the current message explicitly authorizes
 a mutation on the target surface.
 
+### Local subagent handoff scope
+
+- An explicit request to enable or repair local handoff persistence in a target project authorizes the necessary bounded project setup (mode in `CODEX_PROJECT.md`, coordinated rule/role copies as requested, the target root's Git exclusion and safe creation/verification of `.agent-handoffs/`). Route this setup as `implementation` for the project configuration/local directory, even when no executable code is being changed; do not delegate the setup itself or generate fictional reports.
+- For an authorized executable application/test-code implementation with subagents enabled and `Subagent handoff persistence: local-ephemeral` explicitly selected in the target profile, the necessary task-local handoff writes described by `subagent_coordination.md` are incidental to that authorized workflow. No separate confirmation per directory or report is required. Resolve this narrow surface at the current-message gate and pass the same resolved authorization to the assigned roles. A read-only specialist in that workflow may publish its own assigned report and create its necessary handoff directories only; this does not authorize edits to the project code, tests, configuration, other reports, the index, or external systems.
+- The selection alone never authorizes writes on a question-only, status-only, analysis-only, review-only, documentation-only, comment-only, instruction-only or otherwise non-delegable request. Explicit user restrictions, other applicable rules and actual sandbox permissions still win. Neither a parent message nor an existing directory grants extra permission. If the root is unsafe, not excluded from Git, or unwritable, do not repair project configuration or override restrictions incidentally: report the fallback and use the permitted in-session workflow. No handoff rule grants permission for taskbook/wiki writes, commits, exports, cleanup or unrelated filesystem mutations.
+
 For a combined request, decompose the requested operations and resolve the mode,
 surface, and side-effect gate for each operation independently. Authorization
 for one operation or surface does not imply authorization for another.
