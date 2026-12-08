@@ -1,0 +1,8 @@
+# Standards, translation environment and portability
+
+- Determine the effective per-translation-unit dialect, compiler/version, target, libc/SDK, defines, include paths and build flags from actual commands. C90/C99/C11/C17/C23 are distinct; GNU dialects and vendor extensions must be separately authorized by existing policy. GCC 15 defaults to GNU C23; a default is not a project contract.
+- C99 adds fixed-width typedefs where representable, designated initializers, flexible array members and restrict; C11 adds the atomic/memory model, generic selection, static assertions and conditional thread/library facilities. C17 is largely corrective. C23 adds features such as checked arithmetic, attributes, nullptr, typeof and changes to function declarations; check individual compiler and library support before use.
+- Check feature-test macros, headers and actual link/run availability. A __STDC_VERSION__ value is not proof of optional library/thread/atomic features; check relevant __STDC_NO_* macros and vendor support as applicable. In C23 some freestanding and VLA requirements differ from C11; do not extrapolate between editions.
+- Distinguish hosted and freestanding obligations, cross-build host and target, compiler extensions from standard guarantees, language from ABI. Do not assume CHAR_BIT == 8, int == 32 bits, signed char, LP64, endianness or a particular pointer representation unless the target guarantees it.
+- Treat C2y and vendor experiments as opt-in only. Do not migrate standards, replace libc or add a compatibility layer solely because a feature is newer.
+- For version-sensitive behavior consult official-sources.md and WG14 corrections. Verify each supported target and build variant; unavailable matrix entries remain NOT VERIFIED.

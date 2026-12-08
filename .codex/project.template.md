@@ -181,6 +181,11 @@ List only profiles active in this repository.
 
 Selection examples:
 
+- `c-core`
+- `c-concurrency`
+- `c-testing`
+- `c-build`
+- `c-style`
 - `cpp-core`
 - `cpp-style`
 - `cpp-cmake`
@@ -269,6 +274,7 @@ List only additional rule files active in this project.
 - Optional core rules: `<source_code_hygiene.md / none / other>`
 - Code comment quality rule: `<code_comment_quality.md / none>` (select together with `code-comment-quality`)
 - Git rules: `<git.md / none>`
+- C rules: `<c_core.md / c_concurrency.md / c_testing.md / c_build.md / c_style.md / none>`
 - C++ rules: `<cpp_core.md / cpp_style.md / cpp_cmake.md / cpp_testing.md / cpp_http_client.md / none>`
 - Qt 6 rules: `<qt_core.md / qt_http_client.md / qt_widgets.md / qt_testing.md / qt_quick_qml.md / none>`
 - Go rules: `<go_core.md / go_testing.md / go_observability.md / go_security.md / go_http_client.md / go_local_cache.md / go_nats_kv_cache.md / go_huma_v2.md / go_gorm.md / go_gorm_sqlite_goose.md / none>`
@@ -293,6 +299,7 @@ List only reusable skills active in this project.
 
 - Natural-language code prose audit: `<comment-language-audit / none>`
 - Code comment quality skill: `<code-comment-quality / none>` (select together with `code_comment_quality.md`)
+- C skills: `<c-core / c-concurrency / c-testing / c-build / c-style / none>`
 - C++ skills: `<cpp-core / cpp-style / cpp-cmake / cpp-testing / cpp-http-client / none>`
 - Qt 6 skills: `<qt-core / qt-http-client / qt-widgets / qt-testing / qt-quick-qml / none>`
 - Go skills: `<go-core / go-testing / go-observability / go-security / go-http-client / go-local-cache / go-nats-kv-cache / go-huma-v2 / go-gorm / go-gorm-sqlite-goose / none>`
@@ -329,6 +336,12 @@ Use only project-declared commands.
 - Format check: `<command or none>`
 - Lint: `<command or none>`
 - Type check / static analysis: `<command or none>`
+- C configured toolchain/build verification: <compiler + per-TU dialect/target/config commands / none>
+- C active VS Code diagnostic provider: <selected provider and reachable interface or saved-file CLI fallback / unavailable>
+- C compiler/clangd/static analyzer checks: <selected versions, C-applicable checks, compilation context and commands / none>
+- C native test runner: <targeted and required broader suites + build config / none>
+- C sanitizer/fuzz/coverage checks (when selected): <supported separate configurations, limits, commands and scope / none>
+- C formatter check (when selected): <version + approved touched-file/range command / none>
 - C++ configured toolchain/build verification: `<compiler + standard + target/build preset commands / none>`
 - C++ active VS Code diagnostic provider: `<selected provider and reachable LSP/API or saved-file CLI fallback / unavailable>`
 - C++ clangd diagnostics (when selected): `<verified workspace LSP scope or approved clangd --check command + compilation context / none>`
@@ -382,6 +395,73 @@ Use only project-declared commands.
 - Blender MCP live validation: `<workflow or none>`
 - Blender → Unity import validation: `<workflow or none>`
 - Other validation: `<command or none>`
+
+## C Core Profile
+
+Keep only for a verified C target. Select exact c_core.md + c-core pair for this base profile; no C++ or other language implied. When only c-core is independently selected, its optional rule is not automatically active. C23 is not a mandatory upgrade; retain verified older standards and extensions when selected.
+
+- C enabled: <yes/no>
+- Actual C standard/dialect and extensions: <C90/C99/C11/C17/C23 / verified legacy or explicitly experimental target; extension policy per target>
+- Compiler, libc/SDK and source of truth: <versions + actual build/CI/commands>
+- Execution environment and target: <hosted/freestanding + OS/architecture/sysroot/data model/ABI>
+- Effective compilation context: <per-TU standard, defines/includes, target flags, build configuration>
+- Public API/ABI and FFI: <consumers, calling convention/visibility, layout, allocator and callback lifetime / not applicable>
+- Resource ownership and error policy: <allocation/release, borrowed/owned/transfer, failure and output contracts, cleanup>
+- Buffer and arithmetic contracts: <units, capacities, bounds, input/error conventions, checked arithmetic availability>
+- Optional language/library features: <verified threads/atomics/VLA/Annex K/other as applicable; unavailable/unknown>
+- Active VS Code diagnostics/provider: <clangd/cpptools/other selected + reachable interface or saved-file CLI fallback / unavailable>
+- Compiler/static analyzer checks: <project-selected versions/checks, TU context and commands / none>
+- Runtime debugger (optional): <selected supported debugger + isolated approved command / none>
+- Active C core rule/skill: <c_core.md + c-core / none>
+
+## C Concurrency Profile
+
+Keep only for exact c_concurrency.md + c-concurrency pair. Requires independently active c_core.md + c-core; no testing/build/style dependency.
+
+- C concurrency enabled: <yes/no>
+- Thread/atomic API and availability evidence: <ISO C / POSIX / Win32 / existing other + versions, feature/target/link context>
+- Shared-state and lock policy: <owners, protected invariants, lock ordering, wait predicates>
+- Atomic/memory ordering policy: <selected operations and ordering; proof requirements for weaker orders; lifetime/reclamation>
+- Thread and callback lifecycle: <start failure, stop/wakeup, join/detach, cancellation and ownership>
+- Approved concurrency validation: <commands, isolated fixtures, supported targets / none>
+- Active C concurrency rule/skill: <c_concurrency.md + c-concurrency / none>
+
+## C Testing Profile
+
+Keep only for exact c_testing.md + c-testing pair. Requires independently active c_core.md + c-core. Concurrency-specific skill guidance requires separately active c-concurrency pair, not a mandatory dependency for synchronous testing.
+
+- C testing enabled: <yes/no>
+- Test framework/runner and registrations: <existing version/targets/fixtures>
+- Test build variants and target matrix: <actual commands, configs and supported platforms>
+- Isolation and failure injection: <approved fixtures, allocator/resource seams, cleanup and limits / none>
+- Sanitizer configurations: <supported ASan/UBSan/TSan/LSan/MSan combos or separate builds + commands / none>
+- Fuzz/coverage: <existing runner/instrumentation, bounded local target, metric/baseline and commands / none>
+- Required focused/broad acceptance: <commands, snapshot identity, result policy>
+- Active C testing rule/skill: <c_testing.md + c-testing / none>
+
+## C Build Profile
+
+Keep only for exact c_build.md + c-build pair. Requires independently active c_core.md + c-core. No particular build system implied.
+
+- C build enabled: <yes/no>
+- Build system and version: <CMake / Make / Meson / other + actual config paths>
+- Targets, presets, compiler/linker/toolchain: <versions, generator if applicable, flags and platform ABI>
+- Cross compilation: <build/host/target, sysroot/SDK, runner / not applicable>
+- Public usage/link requirements: <static/shared, exports, consumers, dependency policy>
+- Compilation database or diagnostic provider: <actual context, configuration and source / unavailable>
+- Approved configure/build/check commands: <scope, target and variants; side effects policy>
+- Optimization/hardening policy: <existing flags, measured requirements / none>
+- Active C build rule/skill: <c_build.md + c-build / none>
+
+## C Style Profile
+
+Keep only for exact c_style.md + c-style pair. Requires independently active c_core.md + c-core.
+
+- C style enabled: <yes/no>
+- Naming/header conventions and style source: <existing project conventions>
+- Formatter and config/version: <selected .clang-format/.editorconfig/other / none>
+- Authorized format/check scope: <changed paths/ranges, commands and public ABI naming preservation>
+- Active C style rule/skill: <c_style.md + c-style / none>
 
 ## C++ Core Profile
 

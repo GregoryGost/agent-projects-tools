@@ -1,0 +1,4 @@
+interface:
+  display_name: "C Style"
+  short_description: "Idiomatic C and scoped formatting"
+  default_prompt: "Use $c-style for the selected C target; verify actual contracts, project configuration and authorized checks."

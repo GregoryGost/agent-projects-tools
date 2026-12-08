@@ -1,0 +1,8 @@
+# Memory ordering and publication
+
+- Start from the simplest verified mutex or sequentially consistent atomics when appropriate; do not weaken order as a performance guess. Identify exactly which non-atomic reads/writes must become visible and how lifetime is protected.
+- relaxed provides atomicity and per-object modification order but no standalone release/acquire publication of other memory. acquire/release are directional; acq_rel is for appropriate read-modify-write/fence operations; seq_cst imposes the specified total order on seq_cst operations, not a global transaction.
+- Example one-time publication: initialize payload, release-store to an atomic ready flag, then an acquire-load that observes that release or its valid release sequence permits reading the payload, provided no concurrent conflicting writes and the payload remains live. Reset/reuse needs a separate proof; observing an unrelated value does not synchronize.
+- consume is dependency-based in applicable standards, has implementation-specific practical treatment and evolving standards wording; do not select it by default. Verify exact language version and compiler implementation.
+- CAS success/failure order and fences have operation-specific constraints. Establish reads-from/release sequence under the chosen edition; do not transpose C++ or another edition's rules.
+- For weaker ordering, record the invariant, necessary happens-before edges, allowed interleavings, actual target and measured benefit. Reject accidental reliance on x86 ordering or debug builds. Litmus tests, sanitizers and stress checks are complementary evidence, not proof.

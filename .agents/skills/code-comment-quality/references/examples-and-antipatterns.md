@@ -667,6 +667,36 @@ class LayoutOptions:
 
 ---
 
+## 29. C buffer API: caller-owned capacity and error contract
+
+Assume this C99+ example is a complete function whose caller supplies a writable array of the stated capacity. An insufficient comment such as "Write byte" omits the bounds and ownership contract.
+
+~~~c
+#include <stddef.h>
+
+/*
+ * Writes one byte at offset in the caller-owned buffer. Returns 0 on success
+ * or -1 if buffer is NULL or offset is outside the stated capacity; on
+ * failure no byte is written. The caller must supply a live writable array
+ * of at least capacity bytes when a write is requested. Ownership is unchanged.
+ * buffer: borrowed destination array.
+ * capacity: number of writable bytes in buffer.
+ * offset: zero-based byte index to write.
+ * value: byte stored at that index.
+ */
+int buffer_set(unsigned char *buffer, size_t capacity,
+               size_t offset, unsigned char value)
+{
+    if (buffer == NULL || offset >= capacity) {
+        return -1;
+    }
+    buffer[offset] = value;
+    return 0;
+}
+~~~
+
+The block names all parameters and explains actual behavior; there are no local bindings. It does not claim that checking the supplied capacity proves the actual array extent. In real code verify the caller's ownership, range and documented failure semantics. A C API returning allocated memory or accepting callbacks needs its own real release and lifetime contract; do not copy this example as a generic requirement.
+
 ## Calibrate by consequence, not size
 
 Each authored declaration in the affected scope requires a documentation block or an explicit grouped-variable explanation, even when its implementation is short. Some examples above focus on a fragment of a larger function; they do **not** waive documentation for the enclosing function or other variables in real source. A complex public boundary can need several paragraphs and a transition table. Keep every necessary fact, without filler or invented guarantees.

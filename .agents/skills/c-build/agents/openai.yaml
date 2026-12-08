@@ -1,0 +1,4 @@
+interface:
+  display_name: "C Build"
+  short_description: "C build, link and toolchain context"
+  default_prompt: "Use $c-build for the selected C target; verify actual contracts, project configuration and authorized checks."
