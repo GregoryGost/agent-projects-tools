@@ -4,4 +4,4 @@ Make an ownership table for affected resources: acquisition, owner/borrower, tra
 
 Define shutdown behavior: stop new work, request termination, await owned work as required, release resources in correct order, verify observable completion. Close may be idempotent only when contract guarantees it. Register/unregister listeners symmetrically; avoid retaining owners through callbacks. For native handles preserve allocator, ABI and thread-affinity contracts; no JVM-only APIs in common code. Suspend cleanup, cancellation races and owned dispatcher shutdown belong to active coroutine materials. No unrelated shutdown, speculative monitors or mandatory profiling.
 
-Sources: https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/use.html ; https://kotlinlang.org/docs/exceptions.html ; https://kotlinlang.org/docs/native-memory-manager.html
+Sources: https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/use.html ; https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io/use.html (JVM Closeable overload) ; https://kotlinlang.org/docs/exceptions.html ; https://kotlinlang.org/docs/native-memory-manager.html
