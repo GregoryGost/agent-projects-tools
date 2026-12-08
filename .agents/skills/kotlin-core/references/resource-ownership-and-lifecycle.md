@@ -1,0 +1,7 @@
+# Resource ownership and lifecycle
+
+Make an ownership table for affected resources: acquisition, owner/borrower, transfer, normal/failure paths, release function and observable completion. Files, streams, cursors, sockets, clients, pools, executors, listeners, temporary artifacts and native handles have distinct contracts. GC and dropping references are not deterministic closure. Use use for supported Closeable/AutoCloseable types on the selected platform/version, or try/finally with appropriate cleanup and error preservation. Do not return a stream, iterator or lazy sequence backed by a resource closed in use. For partial initialization close only acquired owned resources, in dependency-safe order. Never close borrowed/shared resources solely because a consumer finishes.
+
+Define shutdown behavior: stop new work, request termination, await owned work as required, release resources in correct order, verify observable completion. Close may be idempotent only when contract guarantees it. Register/unregister listeners symmetrically; avoid retaining owners through callbacks. For native handles preserve allocator, ABI and thread-affinity contracts; no JVM-only APIs in common code. Suspend cleanup, cancellation races and owned dispatcher shutdown belong to active coroutine materials. No unrelated shutdown, speculative monitors or mandatory profiling.
+
+Sources: https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/use.html ; https://kotlinlang.org/docs/exceptions.html ; https://kotlinlang.org/docs/native-memory-manager.html

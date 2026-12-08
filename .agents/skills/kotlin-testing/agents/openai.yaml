@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kotlin Testing"
+  short_description: "Kotlin tests, virtual time and lifecycle checks"
+  default_prompt: "Use $kotlin-testing for independent behavioral oracles, selected test runners and, when active, deterministic coroutine/Flow tests with isolated cleanup."

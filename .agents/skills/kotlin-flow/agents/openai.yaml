@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kotlin Flow"
+  short_description: "Flow, observable state and event delivery"
+  default_prompt: "Use $kotlin-flow to verify cold/hot semantics, state ownership, atomic updates, stream delivery, backpressure and subscriber lifetime."

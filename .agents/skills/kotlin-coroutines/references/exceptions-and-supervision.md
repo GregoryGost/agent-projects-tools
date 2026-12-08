@@ -1,0 +1,7 @@
+# Exceptions and supervision
+
+Trace failures from builder to parent and actual observer. Ordinary child launch failure propagates through the Job hierarchy; a root launch failure can reach the uncaught handler. async stores its result/failure for await, but a regular async child also propagates non-cancellation failure to its parent without waiting for await. CoroutineExceptionHandler is a last-resort reporting handler for uncaught exceptions, not recovery for an already failed coroutine, and does not replace await or local handling. A handler on a normal child does not override propagation to the parent.
+
+Use supervisorScope/SupervisorJob only for children whose independent failure is explicitly acceptable; handle/report each relevant launch/async failure. Failure of the scope body or parent cancellation still cancels children. Do not add a SupervisorJob simply to hide failures. Catch expected errors close to the recovery boundary; preserve cancellation and cause. Decide if partial results are permitted and if cleanup must wait for siblings. No automatic retry of all exceptions; only contractually appropriate failures, attempts, side effects and cancellation. Multiple concurrent failures may be aggregated/suppressed depending on target; do not assume JVM exception behavior everywhere.
+
+Sources: https://kotlinlang.org/docs/exception-handling.html ; https://kotlinlang.org/api/kotlinx.coroutines/ (CoroutineExceptionHandler, async, supervisorScope, SupervisorJob).

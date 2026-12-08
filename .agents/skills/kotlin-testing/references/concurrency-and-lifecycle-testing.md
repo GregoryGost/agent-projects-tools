@@ -1,0 +1,7 @@
+# Concurrency and lifecycle tests
+
+Derive scenarios from actual invariants: concurrent read-modify-write, ordering, start/stop/restart, parent/child failure, external cancellation, timeout during acquisition/processing/return, callback late/duplicate events and partial initialization. With active coroutine guidance, use controlled gates and virtual time for reproducible interleavings. Use real concurrent dispatchers/threads on representative runtime for genuinely parallel risks where authorized; stress tests provide evidence for tested schedules, not proof of no races. Use bounded iterations, explicit rendezvous, deadlines and cleanup in finally; avoid flaky timing guesses and indiscriminate sleeps.
+
+Verify outcome and resource completion separately: cancelled Job may still execute cleanup, emitted event may not be processed, closed queue may still contain elements. Observe release/unregister counts and owner state when part of contract; check borrowed resource stays usable. Test failure and cancellation before coroutine body starts as well as after acquisition if applicable. Keep actual first failure evidence; do not rewrite expectations to make implementation pass. Do not invent fault infrastructure or tests for unselected patterns.
+
+Sources: https://kotlinlang.org/docs/shared-mutable-state-and-concurrency.html ; https://kotlinlang.org/docs/cancellation-and-timeouts.html ; https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/

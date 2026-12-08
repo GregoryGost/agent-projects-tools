@@ -1,0 +1,7 @@
+# Static analysis and editor diagnostics
+
+Identify the provider actually used (Kotlin Language Server, IntelliJ/Android Studio inspections, compiler, detekt, ktlint or another configured tool), version, active project model/source sets, build variant and accessible interface. JetBrains Kotlin LSP supports editor integration; check current release support for the selected target/build system and diagnostic capabilities. Do not equate any third-party Kotlin extension with it. File presence or open IDE is not proof of access to Problems or unsaved buffers. Use an existing supported LSP/API on relevant saved files or explicitly selected CLI fallback; name coverage differences. Do not invent a CLI diagnostic command.
+
+Compiler, IDE inspections, detekt and ktlint have different scopes, rules and severities. A successful build is not an inspection result. Use project configuration and baseline; compare pre-existing versus introduced issues, verify affected code against callers and actual build. Recheck final snapshot, not stale diagnostics. No broad suppressions, baseline regeneration, fix-all, config changes or installations without authorization. Required unavailable/mismatched diagnostic gate is NOT VERIFIED, not PASS; optional unavailable checks do not become mandatory. For runtime issues use approved isolated diagnostic tools and ownership policy, not static analyzer claims.
+
+Sources: https://kotlinlang.org/docs/kotlin-lsp.html ; https://kotlinlang.org/docs/coding-conventions.html ; https://detekt.dev/ ; https://pinterest.github.io/ktlint/

@@ -1,0 +1,7 @@
+# Cold/hot flows and delivery contracts
+
+The Flow interface does not guarantee coldness; flow { } is cold and normally starts its producer separately for each collector. Inspect actual upstream type and sharing operators. A cold finite stream can finish or fail; StateFlow and SharedFlow are hot and normally never complete collection. StateFlow represents current state with mandatory initial value, equality-based conflation and replay of the latest value; it can skip intermediate values. SharedFlow broadcasts according to configured replay/buffer/overflow, including loss with absent subscribers. Channel transfers elements to competing consumers (not broadcast), with distinct close/cancel and ownership semantics; see active kotlin-coroutines channel guidance.
+
+Choose a suspend result for one value when streaming adds no value. Choose state for latest observable snapshot, cold flow for independent computation/stream, SharedFlow for appropriately lossy/replayed broadcast, Channel for work transfer. Reliable processing, durability and exactly-once cannot be inferred from these primitives; establish actual acknowledgment/storage contract where required. Verify collector count, producer multiplicity, subscription timing, ordering, completion/error representation and resource ownership. No default conversion to hot streams or event bus.
+
+Sources: https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/ ; https://kotlinlang.org/docs/flow.html

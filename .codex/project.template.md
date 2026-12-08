@@ -207,6 +207,10 @@ Selection examples:
 - `python-fastapi`
 - `python-cashews-cache`
 - `python-nats-kv-cache`
+- `kotlin-core`
+- `kotlin-coroutines`
+- `kotlin-flow`
+- `kotlin-testing`
 - `csharp-core`
 - `csharp-style`
 - `unity-core`
@@ -270,6 +274,7 @@ List only additional rule files active in this project.
 - Go rules: `<go_core.md / go_testing.md / go_observability.md / go_security.md / go_http_client.md / go_local_cache.md / go_nats_kv_cache.md / go_huma_v2.md / go_gorm.md / go_gorm_sqlite_goose.md / none>`
 - Python/backend rules: `<python_fastapi.md / python_cashews_cache.md / python_nats_kv_cache.md / none>`
 - Formatting/linting rules: `<csharp_style.md / prettier_formatting.md / eslint_typescript.md / none>`
+- Kotlin rules: `<kotlin_core.md / kotlin_coroutines.md / kotlin_flow.md / kotlin_testing.md / none>`
 - Language rules: `<csharp_core.md / typescript_core.md / typescript_jest_testing.md / none / other>`
 - Game/engine rules: `<unity_core.md / unity_editor.md / unity_testing.md / unity_cli.md / none>`
 - DCC/asset rules: `<blender_core.md / blender_modeling.md / blender_materials_texturing.md / blender_rigging_animation.md / blender_mcp.md / blender_unity.md / none>`
@@ -292,6 +297,7 @@ List only reusable skills active in this project.
 - Qt 6 skills: `<qt-core / qt-http-client / qt-widgets / qt-testing / qt-quick-qml / none>`
 - Go skills: `<go-core / go-testing / go-observability / go-security / go-http-client / go-local-cache / go-nats-kv-cache / go-huma-v2 / go-gorm / go-gorm-sqlite-goose / none>`
 - Python skills: `<python-core / python-testing / python-fastapi-expert / python-cashews-cache / python-nats-kv-cache / none / other>`
+- Kotlin skills: `<kotlin-core / kotlin-coroutines / kotlin-flow / kotlin-testing / none>`
 - Language skills: `<csharp-core / typescript-core / typescript-jest-testing / none / other>`
 - Formatting/linting skills: `<csharp-style / prettier-formatting / eslint-typescript / none>`
 - Game/engine skills: `<unity-core / unity-editor / unity-testing / unity-cli / none>`
@@ -350,6 +356,12 @@ Use only project-declared commands.
 - Go NATS KV disposable integration tests: `<commands and isolated environment or none>`
 - Go fuzz tests (bounded): `<command or none>`
 - Goose migration validation/test: `<command or none>`
+- Kotlin effective compiler/toolchain and target compilation: `<project-defined commands + module/source set/variant / none>`
+- Kotlin selected diagnostic provider: `<version + verified LSP/API or approved CLI fallback, workspace and severity / unavailable or none>`
+- Kotlin static analysis and formatting: `<selected compiler/IDE/detekt/ktlint or other commands + configuration/scope / none>`
+- Kotlin tests: `<selected runner + focused/required suite commands and target/source set/variant / none>`
+- Kotlin concurrency/resource diagnostics (optional): `<supported tools + authorized isolated scenario/commands / none>`
+- Kotlin coverage/benchmark checks (optional): `<selected tool/metric/target/commands / none>`
 - Unit tests: `<command or none>`
 - Integration tests: `<command or none>`
 - Parallel tests / pytest-xdist: `<command or none>`
@@ -500,6 +512,64 @@ Keep only for Qt Quick/QML; requires the active Qt Core pair, not qt-widgets.
 - QML diagnostic tools and commands: <configured qmlls/qmllint/qmlformat + scope / none>
 - QML test/preview/profiler integrations (optional): <authorized runner/MCP + versions/commands / disabled>
 - Active Qt Quick/QML rule/skill: <qt_quick_qml.md + qt-quick-qml / none>
+
+## Kotlin Core Profile
+
+Keep only for a verified Kotlin target. Select the exact kotlin_core.md + kotlin-core pair for this base profile; no coroutine, Flow, Android or other framework is implied. When only the core skill is independently selected, its optional rule is not automatically active.
+
+- Kotlin enabled: <yes/no>
+- Actual compiler and source of truth: <version + build/CI/manifest paths>
+- Language and API levels, stdlib: <effective languageVersion/apiVersion/stdlib by compilation>
+- Target/platform/source sets: <JVM/Android/Native/JS/Wasm/KMP + modules/targets/variants and shared/platform boundaries>
+- Build system and plugin: <Gradle Wrapper + Kotlin plugin or built-in Kotlin / Maven / other + verified versions>
+- Effective compilation options and plugins: <extension/target/task configuration + opt-ins + compiler plugins>
+- JVM/Android when applicable: <build JDK + toolchain JDK + runtime JDK/API + Kotlin jvmTarget + Java target/release; AGP/minSdk/desugaring if Android / not applicable>
+- Existing style/format configuration: <.editorconfig and configured tools + versions / none>
+- Public API compatibility policy: <source/binary/behavioral/interop scope + baseline / internal-only or project-specific>
+- Resource ownership and lifecycle policy: <owned/borrowed boundaries, shutdown and verification / project-specific>
+- Selected Kotlin diagnostics: <Kotlin LSP/IDE inspections/compiler/other + version and target/build context / unavailable>
+- Available diagnostics interface: <verified LSP/API and saved snapshot scope / approved CLI fallback and limits / unavailable>
+- Diagnostic acceptance policy: <severity/config/baseline + introduced/existing findings + required versus optional checks>
+- Active Kotlin core rule/skill: <kotlin_core.md + kotlin-core / none>
+
+## Kotlin Coroutines Profile
+
+Keep only when the project selects the exact kotlin_coroutines.md + kotlin-coroutines pair and uses compatible kotlinx.coroutines. Requires independently active kotlin_core.md + kotlin-core and material_dependencies.md. Runtime/library presence is not material activation.
+
+- Kotlin coroutines enabled: <yes/no>
+- kotlinx.coroutines resolved modules and versions: <core and other selected modules + source sets/targets>
+- Coroutine scope/Job ownership: <operation/component/application owners and borrowed scopes + lifecycle/restart>
+- Dispatcher and blocking API policy: <supported dispatchers + actual I/O/thread affinity and injection boundary>
+- Concurrency and synchronization: <in-flight/queue bounds, state owners and primitive choices / project-specific>
+- Failure/cancellation/timeout policy: <propagation/supervision, operation-owned timeouts, required cleanup and join>
+- Callback/channel resource ownership: <registration, transfer, capacity/overflow and shutdown where relevant / none>
+- Coroutine diagnostics (optional): <supported selected tools and version + authorized commands / none>
+- Active Kotlin coroutines rule/skill: <kotlin_coroutines.md + kotlin-coroutines / none>
+
+## Kotlin Flow Profile
+
+Keep only for the exact kotlin_flow.md + kotlin-flow pair. Requires independently active kotlin_coroutines.md + kotlin-coroutines and its transitive core pair, validated through material_dependencies.md. Does not select Android lifecycle or Compose.
+
+- Kotlin Flow enabled: <yes/no>
+- State and event contracts: <authoritative owners, immutable snapshots, initial/equality/transition semantics>
+- Delivery/order/loss semantics: <cold/hot, expected subscribers, replay/buffer/overflow, processing acknowledgment if required>
+- Sharing and collection lifecycle: <scope owner + selected start/stop/replay expiration and upstream restart policy>
+- Flow failure and cancellation: <operator/context/error/completion contracts + callback release>
+- Active Kotlin Flow rule/skill: <kotlin_flow.md + kotlin-flow / none>
+
+## Kotlin Testing Profile
+
+Keep only for the exact kotlin_testing.md + kotlin-testing pair. Requires independently active kotlin_core.md + kotlin-core. Synchronous tests do not require coroutine or Flow materials. For coroutine and Flow-specific guidance explicitly select the corresponding rule/skill pairs and their complete hard dependency closure; do not activate them from test-library presence.
+
+- Kotlin testing enabled: <yes/no>
+- Test framework/runner and versions: <kotlin.test adapter/JUnit/other selected runner + target/source sets/variants>
+- Selected async test tools (if active): <compatible kotlinx-coroutines-test/other and optional Flow test library + versions / none>
+- Test scheduling policy: <shared virtual scheduler and injected dispatchers + Main reset/isolation if applicable / none>
+- Unit/integration/concurrent/platform boundaries and fixtures: <test paths, environments and resource owners>
+- Focused and required suite commands: <project commands + target/build configuration>
+- Real concurrency checks (when relevant): <representative runtime, bounded stress/interleaving checks / none>
+- Coverage and benchmark policy: <selected tool/metric/source scope/threshold/commands / disabled>
+- Active Kotlin testing rule/skill: <kotlin_testing.md + kotlin-testing / none>
 
 ## C# Profile
 

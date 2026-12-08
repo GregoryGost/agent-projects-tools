@@ -1,0 +1,7 @@
+# Performance and memory
+
+Start with observable symptom, target, workload, baseline, measurement method and acceptable tradeoff. Inspect allocation, object retention, repeated work, blocking, collection materialization, boxing, excessive copying, algorithmic complexity and callback captures. Sequences and inline functions can change allocation patterns but are not universal optimizations. Do not change semantics to improve a microbenchmark. Compare equivalent workloads, release/debug mode, warmup/JIT/GC and variance on JVM; Native/JS/Wasm and Android need appropriate tools and representative targets.
+
+Distinguish heap retention, native memory, process RSS, external handles, active jobs and queues. Inspect reachability from long-lived owners, static/object caches, callbacks and subscriptions; verify after controlled lifecycle cycles. A single heap size or GC run does not prove leak absence. Use only configured profiler, heap dump, JFR/JDK diagnostics or other platform tooling when authorized; sensitive dumps stay in approved locations. No automatic production attachment, permanent monitoring or cleanup of borrowed processes. Active coroutine/flow overlays handle asynchronous retention.
+
+Sources: https://kotlinlang.org/docs/sequences.html ; https://kotlinlang.org/docs/native-memory-manager.html ; https://kotlinlang.org/docs/inline-functions.html ; https://kotlinlang.org/docs/api-guidelines-introduction.html
