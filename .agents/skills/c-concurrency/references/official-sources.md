@@ -1,6 +1,6 @@
 # Concurrency primary sources
 
-Start with c-core/references/official-sources.md for WG14 editions/corrections and CERT CON/SIG/API/POS/WIN. The applicable ISO clauses for multithreaded executions, atomics and threads depend on edition; public drafts are not published text.
+Start with c-core/references/official-sources.md for WG14 editions/corrections and CERT CON/SIG/API/POS/WIN. The applicable ISO clauses for multithreaded executions, atomics and threads depend on edition; public drafts are not published text. [WG14 DR 431](https://www.open-std.org/JTC1/SC22/wg14/www/docs/dr_431.htm) records the atomic aggregate comparison problem; consult its resolution and the selected published edition.
 
 - [POSIX.1-2024](https://pubs.opengroup.org/onlinepubs/9799919799/): Base Definitions memory synchronization, pthread functions and signal/cancellation contracts. Verify actual libc/OS implementation and supported older POSIX version.
 - [Microsoft synchronization](https://learn.microsoft.com/en-us/windows/win32/sync/synchronization), [processes and threads](https://learn.microsoft.com/en-us/windows/win32/procthread/processes-and-threads), [Interlocked functions](https://learn.microsoft.com/en-us/windows/win32/sync/interlocked-variable-access): Windows-specific contracts.
