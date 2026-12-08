@@ -1,0 +1,7 @@
+# Shared mutable state and synchronization
+
+Map state readers/writers, actual threads/dispatchers and invariants. Prefer immutable snapshots with an intentional update owner. val protects assignment, not object mutation. JVM volatile provides visibility for individual reads/writes, not compound increments or multi-field invariants. Choose supported atomics for one-variable operations, Mutex for composite suspend-aware critical sections, confinement or a single-writer model when it fits. Mutex is non-reentrant; avoid recursive acquisition and check lock ordering. withLock can guard state, but keep lock scope small and do not hold it across slow or reentrant calls without a verified need. Do not treat dispatcher limitedParallelism(1) as a mutex across suspension.
+
+A Semaphore bounds outstanding work when acquired/released around the intended lifetime; cancellation paths must release acquired permits, preferably using appropriate helpers. Use consistent lock/atomic protocol for all accesses; a synchronized method in one path is not a global invariant. StateFlow update semantics belong to kotlin-flow if independently active. Check lost updates, stale results, cancellation/start/stop interleavings, deadlocks, fairness assumptions and capacity. Deterministic scheduler tests do not prove multithreaded safety; use representative concurrent checks where risk warrants.
+
+Sources: https://kotlinlang.org/docs/shared-mutable-state-and-concurrency.html ; https://kotlinlang.org/api/kotlinx.coroutines/ (Mutex, Semaphore, limitedParallelism).

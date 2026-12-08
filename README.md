@@ -195,6 +195,8 @@ max_concurrent_threads_per_session = 4
 | C++ сборка и тестирование | `cpp_cmake.md` + `cpp-cmake`: CMake targets, presets и compilation database; `cpp_testing.md` + `cpp-testing`: CTest, existing test frameworks, sanitizers и coverage по настройкам проекта |
 | Qt 6 Core и Widgets | `qt_core.md` + `qt-core`: QObject, signals/slots, event loop, thread affinity, Clazy; `qt_widgets.md` + `qt-widgets`: GUI и model/view contracts |
 | Qt 6 Testing и Quick/QML | `qt_testing.md` + `qt-testing`: QTest, QSignalSpy, GUI/event-loop tests; `qt_quick_qml.md` + `qt-quick-qml`: QML modules, bindings, qmllint/qmlls, C++ integration |
+| Kotlin core | `kotlin_core.md` + `kotlin-core`: идиомы, null safety, типы, архитектура/API, Java interop, ресурсы, toolchain и диагностика |
+| Kotlin Coroutines, Flow и тестирование | `kotlin_coroutines.md` + `kotlin-coroutines`, `kotlin_flow.md` + `kotlin-flow`, `kotlin_testing.md` + `kotlin-testing`: structured concurrency, Job/scope, cancellation, StateFlow/SharedFlow, backpressure, virtual time и lifecycle tests |
 | C# core и style | `csharp_core.md`, `csharp-core`, `csharp_style.md`, `csharp-style` для version-aware C#, `.editorconfig`-first naming/formatting и безопасных style-изменений |
 | Unity 6.3 | `unity_core.md`, `unity-core`, `unity_editor.md`, `unity-editor`, `unity_testing.md`, `unity-testing` для Unity 6000.3.x runtime/Editor/test boundaries |
 | Official Unity CLI | `unity_cli.md`, `unity-cli` для официального Unity CLI; priority baseline `1.0.0-beta.10`, `unity mcp`/live Editor + Pipeline command discovery, batch/CI fallback и routed side effects |
@@ -254,6 +256,23 @@ max_concurrent_threads_per_session = 4
 - Оба профиля покрывают HTTP/1.1/2, negotiated protocol, TLS/redirect/timeout, per-operation retries с ограничением попыток и подтверждённой идемпотентностью, размер/время ответа, потоковую обработку и тестирование. Наличие поддержки HTTP/2 не доказывает фактического использования — для Qt проверяется `Http2WasUsedAttribute` ответа.
 - Для SSE **не выбирается отдельная библиотека**. `.agents/skills/cpp-http-client/references/sse-protocol.md` описывает формат `text/event-stream`, курсор `Last-Event-ID`, `retry:` и условия остановки, а `.agents/skills/qt-http-client/references/sse-streaming.md` — чтение `QNetworkReply::readyRead()`, bounded parsing и асинхронное переподключение `QTimer`. HTTP retry и SSE reconnect независимы; SSE активируется только при задаче на потоковые события.
 - Никакого нового универсального retry/cache/rate-limit framework, самостоятельного сервера, SDK, Qt extension или фонового процесса из-за активации профиля. Параметры и разрешённые команды берутся из итогового `CODEX_PROJECT.md`; первичная идентификация доступных инструментов остаётся только в универсальном разделе прединициализации выше.
+
+## Kotlin — переносимые языковые и асинхронные профили
+
+- `kotlin_core.md + kotlin-core` — основа языка: идиоматический Kotlin, типизация/null safety, моделирование состояния, API/архитектура, Java interop (только JVM/Android), владение ресурсами, версии и диагностика. Не требует kotlinx.coroutines или Android.
+- `kotlin_coroutines.md + kotlin-coroutines` — structured concurrency, владение Job/scope, dispatcher и блокирующие API, отмена/таймауты, supervision, синхронизация и callback/channel lifecycle. Требует активную базовую пару Kotlin.
+- `kotlin_flow.md + kotlin-flow` — cold/hot Flow, StateFlow (atomic update, equality/conflation), SharedFlow (replay/overflow), операторы, sharing, backpressure и освобождение callback-ресурсов. Требует активную пару coroutines и транзитивно core.
+- `kotlin_testing.md + kotlin-testing` — независимый профиль тестирования поверх core: kotlin.test и выбранный runner, независимые оракулы, изоляция и очистка ресурсов. Для coroutines/Flow-specific guidance нужны отдельно активные соответствующие пары; синхронные проекты не обязаны подключать асинхронные библиотеки.
+
+Профили активируются через точные записи Active Rules/Active Skills, Active Stack Profiles или включённые секции с точной парой. Проверяйте полное замыкание hard dependencies через `material_dependencies.md`; наличие библиотеки, SDK или skill-файла само по себе не активирует материалы. Базовый навык может использоваться без собственного правила при независимом выборе, но для зависимых профилей правило core обязательно. Kotlin compiler, stdlib, kotlinx.coroutines, Gradle/Maven, test libraries и анализаторы — runtime/tool requirements, а не hard material dependencies. Не устанавливайте их автоматически.
+
+Фиксируйте фактические compiler, languageVersion/apiVersion, stdlib, platform/source sets, build tool/plugin и эффективные параметры компиляции; для JVM/Android различайте build/toolchain/runtime JDK и bytecode target, учитывайте AGP/Android API при наличии. Rolling documentation и экспериментальные API проверяются по используемым версиям.
+
+Kotlin Language Server JetBrains, IDE inspections, detekt/ktlint, coroutine debugger и инструменты покрытия/профилирования опциональны: выберите действующий провайдер и доступный интерфейс при прединициализации, укажите ограничения и команды в `CODEX_PROJECT.md`. Успешная компиляция не означает чистые IDE diagnostics; недоступная обязательная проверка — NOT VERIFIED. JVM debug agent не считается Android-инструментом.
+
+Официальные источники: [Kotlin Coding Conventions](https://kotlinlang.org/docs/coding-conventions.html), [Language guide](https://kotlinlang.org/docs/home.html), [Library authors' guidelines](https://kotlinlang.org/docs/api-guidelines-introduction.html), [Coroutines guide](https://kotlinlang.org/docs/coroutines-guide.html), [kotlinx.coroutines API](https://kotlinlang.org/api/kotlinx.coroutines/), [kotlinx-coroutines-test](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/). Подробные тематические материалы и источники находятся в references/ каждого пакета; применяются только к релевантной задаче.
+
+Android, Compose, ViewModel, lifecycle scopes, Ktor и другие фреймворки не активируются автоматически. Общие Kotlin-профили не навязывают MVVM/MVI/Clean Architecture, DI-фреймворки, фиксированную версию языка, сторонние библиотеки или новые субагентные роли.
 
 ## Профили C# и Unity 6.3
 

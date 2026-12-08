@@ -1,0 +1,7 @@
+# Test frameworks and boundaries
+
+Identify actual runner, source set, target and versions from project files/CI. kotlin.test supplies portable assertions and annotations with platform adapters; JVM JUnit variants, JS/Native/Wasm and Android device tests have different runtime requirements. Do not select JUnit, MockK, Turbine, Kover or JaCoCo by language alone. Use existing tools and project commands. Distinguish local JVM Android unit tests from instrumentation and UI tests; Android-specific tests require separately established platform guidance.
+
+Derive expected outcome independently from requirements and public contracts. Cover success, absence/invalid inputs, boundary values, exceptions, compatibility and meaningful invariants. Test externally observable behavior; don't assert incidental private call order or replicate implementation as oracle. Prefer simple fakes/fixtures for meaningful dependencies, mocks only where interaction is contractual; use real isolated integration when a substitute cannot establish required semantics. Check test discovery, module/variant and actual executed tests rather than green build alone. Coverage measures selected code execution, not correctness; use project metric and threshold only.
+
+Sources: https://kotlinlang.org/api/core/kotlin-test/ ; https://kotlinlang.org/docs/jvm-test-using-junit.html ; https://kotlinlang.org/docs/gradle-configure-project.html

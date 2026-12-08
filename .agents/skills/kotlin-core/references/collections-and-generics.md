@@ -1,0 +1,7 @@
+# Collections and generics
+
+Choose List, Set, Map and mutable counterparts by ordering, duplicates, key equality and ownership needs. Do not assume iteration order for every implementation. Distinguish structural vs referential equality; arrays need suitable content equality if value semantics are required. Defensive shallow copies do not freeze mutable elements. Prefer collection operations that preserve intent; associate can overwrite duplicate keys, single/first and OrNull variants have different failure meanings. Avoid chains allocating unnecessary intermediates where measurement justifies a simpler loop or sequence. Sequences are lazy, may re-execute work and are not universally faster; do not return lazy work referencing a closed resource. Bound processing of unbounded sources.
+
+Respect invariance, declaration-site in/out, use-site projections and star projections; avoid unsafe casts to recover erased generic arguments. Reified is available for inline type parameters and does not restore all nested runtime type information. Check public generic API variance, null upper bounds and JVM erasure/signature clashes. Inline/noinline/crossinline have control-flow and ABI implications; do not inline indiscriminately.
+
+Sources: https://kotlinlang.org/docs/collections-overview.html ; https://kotlinlang.org/docs/sequences.html ; https://kotlinlang.org/docs/generics.html ; https://kotlinlang.org/docs/inline-functions.html ; https://kotlinlang.org/docs/equality.html

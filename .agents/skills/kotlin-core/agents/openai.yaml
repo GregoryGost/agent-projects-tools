@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kotlin Core"
+  short_description: "Idiomatic Kotlin, types, API and ownership"
+  default_prompt: "Use $kotlin-core for version-aware Kotlin implementation and review; respect the selected target, project diagnostics and resource ownership."

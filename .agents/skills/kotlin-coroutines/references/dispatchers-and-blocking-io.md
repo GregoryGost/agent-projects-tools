@@ -1,0 +1,7 @@
+# Dispatchers and blocking I/O
+
+suspend is not a guarantee of asynchronous or interruptible execution. Inspect actual library/driver/native calls. Use inherited context for nonblocking suspend functions; switch with withContext only where needed. Default is for CPU-intensive work; IO is for blocking I/O where supported; Main needs a platform module and correct thread-affinity contract. Do not assume Main or IO on every target. Unconfined can resume on a different thread and is not a default policy. Inject dispatchers/context at meaningful boundaries when the project needs testability or scheduling policy, not into every function.
+
+JVM runInterruptible can translate cancellation to thread interruption for APIs that honor it; verify actual interruptibility and cleanup. withContext(IO) alone cannot stop arbitrary blocking/native work; use appropriate underlying cancellation, close or bounded protocol only if supported and owned. Never block a UI/event loop or use runBlocking inside suspend as an escape. limitedParallelism bounds simultaneous execution on a dispatcher view, not the number of suspended/in-flight operations; IO views can have elastic behavior. Use Semaphore or bounded worker design for an in-flight cap. Close only owned closeable custom dispatchers/executors after work settles; shared dispatchers are not owned.
+
+Sources: https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html ; https://kotlinlang.org/api/kotlinx.coroutines/ (Dispatchers, withContext, runInterruptible, limitedParallelism).

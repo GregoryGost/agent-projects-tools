@@ -1,0 +1,7 @@
+# Toolchain and compilation
+
+Read real settings/build files, version catalogs, wrapper/Maven config, convention plugins, source sets, lock/resolved graph and CI. Record effective compiler, languageVersion, apiVersion, stdlib, compiler plugins, opt-ins and target-specific dependencies. Resolve inherited extension/target/task options; do not assume top-level settings win. Distinguish Gradle runtime JDK, toolchain JDK, bytecode jvmTarget, Java target/release, supported runtime/API; on Android also verify AGP/built-in Kotlin if present, minSdk and desugaring. For KMP record common versus platform source sets and build matrix; common code cannot assume java.io or Dispatchers.IO support.
+
+Use existing wrapper or selected Maven/other commands and actual tasks/variants. A successful JVM compile does not prove JS/Native/Wasm or Android variants. Check version-specific API availability, deprecations, experimental/preview annotations, dependency conflicts and plugin compatibility. Do not migrate kotlinOptions, upgrade Gradle, apply strict mode or change flags unless authorized. Gradle configuration may download dependencies, launch daemons and write caches; respect execution gate and report limitations.
+
+Sources: https://kotlinlang.org/docs/gradle-configure-project.html ; https://kotlinlang.org/docs/gradle-compiler-options.html ; https://kotlinlang.org/docs/compiler-reference.html ; https://kotlinlang.org/docs/maven.html

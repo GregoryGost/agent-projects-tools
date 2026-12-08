@@ -1,0 +1,7 @@
+# Fixtures and resource isolation
+
+Record effective test config, fixture owner, isolation boundary and release path before launching. Use approved temporary directories, ephemeral ports, test databases/accounts, fake services and task-owned processes only; no production access. Distinguish fixture-owned, shared/borrowed and intentionally persistent resources. Close only owned resources in correct order on success, assertion failure, timeout or interruption. Use test framework teardown and try/finally around partial acquisition; no assumption teardown ran after process abort. Verify observable termination of workers/processes, registration removal and artifact cleanup; report leftovers without killing by name or port.
+
+Restore global state changed by a test (including dispatcher Main when applicable), avoid parallel collisions and preserve initial failure/cause even when cleanup fails. No unapproved emulator, device, debugger, dependency download, cache removal or global configuration change. Execute actual configured test commands and required final-snapshot suite; distinguish environmental blockers from failed assertions. Coverage and profiling artifacts must be in approved locations; no unrelated process control or automatic permanent monitors.
+
+Sources: https://kotlinlang.org/api/core/kotlin-test/ ; https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/ ; kotlin-core/references/resource-ownership-and-lifecycle.md (active base).

@@ -1,0 +1,7 @@
+# Scope and Job lifecycle
+
+Identify who creates, owns and cancels each scope, how failure is observed, which callers may start work and what stop means. Prefer structured operation scope for work that must finish before the caller returns. A component-owned CoroutineScope can represent work whose lifetime matches a service, session or application; bind it to a real Job or SupervisorJob and explicit close/stop. A borrowed scope is not owned; do not cancel it or its unrelated children. Define if scope can restart: a cancelled Job cannot be reused. Synchronize start/stop/restart and avoid overlapping workers or stale writes.
+
+cancel is a request, not completion; use join/cancelAndJoin or structured completion where the contract requires termination. Do not wait for one's own Job or cancelAndJoin from a cancelled context without considering interruption of cleanup. Stop accepting new work, cancel/complete children according to contract, wait where safe, then close dependent owned resources. Use bounded cleanup when necessary; no unbounded NonCancellable wait. Account for lazy jobs, start modes and cancellation before execution; do not assume a coroutine body/finally ran if it never entered. Never put resource acquisition outside ownership and rely solely on a not-yet-started child's cleanup.
+
+Sources: https://kotlinlang.org/api/kotlinx.coroutines/ (CoroutineScope, Job, SupervisorJob, cancelAndJoin, CoroutineStart); https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html
