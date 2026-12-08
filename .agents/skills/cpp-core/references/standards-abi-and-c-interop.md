@@ -6,6 +6,8 @@ C++17 is the portable reference boundary for this skill; it was chosen because O
 
 When reviewing a target, use its existing language configuration, effective per-target compile flags, SDK and CI, not online examples that happen to compile under a newer compiler. A C++20 range, concepts, designated initializer or std::jthread cannot be silently introduced into a C++17 contract. Compiler extensions accepted under -std=gnu++17 do not prove strict -std=c++17 compatibility. C17 applies to C translation units; C APIs have distinct language and ABI semantics.
 
+For standalone C translation units the independent c-core profile and its overlays may be selected using CODEX_PROJECT.md. This C++ reference remains the C++-side interop contract; it neither activates nor requires C materials. In mixed targets, verify each actual language dialect, allocation/lifetime and shared ABI separately; coordinate c-core only when independently active.
+
 ## API versus ABI
 
 - API includes public types, function signatures, error semantics and ownership requirements.

@@ -1,0 +1,33 @@
+---
+name: c-build
+description: "Use for C compilation, linking, build systems, CMake/Make/Meson, cross compilation, ABI and compilation databases."
+---
+
+# C Build — version-aware C engineering
+
+## Activation
+
+Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/config. Use c_build.md only when independently active. File presence or mentioning C is not activation; this skill does not activate rules or other overlays. Respect request routing and declared dependency validation.
+## Required Dependencies
+
+- c-core
+- .codex/rules/c_core.md
+
+## Workflow
+
+1. Identify existing build system, version, target graph, per-TU flags, compiler/SDK/libc, linker and actual configured variants. Distinguish host/target and C/C++.
+2. Preserve target-local compilation/link requirements, ABI, public usage requirements, dependency selection and reproducibility; no mandatory build system or compiler switch.
+3. Use actual supported diagnostic database/provider; verify configure/build side effects and authorization before executing. No automatic installs, downloads, generator change or global flag churn.
+4. Validate scoped compile/link and actual supported matrix, report exact configuration and gaps. Coordinate with c-testing/c-style or C++ overlays only when independently active.
+
+## Reference routing
+
+- references/compiler-and-linker.md — compiler and linker.
+- references/cmake.md — cmake.
+- references/make-and-meson.md — make and meson.
+- references/cross-compilation.md — cross compilation.
+- references/compilation-database.md — compilation database.
+- references/optimization-and-hardening.md — optimization and hardening.
+- references/official-sources.md — official sources.
+
+Load only relevant references; use official-sources.md for version-sensitive or disputed contracts.

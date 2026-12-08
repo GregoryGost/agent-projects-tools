@@ -1,0 +1,10 @@
+# Pointers, provenance and aliasing
+
+- Establish pointee type, actual live object, extent, nullability, alignment, access permissions and ownership before dereferencing. Non-null alone proves none of the other conditions.
+- Pointer addition/subtraction must remain within the same array object or its one-past position; never dereference one-past. Check integer offsets before forming pointers, including zero-length calls and flexible members. Relational comparisons and subtraction require the standard's specific same-object/array conditions; pointer equality has different rules. ptrdiff_t must represent the subtraction.
+- Treat a non-array object as the standard's single-element array only for permitted arithmetic. Do not infer adjacency of struct members or distinct allocations; preserve multidimensional row bounds.
+- Never access a live object through an incompatible lvalue merely because sizes match. Verify effective type and permitted aliasing exceptions, including character inspection. Use supported byte-copy conversion for representations only if the resulting value is valid.
+- Recheck restrict access obligations across every caller and alias; do not use restrict if overlap is allowed by the contract. Do not silence strict-aliasing/alignment warnings by casts.
+- void * supports object-pointer round trips under ISO C; function pointers, integer conversions and arbitrary fabricated addresses are different domains. uintptr_t is optional and its availability does not establish a portable provenance or address-ordering model.
+- Invalidation follows lifetime/reallocation/container mutation; after successful realloc all aliases to the old object are invalid even if the numeric address seems unchanged. Do not use dangling pointer values for comparison/logging as a substitute for lifetime proof.
+- For function pointers use compatible prototypes/calling conventions and a live context; see abi-and-ffi.md. For provenance disputes consult the applicable ISO edition, WG14 work and actual implementation; do not assume future draft semantics.

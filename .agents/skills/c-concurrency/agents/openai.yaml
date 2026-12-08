@@ -1,0 +1,4 @@
+interface:
+  display_name: "C Concurrency"
+  short_description: "C threads, atomics and memory ordering"
+  default_prompt: "Use $c-concurrency for the selected C target; verify actual contracts, project configuration and authorized checks."

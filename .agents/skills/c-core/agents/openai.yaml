@@ -1,0 +1,4 @@
+interface:
+  display_name: "C Core"
+  short_description: "C standards, memory, UB and API"
+  default_prompt: "Use $c-core for the selected C target; verify actual contracts, project configuration and authorized checks."

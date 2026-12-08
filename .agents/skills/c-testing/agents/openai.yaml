@@ -1,0 +1,4 @@
+interface:
+  display_name: "C Testing"
+  short_description: "Native C tests and sanitizer diagnostics"
+  default_prompt: "Use $c-testing for the selected C target; verify actual contracts, project configuration and authorized checks."
