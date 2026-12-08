@@ -1,0 +1,4 @@
+interface:
+  display_name: "CMake Core"
+  short_description: "Language-neutral CMake build engineering"
+  default_prompt: "Use $cmake-core for version-aware target-based CMake work. Verify the actual graph, generator, dependencies, toolchain, configurations, command side effects and validation evidence."

@@ -1,0 +1,9 @@
+# Generators, presets and configurations
+
+- Resolve existing generator, compiler/toolset, architecture, binary directory, cache, source tree and configuration. Ninja/Makefiles are commonly single-config; Visual Studio, Xcode and Ninja Multi-Config choose configuration at build/test/install time. Check actual generator capabilities.
+- CMAKE_BUILD_TYPE applies to single-config generators; multi-config uses CMAKE_CONFIGURATION_TYPES and explicit build --config / CTest -C / install --config where needed. An empty single-config build type is not necessarily Debug.
+- CMakePresets.json shares project settings, CMakeUserPresets.json is for local settings and should not be committed by default. Inspect inheritance, includes, conditions, environment, architecture/toolset strategy, binaryDir and toolchainFile; don't replace the schema or add presets merely for convenience.
+- Presets were introduced in 3.19; configure/build/test/package/workflow capabilities have different schema/version requirements. Verify names and supported schema in installed/minimum CMake docs; package/workflow presets are later additions.
+- Example command shapes (not authorization): cmake -S source -B build; cmake --build build --target name --config Release; cmake --preset existing; cmake --build --preset existing; ctest --preset existing. Omit unsupported or irrelevant options. Use actual project commands and paths.
+- Do not reuse a cache for incompatible toolchain/generator or change it in-place as a default fix. New build trees, --fresh, --clean-first and deletion are state changes; verify ownership, authorization and artifacts.
+Sources: [cmake CLI](https://cmake.org/cmake/help/latest/manual/cmake.1.html), [presets](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html), [generators](https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html).

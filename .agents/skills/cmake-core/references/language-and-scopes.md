@@ -1,0 +1,10 @@
+# CMake language and scopes
+
+- CMake is a command language evaluated in directory/script contexts; distinguish configure-time variable expansion from generate-time expressions and build-time commands. Inspect includes, add_subdirectory boundaries and caller context before editing.
+- Normal variables, cache entries and environment variables are separate. Normal bindings can hide cache entries; unset can expose a cache entry again. Preserve user cache choices; avoid FORCE, unconditional resets and global options. Read CMP0077 and CMP0126 for relevant option/cache behavior.
+- Functions introduce variable scope; macros expand arguments in caller scope and do not provide equivalent isolation. Prefer functions for local work; use PARENT_SCOPE or block/return propagation only when the exact version and intended caller contract support it.
+- Treat semicolon lists, empty elements, quoted/unquoted/bracket arguments, paths with spaces and escaping deliberately. Quoting preserves a single argument; it does not make every downstream list operation scalar. Do not assume shell syntax inside CMake.
+- Use explicit comparisons in if() when ambiguity matters; distinguish DEFINED, TARGET, EXISTS, string/numeric/version comparisons and boolean constants. Verify policy-dependent quoted argument behavior (CMP0054); avoid accidental double expansion.
+- CMAKE_CURRENT_SOURCE_DIR/BINARY_DIR refer to current directory; CMAKE_CURRENT_LIST_DIR to the currently processed list file. For paths relative to a function definition use CMAKE_CURRENT_FUNCTION_LIST_DIR where available (3.17+). Avoid assuming root paths inside reusable subprojects.
+- Keep configuration inputs documented; avoid arbitrary execute_process/file(DOWNLOAD), eval-like expansion, writes to source trees or environment changes as incidental setup. Read actual command semantics before using newer features.
+Source: [CMake language](https://cmake.org/cmake/help/latest/manual/cmake-language.7.html), [if](https://cmake.org/cmake/help/latest/command/if.html), [set](https://cmake.org/cmake/help/latest/command/set.html).

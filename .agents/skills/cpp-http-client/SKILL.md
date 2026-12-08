@@ -38,6 +38,6 @@ Apply `.codex/rules/cpp_http_client.md` only when independently active. This ski
 
 ## Optional coordination and non-goals
 
-- `cpp-testing` for tests, `cpp-cmake` for build/dependency edits, `qt-core` and `qt-http-client` for Qt-native clients, only when independently active.
+- `cpp-testing` for tests, `cmake-core` for common CMake build/dependency edits and `cpp-cmake` for C++-specific CMake integration, `qt-core` and `qt-http-client` for Qt-native clients, only when independently active.
 - No automatic new dependencies, retry/circuit-breaker frameworks, rate-limiter, SSE client libraries or HTTP server features. Do not impose one logging redaction policy in conflict with an explicitly selected target policy; distinguish application-owned logging from agent output and third-party telemetry.
 - Never run uncontrolled live external requests or install/use services just to prove an example.

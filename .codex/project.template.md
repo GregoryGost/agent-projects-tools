@@ -185,6 +185,7 @@ Selection examples:
 - `c-concurrency`
 - `c-testing`
 - `c-build`
+- `cmake-core`
 - `c-style`
 - `cpp-core`
 - `cpp-style`
@@ -274,6 +275,7 @@ List only additional rule files active in this project.
 - Optional core rules: `<source_code_hygiene.md / none / other>`
 - Code comment quality rule: `<code_comment_quality.md / none>` (select together with `code-comment-quality`)
 - Git rules: `<git.md / none>`
+- CMake rules: `<cmake_core.md / none>`
 - C rules: `<c_core.md / c_concurrency.md / c_testing.md / c_build.md / c_style.md / none>`
 - C++ rules: `<cpp_core.md / cpp_style.md / cpp_cmake.md / cpp_testing.md / cpp_http_client.md / none>`
 - Qt 6 rules: `<qt_core.md / qt_http_client.md / qt_widgets.md / qt_testing.md / qt_quick_qml.md / none>`
@@ -299,6 +301,7 @@ List only reusable skills active in this project.
 
 - Natural-language code prose audit: `<comment-language-audit / none>`
 - Code comment quality skill: `<code-comment-quality / none>` (select together with `code_comment_quality.md`)
+- CMake skills: `<cmake-core / none>`
 - C skills: `<c-core / c-concurrency / c-testing / c-build / c-style / none>`
 - C++ skills: `<cpp-core / cpp-style / cpp-cmake / cpp-testing / cpp-http-client / none>`
 - Qt 6 skills: `<qt-core / qt-http-client / qt-widgets / qt-testing / qt-quick-qml / none>`
@@ -336,6 +339,7 @@ Use only project-declared commands.
 - Format check: `<command or none>`
 - Lint: `<command or none>`
 - Type check / static analysis: `<command or none>`
+- CMake configure/build/test/install/package verification: <existing commands, exact source/binary dirs, target/configuration, matrix and permitted effects / none>
 - C configured toolchain/build verification: <compiler + per-TU dialect/target/config commands / none>
 - C active VS Code diagnostic provider: <selected provider and reachable interface or saved-file CLI fallback / unavailable>
 - C compiler/clangd/static analyzer checks: <selected versions, C-applicable checks, compilation context and commands / none>
@@ -441,7 +445,7 @@ Keep only for exact c_testing.md + c-testing pair. Requires independently active
 
 ## C Build Profile
 
-Keep only for exact c_build.md + c-build pair. Requires independently active c_core.md + c-core. No particular build system implied.
+Keep only for exact c_build.md + c-build pair. Requires independently active c_core.md + c-core. No particular build system implied. For CMake-specific engineering select the independent cmake_core.md + cmake-core pair; no C++ material is required for C-only targets.
 
 - C build enabled: <yes/no>
 - Build system and version: <CMake / Make / Meson / other + actual config paths>
@@ -491,15 +495,31 @@ Keep only when selected; requires the active cpp-core base rule/skill.
 - Formatting scope and public/Qt ABI naming preservation: <changed paths/lines + policy>
 - Active C++ style rule/skill: <cpp_style.md + cpp-style / none>
 
+## CMake Profile
+
+Keep only for selected CMake projects; select exact cmake_core.md + cmake-core pair. The skill can be independently selected without its rule; dependent C++ CMake materials require both. No language or framework profile is implied.
+
+- CMake enabled: <yes/no>
+- Minimum/installed CMake, policy version and preset schema: <verified versions and source paths>
+- Enabled languages and affected targets: <actual languages, target graph and consumers>
+- Configured generator and build configurations: <Ninja/Makefiles/Visual Studio/Xcode/Ninja Multi-Config/other + actual config names>
+- Source/binary dirs and presets: <existing paths + configure/build/test/package/workflow presets when used>
+- Toolchain/SDK and dependency provenance: <existing paths, host/target/ABI, approved sources/provider/offline policy>
+- Compilation database/proven provider: <current compile_commands.json + target/config / alternative selected provider / unavailable>
+- Configure/build/test/install/package matrix and artifact policy: <project-owned commands/paths, permitted effects and cleanup>
+- Export/consumer/package validation: <existing contracts, commands / none>
+- Active CMake rule/skill: <cmake_core.md + cmake-core / none>
+
 ## C++ CMake Profile
 
-Keep only for selected CMake projects; requires the active cpp-core base rule/skill.
+Keep only for selected C++ CMake projects; requires independently active cpp_core.md + cpp-core and cmake_core.md + cmake-core. Common settings belong in CMake Profile, not here. When updating a previously active cpp-cmake profile, explicitly copy and activate the new CMake pair and move existing common fields to CMake Profile as part of the authorized update; validate full closure before use. Do not silently enable unrelated overlays or assume values.
 
-- Minimum/installed CMake and configured generator: <versions + Ninja/Makefiles/Visual Studio/Xcode/Ninja Multi-Config>
-- Build presets/targets/configurations: <existing configure/build/test preset names and targets>
-- Toolchain/SDK and dependency provenance: <existing paths + approved sources>
-- Compilation database/proven provider: <current compile_commands.json + target/config / alternative selected provider / unavailable>
-- Configure/build/matrix commands and artifact policy: <project-owned commands/paths and allowed effects>
+- C++ CMake enabled: <yes/no>
+- C++ targets and effective dialect/features/extensions: <target properties and actual commands>
+- C++ runtime/stdlib/ABI and exceptions/RTTI: <actual target and consumer contracts>
+- Mixed C/C++ linker and language boundaries: <actual target requirements / none>
+- C++ modules and scan/consumer matrix: <supported toolchain/generator/version and commands / none>
+- C++ header/library/plugin consumers and Qt integration if selected: <actual contracts / none>
 - Active C++ CMake rule/skill: <cpp_cmake.md + cpp-cmake / none>
 
 ## C++ Testing Profile

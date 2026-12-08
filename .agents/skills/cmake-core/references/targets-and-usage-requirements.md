@@ -1,0 +1,9 @@
+# Target graph and usage requirements
+
+- Identify real producers and consumers: executable, STATIC, SHARED, MODULE, OBJECT, INTERFACE libraries, IMPORTED targets and ALIAS names. Imported targets describe existing artifacts; aliases are not independently installable/exportable mutable targets. OBJECT libraries have compilation objects, not a normal archive; check exact consuming mechanism.
+- For target_link_libraries and related target commands, PRIVATE applies to the target, PUBLIC to the target and consumers, INTERFACE to consumers. Match header/API and link contracts, not merely dependency names. For static libraries private link dependencies can still be needed to link consumers (LINK_ONLY); do not promise they disappear from export/package dependency resolution.
+- Prefer imported/namespaced targets with declared transitive usage requirements over raw paths or global includes. Verify the package actually exports that name; avoid assuming a target from a different version.
+- Inspect effective include ordering, compile definitions, link options, sources, target properties and transitive consumers. Distinguish interface-only targets from shared/static binary variants; do not change output/library type, visibility or link order without evidence.
+- Use target_sources and file sets when supported and appropriate; distinguish source/build/install interfaces. Avoid writing public absolute dependency include paths into installed interfaces.
+- For reusable projects avoid directory-wide include_directories/link_libraries/add_definitions/flags when a scoped target change suffices; preserve existing intentional directory defaults, do not mass-refactor.
+Sources: [buildsystem](https://cmake.org/cmake/help/latest/manual/cmake-buildsystem.7.html), [target_link_libraries](https://cmake.org/cmake/help/latest/command/target_link_libraries.html), [target_sources](https://cmake.org/cmake/help/latest/command/target_sources.html).

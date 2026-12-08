@@ -1,0 +1,8 @@
+# CTest infrastructure
+
+- Respect existing enable_testing/include(CTest), BUILD_TESTING and add_test registration. CTest is a runner, not a compiler or test framework; build selected test binaries first unless the approved workflow explicitly combines stages. Test design, instrumentation and oracles belong to independently selected testing materials.
+- Use the actual build directory, configuration and runner: ctest --test-dir build -C Release for applicable multi-config workflows; existing test presets may encode filters/environment. Check command version support and actual test registration (ctest -N or JSON listing where supported); listing is not execution.
+- Verify expected tests were selected and executed. A zero-test result may succeed depending on version/options; use --no-tests=error when supported and required, and inspect counts, skipped/disabled tests, failures, timeout and exit status. Focused filters do not prove the full suite.
+- Check test working directory, arguments/environment, fixtures, resource locks, labels, timeout and bounded parallelism. Fixtures may automatically add setup/cleanup tests; preserve ownership and cleanup even on failure. Cross-compiled tests need a real target runner/emulator and configuration.
+- Do not add a framework, test server, CTest dashboard submission, network service or new target just to validate unrelated work. Use authorized isolated fixtures and release owned temporary resources.
+Sources: [CTest CLI](https://cmake.org/cmake/help/latest/manual/ctest.1.html), [add_test](https://cmake.org/cmake/help/latest/command/add_test.html), [CTest module](https://cmake.org/cmake/help/latest/module/CTest.html).
