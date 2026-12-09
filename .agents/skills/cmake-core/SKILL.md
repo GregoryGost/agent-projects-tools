@@ -41,3 +41,5 @@ Read AGENTS.md, CODEX_PROJECT.md and the actual relevant build configuration. Th
 | Versioned official contracts and supplemental guidance | references/official-sources.md |
 
 Load only relevant references. Coordinate language/ABI concerns with independently active c-core/c-build or cpp-core/cpp-cmake; test design and framework semantics belong to independently active specialized materials. CMake mechanics are owned here, not duplicated in language overlays.
+
+When independently active, android-ndk-jni owns Android NDK/ABI/API/page-size and loader contracts, android-gradle owns AGP externalNativeBuild and APK/AAB packaging. CMake target/toolchain mechanics remain here. Neither Android material is required for general CMake.

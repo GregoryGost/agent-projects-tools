@@ -39,3 +39,5 @@ The transitive Kotlin core rule/skill pair must also be active. Apply kotlin_flo
 - Treat loss, replay, cancellation of processing, ordering, buffer capacity and terminal behavior as contract decisions. No generic event bus, retry, caching or architecture pattern by default.
 - Bind sharing/collection/callbacks to actual owners, stop resources when the contract requires, handle failures deliberately. Android Lifecycle/Compose collection is a separate platform concern, not a generic requirement.
 - No implicit dependency changes, blanket opt-in or unreliable acceptance claims. Report evidence, smallest correction, final validation and uncertainties.
+
+When independently active, android-core owns ViewModel/lifecycle state, repeatOnLifecycle and restoration; android-compose owns collectAsStateWithLifecycle and composition lifetime. Keep Flow delivery and sharing contracts here; lifecycle collection does not turn a hot stream into durable storage.

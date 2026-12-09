@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android Compose"
+  short_description: "Compose UI, state, navigation and accessibility"
+  default_prompt: "Use $android-compose to review state, effects, navigation, UI accessibility and measured Compose performance."

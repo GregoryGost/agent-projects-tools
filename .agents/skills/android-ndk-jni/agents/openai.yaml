@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android NDK JNI"
+  short_description: "NDK, JNI, ELF, ABI and native resource ownership"
+  default_prompt: "Use $android-ndk-jni to verify JNI/ART, ABI, threads, FD and memory ownership, native packaging and runtime compatibility."

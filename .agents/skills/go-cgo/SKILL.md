@@ -52,3 +52,5 @@ Load only relevant references, official-sources.md for version-sensitive/dispute
 ## Optional coordination
 
 When independently active, go-testing and c-testing own their language test engineering; c-concurrency owns deeper native synchronization; c-build and cmake-core own their build domains; cpp-core handles actual C++ implementation; go-security and go-observability own their selected project policies. None is a hard dependency here. Platform-specific JNI/Android/Windows guidance applies only to actual selected APIs; no platform or dependency is implied.
+
+When independently active, android-ndk-jni owns JNI/ART references and attachment, Android NDK/ABI/ELF, page-size and Android FD semantics; android-vpn owns TUN and session policy. Keep Go pointer/allocator/runtime lifecycle guarantees here. Never infer Android, JNI or VPN activation from cgo alone.

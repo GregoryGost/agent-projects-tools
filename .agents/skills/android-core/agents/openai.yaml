@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android Core"
+  short_description: "Android SDK, lifecycle, architecture and data"
+  default_prompt: "Use $android-core to review Android component lifetime, architecture, state, data and API compatibility."

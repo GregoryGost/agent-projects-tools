@@ -43,3 +43,5 @@ Apply kotlin_coroutines.md only when independently active. Validate the complete
 - Protect composite invariants and queue capacity. Verify cancelled, failed and successful paths release owned resources; distinguish request to cancel from confirmed termination.
 - Flow/StateFlow specifics belong to independently active kotlin-flow. Android lifecycle scopes and Main availability are platform-specific.
 - Report source, lifetime/cancellation/failure evidence, minimal correction, checks and uncertainty. Preserve request routing, architecture/DBA gates and test/process ownership.
+
+When independently active, android-core owns Android lifecycle scope selection and repeatOnLifecycle, android-compose owns composition effects and lifecycle-aware UI collection, and android-vpn owns VPN session/worker termination. Preserve coroutine cancellation contracts; no Android runtime or overlay is implied by Kotlin coroutine activation.

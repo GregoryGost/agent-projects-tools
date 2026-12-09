@@ -218,6 +218,13 @@ Selection examples:
 - `kotlin-coroutines`
 - `kotlin-flow`
 - `kotlin-testing`
+- `android-core`
+- `android-gradle`
+- `android-compose`
+- `android-testing`
+- `android-ndk-jni`
+- `android-vpn`
+- `android-security`
 - `csharp-core`
 - `csharp-style`
 - `unity-core`
@@ -284,6 +291,7 @@ List only additional rule files active in this project.
 - Python/backend rules: `<python_fastapi.md / python_cashews_cache.md / python_nats_kv_cache.md / none>`
 - Formatting/linting rules: `<csharp_style.md / prettier_formatting.md / eslint_typescript.md / none>`
 - Kotlin rules: `<kotlin_core.md / kotlin_coroutines.md / kotlin_flow.md / kotlin_testing.md / none>`
+- Android rules: `<android_core.md / android_gradle.md / android_compose.md / android_testing.md / android_ndk_jni.md / android_vpn.md / android_security.md / none>`
 - Language rules: `<csharp_core.md / typescript_core.md / typescript_jest_testing.md / none / other>`
 - Game/engine rules: `<unity_core.md / unity_editor.md / unity_testing.md / unity_cli.md / none>`
 - DCC/asset rules: `<blender_core.md / blender_modeling.md / blender_materials_texturing.md / blender_rigging_animation.md / blender_mcp.md / blender_unity.md / none>`
@@ -309,6 +317,7 @@ List only reusable skills active in this project.
 - Go skills: `<go-core / go-cgo / go-testing / go-observability / go-security / go-http-client / go-local-cache / go-nats-kv-cache / go-huma-v2 / go-gorm / go-gorm-sqlite-goose / none>`
 - Python skills: `<python-core / python-testing / python-fastapi-expert / python-cashews-cache / python-nats-kv-cache / none / other>`
 - Kotlin skills: `<kotlin-core / kotlin-coroutines / kotlin-flow / kotlin-testing / none>`
+- Android skills: `<android-core / android-gradle / android-compose / android-testing / android-ndk-jni / android-vpn / android-security / none>`
 - Language skills: `<csharp-core / typescript-core / typescript-jest-testing / none / other>`
 - Formatting/linting skills: `<csharp-style / prettier-formatting / eslint-typescript / none>`
 - Game/engine skills: `<unity-core / unity-editor / unity-testing / unity-cli / none>`
@@ -380,6 +389,13 @@ Use only project-declared commands.
 - Kotlin tests: `<selected runner + focused/required suite commands and target/source set/variant / none>`
 - Kotlin concurrency/resource diagnostics (optional): `<supported tools + authorized isolated scenario/commands / none>`
 - Kotlin coverage/benchmark checks (optional): `<selected tool/metric/target/commands / none>`
+- Android Gradle compile/lint/manifest/dependency checks: `<actual Wrapper tasks, module, variant, diagnostics and permitted effects / none>`
+- Android packaging and signing: `<APK/AAB/splits, signer/manifest/ABI inspection, artifact hashes / none>`
+- Android unit/instrumentation/UI/system tests: `<runner + task/filter, variant, device serial/API/ABI, permitted install/state/cleanup / none>`
+- Android emulator/physical device and Logcat checks: `<authorized AVD/serial, bounded start/readiness, runtime diagnostics and owned cleanup / none>`
+- Android NDK/JNI checks: `<native build, ELF/ZIP alignment, actual 4/16 KB runtime, CheckJNI/sanitizers as applicable / none>`
+- Android VPN runtime/data-path checks: `<authorized device/network/test endpoints, consent, route/DNS/leak, handover/stop scenarios / none>`
+- Android security checks: `<actual release variant, authorized negative tests, threat/MASVS scope and evidence / none>`
 - Unit tests: `<command or none>`
 - Integration tests: `<command or none>`
 - Parallel tests / pytest-xdist: `<command or none>`
@@ -671,6 +687,109 @@ Keep only for the exact kotlin_testing.md + kotlin-testing pair. Requires indepe
 - Real concurrency checks (when relevant): <representative runtime, bounded stress/interleaving checks / none>
 - Coverage and benchmark policy: <selected tool/metric/source scope/threshold/commands / disabled>
 - Active Kotlin testing rule/skill: <kotlin_testing.md + kotlin-testing / none>
+
+## Android Core Profile
+
+Keep only for a verified Kotlin Android application/library using the exact android_core.md + android-core pair. Requires independently active kotlin_core.md + kotlin-core. Select coroutine and Flow pairs separately when their guidance is needed; no Hilt, Room, DataStore, Compose or WorkManager dependency is implied.
+
+- Android core enabled: <yes/no>
+- Modules, app IDs, namespaces, process/component and source-set boundaries: <actual paths and roles>
+- SDK and supported device/API behavior: <compileSdk, minSdk, targetSdk, extension/features, supported combinations and source of truth>
+- Lifecycle, UI/data/domain ownership and state restoration: <component/ViewModel scope, authoritative state, persistent vs saved state, process-death contract>
+- Selected AndroidX/framework and DI/storage versions: <actual libraries, Hilt/Room/DataStore/WorkManager or alternatives / none>
+- Background work/service policy: <owner, foreground type/permissions, job constraints, shutdown>
+- Persistence and migration policy: <stores, schemas, versions, migration/backup and gates / none>
+- Permissions, exported components, intents, network and callback owners: <actual contract; security policy in Android Security Profile if selected>
+- Active Android core rule/skill: <android_core.md + android-core / none>
+
+## Android Gradle Profile
+
+Keep only for Android Gradle builds; select exact android_gradle.md + android-gradle pair. The skill has no required material dependencies; its rule requires that skill. No Kotlin source, native language or Android application framework is implied.
+
+- Android Gradle enabled: <yes/no>
+- Wrapper, distribution checksum and AGP: <actual versions/paths and compatibility matrix>
+- JDK/Gradle daemon and compilation toolchains: <versions, source/target/jvmTarget, desugaring>
+- Kotlin integration and processors: <built-in/external/none by module, resolved KGP, compiler plugins, KSP/kapt versions / none>
+- SDK and native build settings: <actual SDK/build tools and module SDK levels; NDK/CMake/ABI or reference Android NDK JNI Profile / none>
+- Settings, repositories, catalogs, BOMs and resolved dependency policy: <paths/constraints and approved sources>
+- Locking and verification: <configurations/mode/lockfiles, verification metadata/mode, authorized update policy / not configured>
+- Modules, build types, flavors, source sets and required variants: <actual graph and artifact matrix>
+- Manifest/resource merge and generated sources: <paths and validation>
+- Packaging, signing, R8 and distribution: <APK/AAB/splits, expected signer, artifact/mapping/symbol handling, no secret values>
+- CI/cache/tooling and lint/diagnostics: <authorized commands, versioned environment, baseline and required gates>
+- Active Android Gradle rule/skill: <android_gradle.md + android-gradle / none>
+
+## Android Compose Profile
+
+Keep only for the exact android_compose.md + android-compose pair. Requires independently active android_core.md + android-core and its transitive Kotlin core pair. Select coroutine/Flow materials independently where used; no navigation/design dependency is implied.
+
+- Android Compose enabled: <yes/no>
+- Compose runtime/UI/compiler plugin, BOM and Material versions: <resolved versions and modules>
+- State, actions, ViewModel/screen owner and composition effects: <ownership, collection, restoration and cancellation>
+- Navigation and deep links: <actual implementation/version, argument and back-stack contracts / none>
+- Design system, window/insets/adaptive policy: <existing tokens, supported sizes/postures, font scale, RTL/theme>
+- Accessibility/semantics and visual acceptance: <required behaviors, devices, approved references>
+- UI performance and previews: <selected tools, release-like benchmark workload/commands / none>
+- Active Android Compose rule/skill: <android_compose.md + android-compose / none>
+
+## Android Testing Profile
+
+Keep only for the exact android_testing.md + android-testing pair. Requires independently active android_core.md + android-core and kotlin_testing.md + kotlin-testing, including their transitive Kotlin core pair. No Compose, native engine, emulator or particular test framework is implied.
+
+- Android testing enabled: <yes/no>
+- Source sets, runners/frameworks and versions: <JVM/AndroidX Test/Compose/Espresso/UI Automator/other as selected>
+- Required test boundaries and independent oracles: <unit, simulated, instrumentation, UI/system, hardware, native, performance as applicable>
+- Device and artifact matrix: <API, target behavior, ABI, page size, variant, window/hardware and required coverage>
+- ADB/emulator/physical device authorization and ownership: <serial/AVD, allowed operations, fixtures, isolated data and cleanup>
+- Logs/diagnostics and evidence policy: <targeted Logcat, test count, artifacts/hashes, reports, redaction>
+- Lifecycle, permission, failure and restoration scenarios: <requirements and approved commands>
+- Performance and coverage: <selected metric/threshold/runner and representative workload / none>
+- Active Android testing rule/skill: <android_testing.md + android-testing / none>
+
+## Android NDK JNI Profile
+
+Keep only for the exact android_ndk_jni.md + android-ndk-jni pair. The skill has no required material dependencies; its rule requires that skill. Independently select actual C/C++/Go/CMake/Kotlin materials for their domains. No particular native language, build system, or VPN is implied.
+
+- Android NDK JNI enabled: <yes/no>
+- Native boundary and actual implementations: <managed declarations, generated headers, JNI registration, native libraries and consumers>
+- NDK, Clang/linker, C/C++ runtime and native API: <versions, compiler target/flags, supported minSdk>
+- ABI and page-size matrix: <actual architectures, 4/16 KB support and delivery requirements>
+- Build/packaging pipeline: <AGP externalNativeBuild/CMake/ndk-build/external artifacts, per-ABI paths, prebuilt/transitive SO provenance>
+- ABI, ELF and loader contracts: <type/struct mapping, exports, dependencies, R8 keep names/signatures, symbols>
+- Reference/thread/callback and memory ownership: <JNI local/global/weak refs, attach/detach, allocator, synchronization and drain>
+- FD and runtime lifecycle: <borrow/dup/transfer/close, startup failure, stop/drain, library/runtime residence; Go CGO Profile if selected>
+- Validation: <ELF/ZIP/bundle split checks, actual runtime API/ABI/page-size, CheckJNI/sanitizers/symbolication and required commands>
+- Active Android NDK JNI rule/skill: <android_ndk_jni.md + android-ndk-jni / none>
+
+## Android VPN Profile
+
+Keep only for the exact android_vpn.md + android-vpn pair. Requires independently active android_core.md + android-core and android_security.md + android-security, including transitive Kotlin core. No specific protocol, native engine, dynamic routing, pre-connect mechanism or UI is implied.
+
+- Android VPN enabled: <yes/no>
+- Backend and versions: <VpnService engine / VpnManager profile / selected supported implementation, capability/API/feature matrix>
+- Consent, permissions, service and notification: <prepare/provision, revoke, FGS type and restrictions, user control>
+- Desired/observed session state and ownership: <generation, readiness, stop/drain, retry, profile-switch contract>
+- TUN/FD and native engine boundary (if applicable): <transfer/close, blocking/wakeup, resource owner / not applicable>
+- Upstream socket protection and network selection: <protect/bind/DNS, callbacks and handover>
+- Traffic policy: <IPv4/IPv6, routes/include/exclude, per-app, DNS, MTU, bypass, fail-open/fail-closed and replacement semantics>
+- Profile/endpoint/credentials: <storage references without secret values, authentication and preconditions / none>
+- Background and recovery: <always-on/lockdown, Doze, process death, retry/cancellation, battery policy>
+- Device/data-path validation and distribution: <authorized scenarios, test endpoints, leak/FD checks, applicable channel policy / none>
+- Active Android VPN rule/skill: <android_vpn.md + android-vpn / none>
+
+## Android Security Profile
+
+Keep only for the exact android_security.md + android-security pair. Requires independently active android_core.md + android-core and its transitive Kotlin core pair. No particular crypto, storage, transport or testing library is implied.
+
+- Android security enabled: <yes/no>
+- Threat model, assets and trust boundaries: <actual requirements, data classes, actor capabilities, residual risk>
+- Key/secret storage and recovery: <Keystore alias lifecycle, security level/auth requirements, encrypted record format, rotation/invalidation; no secret values>
+- Permissions, IPC, URI and external inputs: <effective export/access/caller validation, pending intents, deep links, import/export>
+- TLS and network security: <actual platform/custom/native stacks, trust/hostname policy, NSC, pinning/rotation if selected>
+- Backup, restore and device transfer: <rules, excluded data, recovery, OEM/API scope>
+- Sensitive data logging/diagnostics: <redaction, retention, access and allowed evidence>
+- Release/supply chain and security gates: <signing, variant, dependencies, selected MASVS/MASTG controls and commands>
+- Active Android security rule/skill: <android_security.md + android-security / none>
 
 ## C# Profile
 

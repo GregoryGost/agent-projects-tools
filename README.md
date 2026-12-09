@@ -200,6 +200,10 @@ max_concurrent_threads_per_session = 4
 | Qt 6 Testing и Quick/QML | `qt_testing.md` + `qt-testing`: QTest, QSignalSpy, GUI/event-loop tests; `qt_quick_qml.md` + `qt-quick-qml`: QML modules, bindings, qmllint/qmlls, C++ integration |
 | Kotlin core | `kotlin_core.md` + `kotlin-core`: идиомы, null safety, типы, архитектура/API, Java interop, ресурсы, toolchain и диагностика |
 | Kotlin Coroutines, Flow и тестирование | `kotlin_coroutines.md` + `kotlin-coroutines`, `kotlin_flow.md` + `kotlin-flow`, `kotlin_testing.md` + `kotlin-testing`: structured concurrency, Job/scope, cancellation, StateFlow/SharedFlow, backpressure, virtual time и lifecycle tests |
+| Android SDK и архитектура | `android_core.md` + `android-core`: components, lifecycle, ViewModel, Hilt, Room, DataStore, state и permissions |
+| Android Gradle | `android_gradle.md` + `android-gradle`: AGP, Kotlin DSL, built-in Kotlin, versions/locks/verification, variants, APK/AAB и CI |
+| Android Compose и testing | `android_compose.md` + `android-compose`, `android_testing.md` + `android-testing`: Material 3, UI state, navigation/accessibility, JVM/instrumentation, ADB и device matrix |
+| Android native, VPN и security | `android_ndk_jni.md` + `android-ndk-jni`, `android_vpn.md` + `android-vpn`, `android_security.md` + `android-security`: JNI, ELF/ABI/16 КБ, TUN FD, protect, routing, lifecycle, Keystore, IPC, TLS и backup |
 | C# core и style | `csharp_core.md`, `csharp-core`, `csharp_style.md`, `csharp-style` для version-aware C#, `.editorconfig`-first naming/formatting и безопасных style-изменений |
 | Unity 6.3 | `unity_core.md`, `unity-core`, `unity_editor.md`, `unity-editor`, `unity_testing.md`, `unity-testing` для Unity 6000.3.x runtime/Editor/test boundaries |
 | Official Unity CLI | `unity_cli.md`, `unity-cli` для официального Unity CLI; priority baseline `1.0.0-beta.10`, `unity mcp`/live Editor + Pipeline command discovery, batch/CI fallback и routed side effects |
@@ -296,6 +300,31 @@ Kotlin Language Server JetBrains, IDE inspections, detekt/ktlint, coroutine debu
 Официальные источники: [Kotlin Coding Conventions](https://kotlinlang.org/docs/coding-conventions.html), [Language guide](https://kotlinlang.org/docs/home.html), [Library authors' guidelines](https://kotlinlang.org/docs/api-guidelines-introduction.html), [Coroutines guide](https://kotlinlang.org/docs/coroutines-guide.html), [kotlinx.coroutines API](https://kotlinlang.org/api/kotlinx.coroutines/), [kotlinx-coroutines-test](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/). Подробные тематические материалы и источники находятся в references/ каждого пакета; применяются только к релевантной задаче.
 
 Android, Compose, ViewModel, lifecycle scopes, Ktor и другие фреймворки не активируются автоматически. Общие Kotlin-профили не навязывают MVVM/MVI/Clean Architecture, DI-фреймворки, фиксированную версию языка, сторонние библиотеки или новые субагентные роли.
+
+## Android — SDK, сборка, UI, native, VPN и безопасность
+
+Android-профили дополняют языковые материалы и выбираются независимо. Базовые правила обязательны только в указанных hard dependencies; ни наличие SDK, ни библиотека, ни упоминание Android не активируют материал.
+
+| Rule + skill | Предметная область | Обязательные пары rule + skill |
+| --- | --- | --- |
+| `android_core.md + android-core` | SDK, Activity/Fragment/Service, lifecycle, ViewModel, Hilt, Room, DataStore, permissions, state, connectivity | `kotlin_core.md + kotlin-core` |
+| `android_gradle.md + android-gradle` | AGP, Kotlin DSL, built-in Kotlin, catalogs/BOM, locking/verification, variants, R8, APK/AAB, CI | Нет |
+| `android_compose.md + android-compose` | Compose/Material 3, UDF, hoisting, effects, stability, navigation, adaptive layouts, accessibility | `android_core.md + android-core` |
+| `android_testing.md + android-testing` | Unit/instrumentation, Compose/Espresso, UI Automator, ADB, эмуляторы, Logcat, физические устройства | `android_core.md + android-core`, `kotlin_testing.md + kotlin-testing` |
+| `android_ndk_jni.md + android-ndk-jni` | JNI/ART, C ABI, ELF/ABI, references, native threads, memory/FD, 16-КБ страницы | Нет |
+| `android_vpn.md + android-vpn` | VpnService/VpnManager, TUN, protect, split routing/DNS, FGS, reconnect, Doze, leak checks | `android_core.md + android-core`, `android_security.md + android-security` |
+| `android_security.md + android-security` | Keystore, secrets, permissions, IPC, TLS, Network Security Config, backup/restore, MASVS | `android_core.md + android-core` |
+
+Каждое правило требует свой skill. Для зависимых Android-профилей активируйте **все** требуемые пары, включая транзитивные зависимости, через точные Active Rules/Active Skills, Active Stack Profiles или enabled sections из шаблона; проверяйте `material_dependencies.md`. Для самостоятельного skill без hard dependencies его rule не активируется автоматически. При разрешённом обновлении целевого проекта копируйте новые выбранные пакеты целиком и синхронизируйте профиль по фактическому стеку. Не включайте все семь по умолчанию и не изменяйте существующий профиль без разрешения.
+
+- Для Kotlin + Compose с Flow выбираются также `kotlin-coroutines` и `kotlin-flow` и их rule-пары; `android-gradle` и `android-testing` — по реальным сборочным и тестовым задачам. Для Android Views Compose не нужен. Hilt, Room, DataStore и WorkManager — варианты по потребности, а не обязательные библиотеки.
+- Для JNI + C выбирайте `c-core` и применимые C-профили, C++ — отдельно при фактическом C++, CMake — `cmake-core`, C++ CMake — `cpp-cmake` по выбранной сборке. Go c-shared дополнительно требует явно выбранные Go/C/CGO материалы согласно их собственным зависимостям. JNI отвечает за JVM references, ART и Android ABI, CGO — за Go/C; остановка VPN-сессии не разрешает выгрузку Go runtime.
+- Для VPN с системным IKEv2 native-профиль не обязателен. VpnService, VpnManager, TUN ownership, dynamic routes и fail-open/fail-closed оцениваются по реальным публичным API, backend и требованиям. BGP, ICMP preconditions или конкретный протокол не подразумеваются.
+- Фиксируйте фактические minSdk/targetSdk/compileSdk, API/device/ABI, AGP/Gradle/JDK/KGP, built-in Kotlin mode, SDK/NDK и библиотечные версии. Version Catalog не заменяет locking/verification. AGP 9+ проверяйте по release-specific migration docs; не навязывайте latest.
+- В Android SDK/NDK/Gradle и тестовых командах учитывайте side effects (скачивание SDK/артефактов, лицензии, установка APK, изменение device settings). Указывайте явно разрешённые команды, устройства/serial, варианты, владельцев процессов и cleanup. Не останавливайте чужой ADB/Gradle/эмулятор. Сборка и previews не доказывают runtime acceptance; отсутствие обязательной проверки — NOT VERIFIED.
+- Для native поставки проверяйте каждый SO, ELF PT_LOAD, ZIP alignment финальных APK/splits и фактическое выполнение на требуемом 4/16-КБ runtime. Для VPN — реальный трафик IPv4/IPv6/DNS/маршрутизацию и состояние при отказе; для security — actual release variant, IPC/TLS/Keystore/backup по threat model.
+
+Первичные источники: [Android architecture](https://developer.android.com/topic/architecture/recommendations), [AGP](https://developer.android.com/build/releases/gradle-plugin), [built-in Kotlin](https://developer.android.com/build/migrate-to-built-in-kotlin), [Gradle](https://docs.gradle.org/current/userguide/userguide.html), [Compose](https://developer.android.com/develop/ui/compose), [Android testing](https://developer.android.com/training/testing/fundamentals), [JNI](https://developer.android.com/ndk/guides/jni-tips), [16 KB](https://developer.android.com/guide/practices/page-sizes), [VPN](https://developer.android.com/develop/connectivity/vpn), [Keystore](https://developer.android.com/privacy-and-security/keystore), [OWASP MASVS](https://mas.owasp.org/MASVS/). В каждом новом пакете есть тематические references, review-checklist и official-sources; используйте документы применимой версии и реальный проектный контекст.
 
 ## Профили C# и Unity 6.3
 
