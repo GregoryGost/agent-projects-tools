@@ -10,4 +10,4 @@ The following sources establish the protocol/platform contracts or are the prima
 - [RFC 4632](https://www.rfc-editor.org/rfc/rfc4632): CIDR and longest-prefix routing.
 - [Linux socket(7)](https://man7.org/linux/man-pages/man7/socket.7.html), [ip(7)](https://man7.org/linux/man-pages/man7/ip.7.html), [epoll(7)](https://man7.org/linux/man-pages/man7/epoll.7.html): Linux-specific contracts.
 - [Linux TUN/TAP](https://docs.kernel.org/networking/tuntap.html): packet formats, PI flag, multiqueue; [segmentation offloads](https://docs.kernel.org/networking/segmentation-offloads.html): offload semantics. Consult target kernel/OS docs for differences.
-- Research scope: RFC 9293/8200/1812/8085 and Linux TUN/TAP were retrieved; not every listed RFC section, erratum or platform API was exhaustively audited. Treat additional links as authoritative lookup points, not proof of an untested target.
+- Research scope: RFC 9293/8200/1812/8085/8899 and Linux TUN/TAP were retrieved; not every listed RFC section, erratum or platform API was exhaustively audited. Treat additional links as authoritative lookup points, not proof of an untested target.
