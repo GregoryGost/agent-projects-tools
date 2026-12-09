@@ -7,7 +7,7 @@ Cross builds require the correct C/C++ target compiler and libraries; host heade
 Go's build cache may not notice changes to externally linked native libraries or headers outside tracked package inputs. Inspect dependency provenance and use an approved targeted rebuild or go build -a when needed; no unconditional cache purge. Inspect actual produced architecture, exported symbols, runtime dependencies and consumer linkage using project-supported tools (readelf/objdump/nm, otool, dumpbin or equivalents). A host build or cross-compile alone is not runtime verification. Respect command/cache/network/artifact policy; cleanup only owned temporary outputs.
 
 **Bad:** use host gcc for a different target; use CGO_ENABLED=0 as proof the cgo path builds; check only the generated .h.
-**Good:** verify target compiler and SDK and compile/link a real native caller; run on each required supported target or report NOT VERIFIED.
+**Good:** verify target compiler and SDK, exercise the Go-to-C path against the actual native dependency or compile/link a real native caller for an exported ABI; run on each required supported target or report NOT VERIFIED.
 
 Sources: [cmd/cgo](https://pkg.go.dev/cmd/cgo), [cmd/go build modes and caching](https://pkg.go.dev/cmd/go), [Go toolchain](https://go.dev/doc/toolchain), target compiler/SDK docs. Coordinate independently active c-build/cmake-core for their actual scope.
 

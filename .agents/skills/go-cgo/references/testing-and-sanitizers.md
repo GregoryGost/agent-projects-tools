@@ -8,6 +8,12 @@ Use the project's declared commands, permissions, effective Go/compiler/target v
 - For changed imported C ABI, exercise the actual Go-to-C binding with the selected native library. For changed exported ABI, compile/link/run a native test consumer against the generated header/artifact. Test calls from real foreign threads and reentrant callbacks when supported. Cross-build/symbol checks do not prove execution on target. For fatal runtime, invalid pointer or host-failure tests use disposable subprocesses and check exit behavior; do not deliberately corrupt the working host or unload the Go runtime in acceptance.
 - Use matching deterministic success/failure/partial-init, zero/boundary lengths, overflow, registration failures and drain races, cancellation/blocking, FD ownership/reuse, callback after stop, supported restart and leak tests. Assert actual observable outcomes, not only lack of a crash. Check asynchronous completion rather than sleeps. Cleanup owned test processes, files, handles, native allocations and artifacts.
 
-Example command shape (only if authorized/supported): CGO_ENABLED=1 go test -count=1 ./affected/... ; GOEXPERIMENT=cgocheck2 CGO_ENABLED=1 go test -count=1 ./affected/... ; separate race/sanitizer configurations as selected. For ordinary CGO test packages use the actual toolchain's supported go test -race, go test -asan or go test -msan flags in separate appropriate configurations, not an assumed combination. Substitute real package scope and target; c-shared/c-archive requires rebuilding the artifact and running host tests with it.
+Example command shapes (only if authorized/supported; substitute the actual package scope and target):
+```sh
+CGO_ENABLED=1 go test -count=1 ./affected/...
+GOEXPERIMENT=cgocheck2 CGO_ENABLED=1 go test -count=1 ./affected/...
+```
+
+Select separate race/sanitizer configurations where relevant: the actual toolchain's supported go test -race, go test -asan or go test -msan flags, not an assumed combination. For c-shared/c-archive, rebuild the actual library and run the native host tests against that exact artifact.
 
 Sources: [cmd/cgo](https://pkg.go.dev/cmd/cgo), [Go 1.21](https://go.dev/doc/go1.21), [cmd/go](https://pkg.go.dev/cmd/go), [race detector](https://go.dev/doc/articles/race_detector), [Clang sanitizer docs](https://clang.llvm.org/docs/), [GCC instrumentation](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html).

@@ -54,4 +54,12 @@ int main(void) {
 }
 ```
 
-On a compatible Linux toolchain the command shapes are: build from the Go package with CGO_ENABLED=1 go build -buildmode=c-shared -o <output>/libboundary.so . ; compile the external host with cc -pthread -I<output> host.c -L<output> -lboundary -o <output>/host ; run with a scoped loader path (e.g. LD_LIBRARY_PATH=<output> <output>/host on Linux). Use actual authorized absolute paths and selected compiler. Do not change global loader configuration or unload the library; process exit ends this fixture. A successful single call does not establish production drain or repeated-load safety.
+On a compatible Linux toolchain, set out and host_src to the actual authorized absolute paths (the output directory must already exist and host_src must point to the separate host.c). Run from the directory with library.go. The named Go file is self-contained and does not require adding a module; a real multi-file binding should use its existing project build instead.
+
+```sh
+CGO_ENABLED=1 go build -buildmode=c-shared -o "$out/libboundary.so" library.go
+cc -pthread -I"$out" "$host_src" -L"$out" -lboundary -o "$out/host"
+LD_LIBRARY_PATH="$out" "$out/host"
+```
+
+Use the selected compiler and run these in sequence, stopping on failure. Where the toolchain supports it, set GOEXPERIMENT=cgocheck2 for a separate pointer-check build. Do not change global loader configuration or unload the library; process exit ends this fixture. A successful single call does not establish production drain or repeated-load safety.
