@@ -1,0 +1,12 @@
+# Performance at the language boundary
+
+Measure representative workloads before changing copies, allocations, boundary frequency, worker scheduling or ABI. Go-to-C and C-to-Go transitions have platform/toolchain-dependent costs; no universal nanosecond number. Distinguish transition overhead, data conversion/copies, Go/native allocations, callback work, native blocking and OS-thread pressure. Benchmark both directions if used, and the complete latency/throughput path; isolate microbenchmarks from production acceptance. Compare identical build flags, target, workload, compiler/SDK, versions and warm-up; record variance, bytes/op, allocs/op, tail latency and throughput as relevant.
+
+runtime.NumCgoCall and /cgo/go-to-c-calls:calls count Go-to-C calls, not all foreign transitions. Measure deltas over a known interval. Go B/op and heap profiles exclude native allocations; inspect native heap/RSS/thread count where relevant. Profile under comparable conditions; avoid adding profiler, PGO, telemetry or native allocator without authorization.
+
+Reduce excessive fine-grained transitions through batching/bulk operations only if latency, cancellation, memory bounds and API permit. Prefer copies if they are adequate; zero-copy needs ownership and correctness evidence. Reuse buffers/Pinner only with proven lifetime separation and bounded retention. Cap parallel blocking native operations where measurement and requirements warrant.
+
+Go 1.24 introduced #cgo noescape and #cgo nocallback. noescape promises no Go pointer escapes through the C call, including passing it back to Go; nocallback promises no call back into Go. Prove the full relevant native call graph (indirect calls, hooks, callbacks, retained pointers and linked versions); do not infer safety from a function name or one test. Incorrect noescape can corrupt memory; incorrect nocallback can panic. Keep default behavior absent proof and a measured benefit; rerun validation when native code changes.
+
+**Bad:** annotate every native call for speed, or disable pointer checks for production acceptance.
+**Good:** benchmark baseline and candidate, inspect native implementation and verify each annotation's exact contract before enabling it. Sources: [cgo optimizations](https://pkg.go.dev/cmd/cgo#hdr-Optimizing_calls_of_C_code), [Go 1.24](https://go.dev/doc/go1.24), [runtime metrics](https://pkg.go.dev/runtime/metrics), [NumCgoCall](https://pkg.go.dev/runtime#NumCgoCall), [testing](https://pkg.go.dev/testing).

@@ -198,6 +198,7 @@ Selection examples:
 - `qt-testing`
 - `qt-quick-qml`
 - `go-core`
+- `go-cgo`
 - `go-testing`
 - `go-observability`
 - `go-security`
@@ -279,7 +280,7 @@ List only additional rule files active in this project.
 - C rules: `<c_core.md / c_concurrency.md / c_testing.md / c_build.md / c_style.md / none>`
 - C++ rules: `<cpp_core.md / cpp_style.md / cpp_cmake.md / cpp_testing.md / cpp_http_client.md / none>`
 - Qt 6 rules: `<qt_core.md / qt_http_client.md / qt_widgets.md / qt_testing.md / qt_quick_qml.md / none>`
-- Go rules: `<go_core.md / go_testing.md / go_observability.md / go_security.md / go_http_client.md / go_local_cache.md / go_nats_kv_cache.md / go_huma_v2.md / go_gorm.md / go_gorm_sqlite_goose.md / none>`
+- Go rules: `<go_core.md / go_cgo.md / go_testing.md / go_observability.md / go_security.md / go_http_client.md / go_local_cache.md / go_nats_kv_cache.md / go_huma_v2.md / go_gorm.md / go_gorm_sqlite_goose.md / none>`
 - Python/backend rules: `<python_fastapi.md / python_cashews_cache.md / python_nats_kv_cache.md / none>`
 - Formatting/linting rules: `<csharp_style.md / prettier_formatting.md / eslint_typescript.md / none>`
 - Kotlin rules: `<kotlin_core.md / kotlin_coroutines.md / kotlin_flow.md / kotlin_testing.md / none>`
@@ -305,7 +306,7 @@ List only reusable skills active in this project.
 - C skills: `<c-core / c-concurrency / c-testing / c-build / c-style / none>`
 - C++ skills: `<cpp-core / cpp-style / cpp-cmake / cpp-testing / cpp-http-client / none>`
 - Qt 6 skills: `<qt-core / qt-http-client / qt-widgets / qt-testing / qt-quick-qml / none>`
-- Go skills: `<go-core / go-testing / go-observability / go-security / go-http-client / go-local-cache / go-nats-kv-cache / go-huma-v2 / go-gorm / go-gorm-sqlite-goose / none>`
+- Go skills: `<go-core / go-cgo / go-testing / go-observability / go-security / go-http-client / go-local-cache / go-nats-kv-cache / go-huma-v2 / go-gorm / go-gorm-sqlite-goose / none>`
 - Python skills: `<python-core / python-testing / python-fastapi-expert / python-cashews-cache / python-nats-kv-cache / none / other>`
 - Kotlin skills: `<kotlin-core / kotlin-coroutines / kotlin-flow / kotlin-testing / none>`
 - Language skills: `<csharp-core / typescript-core / typescript-jest-testing / none / other>`
@@ -923,6 +924,26 @@ Keep only when Go is active. The base Go pair is framework-neutral.
 - Performance/PGO policy (optional): `<none / approved benchmarks and profile source + output/retention + baseline build flags>`
 - Idiomatic design and review sources: `<project conventions + versioned Go spec/release notes + go-core references / project-specific / none>`
 - Active Go rule/skill: `<go_core.md + go-core / none>`
+
+## Go CGO Profile
+
+Keep only for the exact go_cgo.md + go-cgo pair. Requires independently active go_core.md + go-core and c_core.md + c-core. Validate the full dependency closure before use. This section supplements the Go Profile and C Core Profile; reference their verified settings instead of duplicating them. Presence of CGO or a native dependency does not activate materials. Keep actual contracts/paths and use none/not applicable for unused mechanisms; unknown required information is unresolved, not none.
+
+- Boundary direction and scope: <Go to C / C to Go / both + owned binding paths, native callers>
+- Effective Go/C toolchains, dialect and target matrix: <Go Profile + C Core Profile + actual SDK/sysroot/target-specific overrides>
+- CGO build mode/linkage and native dependencies: <verified executable / c-shared / c-archive + tags, compiler/linker flags, dependency versions and loader/ABI>
+- C ABI / authoritative headers and exports: <actual header/symbol/type/error/output contracts + consumer paths>
+- Memory ownership and pointer retention: <allocator/release, borrowed/owned/transferred, bounds, pinning/copy and lifetime contracts>
+- Handle and callback lifecycle: <token/context ownership, register/unregister/drain, failure semantics / none>
+- Native threads, reentrancy, TLS/signals: <thread/lock/attachment/handler contracts / none>
+- Blocking calls and cancellation: <actual interrupt/ack/join contract and concurrency bounds / none>
+- FD and OS handle ownership: <borrow/dup/transfer + close/failure and platform specifics / none>
+- Runtime/library and component lifecycle: <host/loader/residence + actual start/stop/drain/exit contracts / none where not applicable>
+- Error/panic boundary: <status/errno/output ownership + defined failure/recovery policy>
+- Performance requirements: <baseline workload, measurable targets, authorized profiling/benchmark commands / none>
+- Pointer validation and native diagnostics: <approved supported cgo checks, race/sanitizer builds and scope / none with reason if disabled>
+- ABI/foreign-thread/lifecycle/FD acceptance and leak checks: <real native caller, selected target runners and applicable failure/concurrency/resource checks + commands and output cleanup>
+- Active CGO rule/skill: <go_cgo.md + go-cgo / none>
 
 ## Go Application Context And Data Disclosure Policy
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Go CGO"
+  short_description: "Go/C ABI, pointer and runtime safety"
+  default_prompt: "Use $go-cgo for the actual Go/C boundary. Validate both language bases, ownership, callbacks, FDs, runtime residence, target ABI and authorized real native checks."

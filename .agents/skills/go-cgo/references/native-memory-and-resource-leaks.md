@@ -1,0 +1,10 @@
+# Native memory, threads and resource leak diagnosis
+
+Do not infer a leak from one RSS sample or Go heap alone. Distinguish live Go heap, retained C allocation/allocator arenas, mapped libraries, native stacks/TLS, pinned objects/handles, queues, FDs and OS threads. Go GC/GOMEMLIMIT cannot bound all native memory. A goroutine profile cannot list all native threads; native heap tools do not account for every Go object. Select diagnostics matching allocator, target, build flags and permissions.
+
+Reproduce an operation or actual Start/Stop cycle when supported; warm up, capture baseline and repeated post-quiescence samples with same workload. Inspect per-resource allocation/free, handle creation/deletion, pin/unpin, native registration/drain, FD open/close, thread create/join/detach and in-flight work. Track retained Go roots when handles/pins keep objects alive. Confirm native code has stopped accessing memory before diagnosing residual resources. Long-lived runtime threads or allocator cache are not by themselves a leak; do not try to unload the runtime to obtain a flat RSS line.
+
+Use existing approved runtime/metrics, pprof, native heap/sanitizer tools, OS metrics (/proc on Linux where available), mixed stack/debugging, or explicit test counters. runtime.SetCgoTraceback has strict native callback and signal context constraints; use only with verified implementation and actual diagnostic need. Debuggers and attach require explicit project permissions. Do not install tools, expose profiling endpoints or stop unrelated host processes automatically.
+
+**Bad:** see stable Go heap and report no native leak; kill all threads or close arbitrary FDs by count.
+**Good:** compare retained resources after confirmed quiescence over repeated runs, correlate allocation sites and owners; report remaining ambiguity. See [GC guide](https://go.dev/doc/gc-guide), [runtime/metrics](https://pkg.go.dev/runtime/metrics), [SetCgoTraceback](https://pkg.go.dev/runtime#SetCgoTraceback), selected allocator and OS tooling.

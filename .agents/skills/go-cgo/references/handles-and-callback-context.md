@@ -1,0 +1,10 @@
+# Opaque handles and callback context
+
+runtime/cgo.Handle (Go 1.17+) preserves a Go value while native code holds an integer token; it does not pin memory or synchronize access to the value. Pass through a compatible uintptr_t ABI, with zero reserved as invalid when appropriate. NewHandle creates an owned resource; Value and Delete panic on invalid handles. Delete exactly once after native registration has been removed, token copies discarded and all in-flight/queued users drained. If registration fails, establish whether a callback/token could already have escaped before cleanup. Validate external token provenance when the API permits untrusted callers; a raw handle is not an authorization credential.
+
+For a void* user-data API do not cast an integer handle to unsafe.Pointer. For a strictly synchronous callback a pointer to a Go handle variable can be valid if its region satisfies pointer rules and no copy is retained. For retained contexts use C-owned storage holding the integer token, or an explicitly pinned suitable Go object with a live Pinner. Free that storage only after the actual unregister/drain barrier. C function pointer signatures must match exactly; use a typed C trampoline rather than calling a C function pointer directly from Go.
+
+**Bad:** defer h.Delete() in register() when native code retains the token; remove the registration but leave a callback queued; recover an invalid token and continue with stale state.
+**Good:** have a single owner of the registration, store a valid token while active, close callback admission and wait for the real native quiescence guarantee before invalidating it. A native API without a drain guarantee requires an explicit lifetime strategy, not an assumed sleep or forced free.
+
+Exercise failed registration, simultaneous callbacks, unregister racing with callbacks, repeated stop if supported and stale/invalid input according to the public API. Sources: [Handle](https://pkg.go.dev/runtime/cgo#Handle), [cgo](https://pkg.go.dev/cmd/cgo), [Go 1.17](https://go.dev/doc/go1.17).

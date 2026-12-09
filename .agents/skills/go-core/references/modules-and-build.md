@@ -48,3 +48,4 @@ Use `GOPRIVATE` / `GONOSUMDB` / `GOPROXY` per project policy; never weaken check
 - Build constraints: https://pkg.go.dev/cmd/go#hdr-Build_constraints
 - Go release notes: https://go.dev/doc/devel/release
 
+For deep cgo build/link/ABI and native target acceptance, coordinate with independently active go-cgo and its build-linking-and-cross-compilation.md reference. CGO configuration alone does not select that profile.

@@ -207,3 +207,5 @@ The query is illustrative and assumes a driver supporting its SQL syntax; it is 
 - SQL rows and connection ownership: https://pkg.go.dev/database/sql
 - HTTP response-body ownership: https://pkg.go.dev/net/http
 - Go runtime memory soft limit: https://pkg.go.dev/runtime
+
+For owned Go/C boundaries, coordinate with independently active go-cgo and its native-memory-and-resource-leaks.md, pointer-passing-and-pinning.md and runtime-and-library-lifecycle.md references as relevant. General Go leak guidance does not establish native quiescence or ownership; this does not activate new materials.

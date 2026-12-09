@@ -79,6 +79,8 @@ Do not present a preference (e.g. "always use interfaces"/"always use pointer re
 
 ## Optional coordination
 
+- When independently active, go-cgo owns deep Go/C pointer, allocator, FD/handle, callback/thread, ABI and runtime-lifecycle engineering; the base skill does not activate it or require C materials for pure Go.
+
 - `go-testing` for independently active Go tests and test engineering.
 - `go-huma-v2` for typed Huma HTTP contracts when that profile is active.
 - `go-gorm` for active GORM persistence, with `go-gorm-sqlite-goose` only when the exact SQLite/Goose stack is selected.
