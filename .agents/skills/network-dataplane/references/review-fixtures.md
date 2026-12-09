@@ -21,6 +21,9 @@ Use these as reasoning cases; require explanation and a counterexample, not keyw
 | Overflow/stop | Queue rejects ownership; producer releases; cancel/wake/drain then close, reject stale session |
 | Fast path | Cached next hop changes; invalidate or verify current eligibility before final egress |
 | Unknown failure policy | Missing allowed fallback; flag unresolved, do not choose DIRECT |
+| Engine update failure | An engine applies part of a restrictive peer/route replacement then reports error; gate affected egress, reconcile actual engine plus FIB state and prove rollback/recovery before reopening |
+| Unsupported backend | The selected tunnel engine lacks a required mode; stop and report incompatibility, no silent protocol substitution or plaintext fallback |
+| Ingress after close | A link endpoint closes its outbound queue but retains its input dispatcher; stop and join injectors separately before declaring ingress cut off |
 | Inactive dependency | network-core missing/inactive; cannot apply dataplane, no silent activation |
 
 Review actual implementation separately; a correct fixture conclusion alone does not establish a real product's safety.

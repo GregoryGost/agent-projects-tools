@@ -841,7 +841,7 @@ Keep only for the exact ipsec_strongswan.md + ipsec-strongswan pair. Requires in
 Select independently; use references to canonical project decisions rather than duplicating or contradicting other active profiles. Replace placeholders with actual evidence; omit unused fields or mark not applicable, and report unknown required policy as unresolved rather than none. No implicit tool installation, live network changes or other profile activation.
 
 - IPsec strongSwan enabled: <yes/no>
-- Release/backend/build: <strongSwan exact version, kernel XFRM/userspace, libcharon/libipsec, selected plugins/ABI>
+- Release/backend/build: <strongSwan exact version, kernel XFRM/userspace, libcharon/libipsec, selected plugins/ABI; verified protocol/mode/ESN/IPComp/encapsulation and peer interoperability, unsupported required capability = blocked>
 - IKE/ESP and peer policy: <IKEv2 or explicitly approved legacy IKEv1, modes, selectors, authentication/identity, proposal/PFS policy>
 - SA lifecycle: <install/rekey/reauth, overlap, DPD/MOBIKE/NAT-T and lifetime as applicable>
 - Outer socket and routing: <endpoint reachability, actual ports/bind, selectors and protection>

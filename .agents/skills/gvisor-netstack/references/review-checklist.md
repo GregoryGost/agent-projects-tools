@@ -7,6 +7,7 @@
 - [ ] Close endpoints, wake blocked I/O, drain/release buffers, remove link resources and wait for actual worker completion in verified order. Account for MTU/checksums/offload and protocol/family limitations; no fallback bypass.
 - [ ] Verify authorized actual stack with positive/negative traffic, malformed packets, unsupported protocol/family, concurrent teardown and resource checks; record selected version and actual data path rather than build alone.
 
+- [ ] For selected forwarder/channel APIs, test successful, refused and failed endpoint creation, exactly-once TCP completion, UDP request consumption/rejection and no deferred use of a released request. Verify short-count writes, release on queue-full/cancel, ingress racing Close, and notification teardown; do not assume Close/Wait stops an external injector.
 - [ ] Read actual implementation, config, callers and tests; challenge each finding against selected-version upstream contracts.
 - [ ] Exercise authorized positive, negative and teardown paths on final saved snapshot; record command, environment, expected/observed result, sensitive-data handling and any unverified check.
 - [ ] No credential disclosure, unauthorized network mutation or additional runtime dependency.

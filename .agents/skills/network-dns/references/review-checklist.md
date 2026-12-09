@@ -7,6 +7,7 @@
 - [ ] Preserve cancellation, bounded connections/pending queries and resource ownership across upstream changes. miekg/dns Exchange does not automatically retry or switch to TCP on truncation; verify selected API. Do not add resolver/transport dependencies without authorization.
 - [ ] Verify actual authorized upstream and DNS egress, IPv4/IPv6/split cases, truncation, failures, negative caching, TLS rejection, bootstrap, policy changes and teardown. No leak-free claim for unobserved app or OS traffic.
 
+- [ ] Where caching/coalescing is selected, verify fresh transaction framing, remaining TTL, no cached OPT or cross-client authentication metadata, compatible validation/DO/CD/ECS/view scope, per-waiter cancellation and HTTP status vs DNS RCODE.
 - [ ] Read actual implementation, config, callers and tests; challenge each finding against selected-version upstream contracts.
 - [ ] Exercise authorized positive, negative and teardown paths on final saved snapshot; record command, environment, expected/observed result, sensitive-data handling and any unverified check.
 - [ ] No credential disclosure, unauthorized network mutation or additional runtime dependency.

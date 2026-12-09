@@ -7,6 +7,7 @@
 - [ ] Prove library initialization, plugins, per-SA ownership, callbacks, job/thread shutdown and packet buffer lifetime. Bound resources and fail safely on backend/route/SA failure; account for kernel-libipsec buffering/performance limitations.
 - [ ] Validate authorized peer interoperability, selected proposals, SA and actual protected data paths in both directions, rekey, network loss, NAT, teardown and negative authentication/selector cases. No production changes or claiming success from config alone.
 
+- [ ] Where L2TP/IPsec is selected, prove backend support for required mode and both directions before acceptance; test matching cleartext and wrong association/port rejection, SA loss and no unsafe fallback. Unsupported required capability is a design blocker, not inferred from IKE success.
 - [ ] Read actual implementation, config, callers and tests; challenge each finding against selected-version upstream contracts.
 - [ ] Exercise authorized positive, negative and teardown paths on final saved snapshot; record command, environment, expected/observed result, sensitive-data handling and any unverified check.
 - [ ] No credential disclosure, unauthorized network mutation or additional runtime dependency.
