@@ -6,9 +6,11 @@ This rule is framework-agnostic. Framework, styling, motion, and browser automat
 
 ## Required skills
 
-Use together with:
-
 - `ui-ux-review`.
+
+The existing mutual rule/skill pair is intentional. Both artifacts must be independently active; validate the full closure through material_dependencies.md before applying either.
+
+## Optional coordination
 
 Use related skills only when active:
 
@@ -24,7 +26,7 @@ Before validating UI/UX:
 
 1. Read `CODEX_PROJECT.md`.
 2. Identify actual web/native/mixed surface, active toolkit, styling overlays, validation tools, artifact policy, accessibility and design-token policy. For web, check routes and target browsers; for native, check devices/API/window/input, applicable assistive technology and authorized project commands.
-3. Inspect changed UI code and related style/config files.
+3. Inspect affected design and user-flow context, and for implementation work the changed UI code and related style/config files.
 4. Load `ui-ux-review/references/patterns-and-review.md` for visible UI review checks.
 5. Use project-declared validation commands or MCP workflows.
 

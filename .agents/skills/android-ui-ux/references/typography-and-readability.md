@@ -1,6 +1,6 @@
 # Typography and readability
 
-- Use project text roles and Android scalable text units (sp); use dp for layout geometry. Avoid deriving text size by multiplying a single fontScale factor or using fixed pixel/height assumptions.
+- Use project text roles and Android scalable text units (sp); use dp for layout geometry and scalable line height with text. Avoid deriving text size by multiplying a single fontScale factor or using fixed pixel/height assumptions.
 - Android 14 supports nonlinear scaling up to 200%; test the available maximum on supported devices and combinations with display size, short windows and long localized text. Do not assume 200% is available on every older OS.
 - Choose line heights/weights and wrapping for legibility; avoid truncating required labels, errors and values without an accessible way to recover the full meaning. Do not shrink text to force fit.
 - Preserve numerical alignment and meaningful units; support script glyphs, bidi text and plural forms via locale-aware resources.

@@ -1,6 +1,6 @@
 # Touch, gestures and input
 
-- Android recommends at least 48x48dp touch targets; actual interactive bounds may be larger than visible icons. Check spacing and prevent overlapping expanded targets. Don't copy Apple point values or web CSS metrics.
+- Android recommends at least 48x48dp touch targets; actual interactive bounds may be larger than visible icons. Check spacing and prevent overlapping expanded targets. For precise pointer-only input smaller targets may be appropriate under the Android guidance; retain touch requirements on mixed-input surfaces. Don't copy Apple point values or web CSS metrics.
 - Keep essential actions available without hidden gestures, drag, long press, hover or precise multi-touch alone. Provide an equivalent accessible action and keyboard/pointer path where applicable.
 - Respect OS gesture regions, touch slop, scrolling, nested interactions and cancellation. Avoid unnecessary system gesture exclusions.
 - Verify visible focus and sensible traversal, keyboard activation, switch access, IME behavior and stylus/pointer support where relevant. Avoid touch-only assumptions on large screens.

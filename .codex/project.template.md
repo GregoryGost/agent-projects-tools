@@ -1797,7 +1797,7 @@ Keep only styling subsections used by the project.
 
 ## UI / Browser Validation Profile
 
-Keep only when UI/UX validation or Playwright MCP validation is active. General UI/UX validation applies to the actual surface; browser routes, dev server and Playwright fields are web-only. Native Android evidence is declared in its applicable Android UI/UX and testing profiles or project-specific validation policy.
+Keep only when UI/UX validation or Playwright MCP validation is active. The ui_ux_validation.md + ui-ux-review pair has an intentional mutual hard dependency; both must be independently active with material_dependencies.md available. General UI/UX validation applies to the actual surface; browser routes, dev server and Playwright fields are web-only. Native Android evidence is declared in its applicable Android UI/UX and testing profiles or project-specific validation policy.
 
 - UI/UX validation enabled: `<yes/no>`
 - Active UI/UX rule/skill: `<ui_ux_validation.md + ui-ux-review / none>`

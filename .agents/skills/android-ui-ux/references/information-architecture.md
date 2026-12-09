@@ -9,6 +9,6 @@
 ## Primary sources and applicability
 
 - https://developer.android.com/design/ui/mobile
-- https://developer.apple.com/design/human-interface-guidelines/navigation
+- https://developer.apple.com/design/human-interface-guidelines/navigation-and-search
 
 Use the applicable source section and actual project/OS/library contract; these are synthesized review defaults, not copied specifications. See [source policy](official-sources.md).

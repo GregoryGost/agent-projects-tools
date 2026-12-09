@@ -5,9 +5,13 @@ description: "Use for UI/UX review of responsive layout, interaction states, acc
 
 # UI/UX Review
 
-Use this skill when a task changes visible UI, user flows, responsive behavior, accessibility-sensitive UI, layout stability, or interaction states.
+Use this skill only when independently active and the task changes visible UI, user flows, responsive behavior, accessibility-sensitive UI, layout stability, or interaction states.
 
-Apply `.codex/rules/ui_ux_validation.md` together with this skill; both must be independently active.
+## Required Dependencies
+
+- .codex/rules/ui_ux_validation.md
+
+The existing mutual rule/skill pair is intentional. Both artifacts must be independently active; validate the full closure through material_dependencies.md before applying either.
 
 Load references when needed:
 
@@ -22,7 +26,7 @@ When independently active and relevant, use `apple-hig-design` and, if selected,
 
 1. Read `CODEX_PROJECT.md`.
 2. Identify actual surface(s), active toolkit and design/styling overlays, applicable accessibility baseline, validation commands and artifact policy. For web, confirm browser targets and routes; for native, confirm device/API/window/input and applicable assistive technology.
-3. Inspect changed UI code, related style/config files, and route/user-flow context.
+3. Inspect the affected design and user-flow context, and for implementation work the changed UI code and related style/config files.
 4. Check layout, hierarchy, interaction states, accessibility-sensitive behavior, responsive behavior, and visible error/loading/empty states.
 5. Apply active styling overlay checks only when those profiles are active: CSS, CSS animation, Tailwind, SCSS, or project-specific styling.
 6. Use independently active `playwright-ui-checks-mcp` for applicable web browser validation; native visual evidence does not imply Playwright. For native Android, coordinate with independently active `android-ui-ux` and `android-testing`; use project-authorized native evidence.

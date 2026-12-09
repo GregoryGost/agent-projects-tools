@@ -7,6 +7,8 @@ description: "Use for Android mobile UI/UX design, Material 3 and Expressive, ad
 
 Read AGENTS.md, CODEX_PROJECT.md and approved product/design documents. Apply android_ui_ux.md only when independently active. File presence, SDK/library presence or mention of UI/HIG is not activation.
 
+Scope: mobile Android apps on supported phones, tablets, foldables and resizable windows. Specialized Wear OS, TV, Automotive and XR interfaces require their own applicable design contracts and official guidance; this skill does not claim coverage of them. For hybrid apps distinguish native and embedded web behavior.
+
 ## Required Dependencies
 
 - apple-hig-design
