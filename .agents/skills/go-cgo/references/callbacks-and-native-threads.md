@@ -8,3 +8,50 @@ Identify whether the callback can be concurrent, synchronous/reentrant, asynchro
 **Good:** check actual C library callback contract and test using real pthread/Win32 threads or host equivalent. Exercise nested callbacks and state lifetime. Translate routine errors at the boundary, and follow error-and-panic-boundaries.md.
 
 See [cmd/cgo](https://pkg.go.dev/cmd/cgo), [runtime/cgocall.go](https://go.dev/src/runtime/cgocall.go) and Go source under misc/cgo/test or src/cmd/cgo/internal/test for the actual tag. Runtime implementation/tests are diagnostic evidence, not a public ABI.
+
+## Native host test example (POSIX target supporting c-shared)
+
+This is a minimal single-process test of the actual exported ABI and a callback into Go on a native pthread, not a mandatory application architecture. Use a disposable Go package containing only the library source, with the C host source outside that package so it is not compiled into the Go library.
+
+library.go:
+
+```go
+package main
+
+/*
+#include <stdint.h>
+*/
+import "C"
+
+//export Answer
+func Answer() C.int32_t {
+    return 42
+}
+
+func main() {}
+```
+
+host.c (separate directory, generated libboundary.h from this build):
+
+```c
+#include <pthread.h>
+#include "libboundary.h"
+
+static void *worker(void *arg) {
+    int32_t *result = arg;
+    *result = Answer();
+    return NULL;
+}
+
+int main(void) {
+    pthread_t thread;
+    int32_t result = 0;
+    if (pthread_create(&thread, NULL, worker, &result) != 0)
+        return 1;
+    if (pthread_join(thread, NULL) != 0)
+        return 2;
+    return result == 42 ? 0 : 3;
+}
+```
+
+On a compatible Linux toolchain the command shapes are: build from the Go package with CGO_ENABLED=1 go build -buildmode=c-shared -o <output>/libboundary.so . ; compile the external host with cc -pthread -I<output> host.c -L<output> -lboundary -o <output>/host ; run with a scoped loader path (e.g. LD_LIBRARY_PATH=<output> <output>/host on Linux). Use actual authorized absolute paths and selected compiler. Do not change global loader configuration or unload the library; process exit ends this fixture. A successful single call does not establish production drain or repeated-load safety.

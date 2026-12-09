@@ -14,3 +14,9 @@ Establish borrowed, duplicated or transferred ownership for every FD/handle, inc
 **Good:** for a synchronous native borrow coordinate lifetime and nonblocking semantics; for independent ownership duplicate within the guaranteed borrow and transfer that duplicate with explicit error cleanup.
 
 Verify repeated cycles, concurrent close/I/O, FD reuse, failed dup/adoption, inheritance if applicable and FD counts. Sources: [os.File](https://pkg.go.dev/os#File), [RawConn](https://pkg.go.dev/syscall#RawConn), [POSIX](https://pubs.opengroup.org/onlinepubs/9799919799/), [Linux dup](https://man7.org/linux/man-pages/man2/dup.2.html), [Linux close](https://man7.org/linux/man-pages/man2/close.2.html), [Windows handle duplication](https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-duplicatehandle), [Android ParcelFileDescriptor](https://developer.android.com/reference/android/os/ParcelFileDescriptor).
+
+## Safe independent-ownership pattern (POSIX contract sketch)
+
+Use an existing project/native wrapper for F_DUPFD_CLOEXEC or the platform's equivalent when atomic close-on-exec is needed. With an os.File source, obtain SyscallConn and perform duplication inside RawConn.Control. Track separately the Control error and the duplication result/errno; close a successfully created duplicate if the enclosing operation fails before ownership transfer. Do not retain the original fd outside Control. The returned duplicate has a new close owner but shares file status flags and offset.
+
+For a consuming native function, define whether it takes the duplicate only on success or on every invocation; on failure release it only if still owned by the sender. A recipient using os.NewFile must not also close the raw number independently. If shutdown needs to interrupt I/O, use the actual native cancellation mechanism before releasing its descriptor. No new Go module or native wrapper is mandated by this example.

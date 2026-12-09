@@ -8,3 +8,15 @@ For a void* user-data API do not cast an integer handle to unsafe.Pointer. For a
 **Good:** have a single owner of the registration, store a valid token while active, close callback admission and wait for the real native quiescence guarantee before invalidating it. A native API without a drain guarantee requires an explicit lifetime strategy, not an assumed sleep or forced free.
 
 Exercise failed registration, simultaneous callbacks, unregister racing with callbacks, repeated stop if supported and stale/invalid input according to the public API. Sources: [Handle](https://pkg.go.dev/runtime/cgo#Handle), [cgo](https://pkg.go.dev/cmd/cgo), [Go 1.17](https://go.dev/doc/go1.17).
+
+## Registration lifetime example (contract sketch, not a complete API)
+
+For a native API that promises synchronous register failure with no retained context, and unregister that guarantees no future callback and joins all running callbacks:
+
+1. Go creates h := cgo.NewHandle(state); C receives C.uintptr_t(h), not a pointer to state.
+2. On register success the registration owner retains h. On the specified no-retention failure it deletes h immediately.
+3. The exported Go callback resolves cgo.Handle(token).Value() under the state's actual synchronization; it does not delete the registration token.
+4. During stop, native unregister/drain discards all token copies and finishes all callback uses; only after success does the owner call h.Delete().
+5. If unregister can fail or return before callbacks finish, keep h and any native user-data box alive until a different documented completion barrier; report stop as incomplete.
+
+If user-data must be void*, allocate a C-owned box containing uintptr_t, not an integer disguised as a pointer. If the registration API can invoke callbacks before returning, make state valid before the register call.
