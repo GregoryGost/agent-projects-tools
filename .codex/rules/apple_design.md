@@ -30,14 +30,15 @@ those requirements or silently changing the design. Do not claim conformance wit
 
 ## Applying the guidance
 
-- Distinguish general Apple principles, native platform recommendations, and web/project adaptations.
+- Distinguish general Apple principles, native platform recommendations, and Android/web/project adaptations.
 - For corners and nested shapes, evaluate radius, inset, border, and container relationships together.
   Do not invent a universal Apple radius or apply a capsule shape to every control.
 - Check hierarchy, typography, contrast, control semantics, accessible input, feedback, and recovery
   for the changed scenario. Preserve necessary information density and comparison capabilities in
   professional or data-intensive interfaces. Read specialized source topics when the task calls for them.
 - Treat native point sizes, focus systems, SwiftUI/UIKit/AppKit APIs, and Liquid Glass as contextual.
-  They are not automatic CSS tokens, browser behavior, or a requirement to restyle the website.
+  They are not automatic CSS tokens, Android dp/sp values, browser or Android behavior, or a requirement to restyle a non-Apple app.
+- For native Android work, preserve Android navigation, system UI, accessibility and actual design-system/toolkit contracts; use only transferable HIG reasoning, with independently active android-ui-ux for specialized guidance. Do not import Apple assets, APIs or metrics by default.
 - For web work, apply the project's applicable accessibility baseline and web standards, including
   applicable WCAG criteria; use WAI-ARIA Authoring Practices as implementation guidance.
   HIG does not replace web standards or the evidence required for a conformance claim.
@@ -47,7 +48,7 @@ those requirements or silently changing the design. Do not claim conformance wit
   external services, or changes to data processing and persistence. It cannot override routing or
   the architecture gate.
 - For an authorized UI change, use the project's existing components, independently active styling
-  overlays, and declared UI/browser validation within the permitted request scope. Documentation-only
+  overlays, and declared surface-appropriate UI validation within the permitted request scope. Documentation-only
   work does not require a runtime UI validation session.
 
 ## Optional coordination

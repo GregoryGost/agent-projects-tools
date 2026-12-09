@@ -1,0 +1,19 @@
+# Android UI/UX primary sources
+
+Source routing map (2026-12-09). The local references synthesize portable design and review guidance. This is not a reproduction or a claim that every linked page, Material component specification or Apple topic was fully audited. Verify the complete relevant section and version before relying on precise values, behavior or disputed guidance; if inaccessible, mark the gap. Some Material pages need JavaScript; use official Android developer documentation and release notes where applicable, not assumptions. Apple pages may offer View Markdown; the independent apple-hig-design package indexes topic-level sources and distinguishes historical talks from current guidance.
+
+| Area | Primary entrypoints |
+| --- | --- |
+| Design foundations, styles, layout, components, patterns | [Android mobile design](https://developer.android.com/design/ui/mobile) |
+| Material tokens, components, Expressive | [Material 3](https://m3.material.io/), [Compose Material 3](https://developer.android.com/develop/ui/compose/designsystems/material3), [Material 3 release notes](https://developer.android.com/jetpack/androidx/releases/compose-material3) |
+| Baseline and adaptive quality | [Core quality](https://developer.android.com/docs/quality-guidelines/core-app-quality), [Adaptive quality](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality) |
+| Window sizing and canonical layouts | [Window classes](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes), [Canonical layouts](https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts) |
+| Platform navigation and system UI | [System bars](https://developer.android.com/design/ui/mobile/guides/foundations/system-bars), [Predictive Back](https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back) |
+| Accessibility | [Android accessibility](https://developer.android.com/guide/topics/ui/accessibility/apps), [Testing](https://developer.android.com/guide/topics/ui/accessibility/testing), [Compose semantics](https://developer.android.com/develop/ui/compose/accessibility/semantics), [Android 14 scaling](https://developer.android.com/about/versions/14/features#non-linear-font-scaling) |
+| Non-web accessibility interpretation | [WCAG2ICT](https://www.w3.org/TR/wcag2ict/) (informative, not a conformance standard); [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (web standard; apply native criteria through the applicable baseline) |
+| Apple transferable reasoning | [HIG](https://developer.apple.com/design/human-interface-guidelines/), [Design updates](https://developer.apple.com/design/whats-new/), the independently active apple-hig-design references |
+| Locale, permissions and notifications | [Localization](https://developer.android.com/guide/topics/resources/localization), [Permissions](https://developer.android.com/training/permissions/requesting), [Notifications](https://developer.android.com/develop/ui/views/notifications) |
+| Tests and performance | [Testing fundamentals](https://developer.android.com/training/testing/fundamentals), [Android vitals](https://developer.android.com/topic/performance/vitals) |
+| Supplemental agent guidance | [Google Android skills](https://github.com/android/skills) — inspect relevant upstream material, provenance/version and license; not an installation or activation instruction |
+
+Determine whether guidance is platform enforcement, applicable accessibility requirement, official recommendation, version-specific implementation API or local design decision. Preserve qualifications. Record checked source/date when a specific recommendation depends on freshness; do not update a verification date merely because a URL was listed. No vendor screenshots, fonts, design kits or manual copies.

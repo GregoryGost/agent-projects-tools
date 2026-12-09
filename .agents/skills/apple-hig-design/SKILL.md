@@ -22,9 +22,9 @@ None.
   existing design tokens. HIG is a design reference, not a replacement for that contract.
   If applicable accessibility requirements conflict with the approved design, report the conflict
   and propose a scoped resolution; do not silently change the design or claim compliance.
-- Identify the actual surface: native Apple app, website, or spatial experience. A website viewed on
+- Identify the actual surface: native Apple app, native Android app, website, or spatial experience. A website viewed on
   an iPhone is still a website; SwiftUI, UIKit, and AppKit behavior does not become its implementation contract.
-  For other non-Apple surfaces, use only transferable principles with appropriate platform-specific verification.
+  For Android and other non-Apple surfaces, use only transferable principles with appropriate platform-specific verification. Independently active android-ui-ux owns Android design and native validation criteria.
 - Distinguish **Apple guidance**, **platform-specific guidance**, and **web/project adaptation** when the
   distinction affects the decision. Preserve qualifiers such as "consider," "prefer," and "when appropriate."
 - Use current HIG guidance for present platform behavior. Older WWDC sessions explain reasoning;
@@ -38,7 +38,7 @@ None.
 | --- | --- |
 | Principles, layout, radii, spacing, type, color, materials, icons, motion | [Foundations](references/foundations.md) |
 | Actions, forms, search, navigation, dialogs, tables, loading, errors, help, input | [Patterns and components](references/patterns-and-components.md) |
-| Platform differences, native metrics, Apple technologies, translation to the web | [Platform and web boundaries](references/platforms-and-web.md) |
+| Platform differences, native metrics, Apple technologies, translation to the web | [Platform, Android and web boundaries](references/platforms-and-web.md) |
 | Any indexed HIG subject, including specialized components and technologies | [HIG topic index](references/hig-index.md) |
 | WWDC explanations, design process, prototyping, writing, case studies | [Extended Apple sources](references/extended-sources.md) |
 

@@ -50,6 +50,6 @@ Load only relevant references. Verify disputed/version-sensitive contracts again
 
 ## Optional coordination
 
-Coordinate with independently active kotlin-coroutines/kotlin-flow for asynchronous primitives, android-gradle for compiler/build setup, android-testing for platform tests, and ui-ux-review for additional approved UX criteria. No implicit activation.
+Coordinate with independently active kotlin-coroutines/kotlin-flow for asynchronous primitives, android-gradle for compiler/build setup, android-testing for platform tests, android-ui-ux for approved Android design decisions and user outcome criteria, and ui-ux-review for additional general UX criteria. No implicit activation.
 
 Report location, evidence, violated invariant, consequence, smallest correction, verification and uncertainty.
