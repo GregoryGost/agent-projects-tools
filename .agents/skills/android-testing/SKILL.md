@@ -53,7 +53,7 @@ Load only relevant references. Verify disputed/version-sensitive contracts again
 
 ## Optional coordination
 
-Use independently active android-compose for Compose correctness, android-ndk-jni/go-cgo for native boundaries, android-vpn and android-security for their domain oracles, android-gradle for build configuration, and active kotlin-coroutines/kotlin-flow for async primitives. No test framework, emulator or SDK is automatically installed or activated.
+Use independently active android-ui-ux for user-flow, visual and accessibility acceptance criteria, android-compose for Compose correctness, android-ndk-jni/go-cgo for native boundaries, android-vpn and android-security for their domain oracles, android-gradle for build configuration, and active kotlin-coroutines/kotlin-flow for async primitives. No test framework, emulator or SDK is automatically installed or activated.
 
 Report location, evidence, violated invariant, consequence, smallest correction, verification and uncertainty.
 

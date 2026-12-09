@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android UI/UX"
+  short_description: "Android interface design, accessibility and HIG adaptation"
+  default_prompt: "Use $android-ui-ux to design or critically review Android user flows, design systems, adaptive layouts, accessibility and platform-appropriate Apple HIG adaptations."

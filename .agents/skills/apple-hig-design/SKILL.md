@@ -1,6 +1,6 @@
 ---
 name: apple-hig-design
-description: "Use Apple HIG, WWDC design guidance, and Apple Design case studies for UI design and review when explicitly active. Distinguish native platform guidance from web adaptations for layout, shapes, controls, navigation, accessibility, typography, color, and motion."
+description: "Use Apple HIG, WWDC design guidance, and Apple Design case studies for UI design and review when explicitly active. Distinguish native platform guidance from Android and web adaptations for layout, shapes, controls, navigation, accessibility, typography, color, and motion."
 ---
 
 # Apple HIG Design
@@ -22,10 +22,10 @@ None.
   existing design tokens. HIG is a design reference, not a replacement for that contract.
   If applicable accessibility requirements conflict with the approved design, report the conflict
   and propose a scoped resolution; do not silently change the design or claim compliance.
-- Identify the actual surface: native Apple app, website, or spatial experience. A website viewed on
+- Identify the actual surface: native Apple app, native Android app, website, or spatial experience. A website viewed on
   an iPhone is still a website; SwiftUI, UIKit, and AppKit behavior does not become its implementation contract.
-  For other non-Apple surfaces, use only transferable principles with appropriate platform-specific verification.
-- Distinguish **Apple guidance**, **platform-specific guidance**, and **web/project adaptation** when the
+  For Android and other non-Apple surfaces, use only transferable principles with appropriate platform-specific verification. Independently active android-ui-ux owns Android design and native validation criteria.
+- Distinguish **Apple guidance**, **platform-specific guidance**, and **Android/web/project adaptation** when the
   distinction affects the decision. Preserve qualifiers such as "consider," "prefer," and "when appropriate."
 - Use current HIG guidance for present platform behavior. Older WWDC sessions explain reasoning;
   case studies illustrate decisions made by particular teams and are not universal requirements.
@@ -38,7 +38,7 @@ None.
 | --- | --- |
 | Principles, layout, radii, spacing, type, color, materials, icons, motion | [Foundations](references/foundations.md) |
 | Actions, forms, search, navigation, dialogs, tables, loading, errors, help, input | [Patterns and components](references/patterns-and-components.md) |
-| Platform differences, native metrics, Apple technologies, translation to the web | [Platform and web boundaries](references/platforms-and-web.md) |
+| Platform differences, native metrics, Apple technologies, Android and web adaptation | [Platform, Android and web boundaries](references/platforms-and-web.md) |
 | Any indexed HIG subject, including specialized components and technologies | [HIG topic index](references/hig-index.md) |
 | WWDC explanations, design process, prototyping, writing, case studies | [Extended Apple sources](references/extended-sources.md) |
 
@@ -59,9 +59,10 @@ Do not treat an indexed link as a locally synthesized recommendation.
    keyboard access, browser behavior, and the project's applicable accessibility baseline. Use the
    web-specific standards and patterns in the platform reference; native metrics are contextual
    references, not automatic CSS values. Preserve task-critical data density in professional interfaces.
-5. Check counterexamples: large text, long localized labels, narrow and wide layouts, dense data,
+5. For Android work, read the native Android adaptation section in the platform reference; retain Android navigation, system behavior, touch targets, accessibility and design tokens. Use independently active android-ui-ux for specialized guidance; it is not required by the Apple skill.
+6. Check counterexamples: large text, long localized labels, narrow and wide layouts, dense data,
    keyboard-only operation, touch without hover, reduced motion, and unavailable/error states as relevant.
-6. For authorized implementation or validation, use the project's declared checks within the selected
+7. For authorized implementation or validation, use the project's declared checks within the selected
    request mode. Report the decision, supporting source, observable evidence, and any remaining gap.
    Documentation-only work does not require launching the app; do not claim unperformed validation.
 

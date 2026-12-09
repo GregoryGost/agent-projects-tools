@@ -221,6 +221,7 @@ Selection examples:
 - `android-core`
 - `android-gradle`
 - `android-compose`
+- `android-ui-ux`
 - `android-testing`
 - `android-ndk-jni`
 - `android-vpn`
@@ -300,7 +301,7 @@ List only additional rule files active in this project.
 - Python/backend rules: `<python_fastapi.md / python_cashews_cache.md / python_nats_kv_cache.md / none>`
 - Formatting/linting rules: `<csharp_style.md / prettier_formatting.md / eslint_typescript.md / none>`
 - Kotlin rules: `<kotlin_core.md / kotlin_coroutines.md / kotlin_flow.md / kotlin_testing.md / none>`
-- Android rules: `<android_core.md / android_gradle.md / android_compose.md / android_testing.md / android_ndk_jni.md / android_vpn.md / android_security.md / none>`
+- Android rules: `<android_core.md / android_gradle.md / android_compose.md / android_ui_ux.md / android_testing.md / android_ndk_jni.md / android_vpn.md / android_security.md / none>`
 - Network rules: `<network_core.md / network_dataplane.md / ipsec_strongswan.md / lwip_expert.md / wireguard_go.md / network_bgp.md / gvisor_netstack.md / network_dns.md / network_testing.md / none>`
 - Language rules: `<csharp_core.md / typescript_core.md / typescript_jest_testing.md / none / other>`
 - Game/engine rules: `<unity_core.md / unity_editor.md / unity_testing.md / unity_cli.md / none>`
@@ -327,7 +328,7 @@ List only reusable skills active in this project.
 - Go skills: `<go-core / go-cgo / go-testing / go-observability / go-security / go-http-client / go-local-cache / go-nats-kv-cache / go-huma-v2 / go-gorm / go-gorm-sqlite-goose / none>`
 - Python skills: `<python-core / python-testing / python-fastapi-expert / python-cashews-cache / python-nats-kv-cache / none / other>`
 - Kotlin skills: `<kotlin-core / kotlin-coroutines / kotlin-flow / kotlin-testing / none>`
-- Android skills: `<android-core / android-gradle / android-compose / android-testing / android-ndk-jni / android-vpn / android-security / none>`
+- Android skills: `<android-core / android-gradle / android-compose / android-ui-ux / android-testing / android-ndk-jni / android-vpn / android-security / none>`
 - Network skills: `<network-core / network-dataplane / ipsec-strongswan / lwip-expert / wireguard-go / network-bgp / gvisor-netstack / network-dns / network-testing / none>`
 - Language skills: `<csharp-core / typescript-core / typescript-jest-testing / none / other>`
 - Formatting/linting skills: `<csharp-style / prettier-formatting / eslint-typescript / none>`
@@ -347,7 +348,7 @@ List only reusable skills active in this project.
 
 The recommended code-documentation quality pair for projects with agent-authored source is `.codex/rules/code_comment_quality.md` and `code-comment-quality`. If selected, list **both** independently above; their declared mutual hard dependency requires `material_dependencies.md`. The pair **requires documentation of every authored function/method, field, constant and variable within affected definitions**, including local/loop bindings, with sufficient, human-readable content. Variable groups must explicitly name and explain each binding. `comment-language-audit` is a separate optional language check. Do not treat the template, this recommendation, or file presence as automatic activation; existing target projects require their own explicit profile update.
 
-Apple design guidance is an optional framework-neutral design overlay. Activate `apple-hig-design` only through its exact `Active Skills` entry. If `apple_design.md` is selected in `Active Rules`, also select `apple-hig-design` independently and copy `.codex/rules/material_dependencies.md`. The skill can be used without the rule. Neither frontend stack selection nor file presence activates these materials. Preserve the approved design system and applicable accessibility requirements; other UI, styling, and browser-validation overlays remain independently selected.
+Apple design guidance is a framework-neutral design overlay, optional except where an active material explicitly requires it (android-ui-ux). Activate `apple-hig-design` only through its exact `Active Skills` entry. If `apple_design.md` is selected in `Active Rules`, also select `apple-hig-design` independently and copy `.codex/rules/material_dependencies.md`. The skill can be used without the rule. Neither frontend stack selection nor file presence activates these materials. Preserve the approved design system and applicable accessibility requirements; other UI, styling, and browser-validation overlays remain independently selected.
 
 ## Build And Validation Commands
 
@@ -742,6 +743,21 @@ Keep only for the exact android_compose.md + android-compose pair. Requires inde
 - Accessibility/semantics and visual acceptance: <required behaviors, devices, approved references>
 - UI performance and previews: <selected tools, release-like benchmark workload/commands / none>
 - Active Android Compose rule/skill: <android_compose.md + android-compose / none>
+
+## Android UI/UX Profile
+
+Keep only for the exact android_ui_ux.md + android-ui-ux pair. Requires independently selected apple-hig-design in Active Skills and dependency validation. No apple_design.md, Android Compose/core/testing, browser tools, new library or Material migration is implied. Design-only tasks need no runtime session; use approved requirements and distinguish unverified implementation.
+
+- Android UI/UX enabled: <yes/no>
+- Product/design contract and language: <approved paths / project-specific>
+- Actual UI toolkit, Material/design-system versions and token/component ownership: <project-specific / design-only / none>
+- Target surfaces, window widths/heights, form factors and input modes: <declared scope>
+- Theme, locale/RTL, text/display scale and motion policy: <project-specific>
+- Accessibility baseline and assistive technology checks: <applicable requirements, device/settings, commands / project-specific>
+- User journeys, navigation, states and recovery acceptance: <approved references>
+- Apple HIG adaptation policy: <transferable principles only, Android constraints, approved deviations>
+- Visual/usability/runtime evidence: <variant, device/API/window matrix, authorized tools, artifact/redaction policy / design-only>
+- Active Android UI/UX rule/skill: <android_ui_ux.md + android-ui-ux / none>
 
 ## Android Testing Profile
 
@@ -1781,10 +1797,11 @@ Keep only styling subsections used by the project.
 
 ## UI / Browser Validation Profile
 
-Keep only when UI/UX validation or Playwright MCP validation is active.
+Keep only when UI/UX validation or Playwright MCP validation is active. The ui_ux_validation.md + ui-ux-review pair has an intentional mutual hard dependency; both must be independently active with material_dependencies.md available. General UI/UX validation applies to the actual surface; browser routes, dev server and Playwright fields are web-only. Native Android evidence is declared in its applicable Android UI/UX and testing profiles or project-specific validation policy.
 
 - UI/UX validation enabled: `<yes/no>`
 - Active UI/UX rule/skill: `<ui_ux_validation.md + ui-ux-review / none>`
+- UI/UX surfaces and non-browser validation evidence: `<web / native / mixed; applicable device/window, inputs, accessibility and project commands>`
 - Playwright MCP validation enabled: `<yes/no>`
 - Playwright MCP server name: `<name / none>`
 - Dev server URL source: `<CODEX_PROJECT.md / env / project-specific / none>`

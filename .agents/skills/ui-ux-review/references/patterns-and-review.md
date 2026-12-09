@@ -73,3 +73,7 @@ When browser validation is active, report:
 - Are color, spacing, and hierarchy aligned with active project tokens?
 - Is browser validation required by project policy?
 - What could not be validated and why?
+
+## Native and mixed surfaces
+
+Keep the shared outcome checks (hierarchy, states, input, accessibility, layout and recovery). Browser routes, console/network events, DOM, CSS and Playwright apply only to actual web surfaces with the relevant active tooling. For native Android, record final revision/variant, device/API, window/configuration, relevant input and assistive settings, observed scenario outcomes, semantics and approved artifacts. Native and embedded web portions of a hybrid app may need separate evidence and cross-boundary scenarios. Coordinate with independently active android-ui-ux/android-testing; no implicit dependencies or installations. Required missing checks are NOT VERIFIED; avoid asserting usability or accessibility from screenshots alone.

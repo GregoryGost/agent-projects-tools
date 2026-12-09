@@ -94,3 +94,7 @@ against current sources. Case studies describe product-specific tradeoffs; they 
 Start with [Apple Design updates](https://developer.apple.com/design/whats-new/) and
 [Apple Design Resources](https://developer.apple.com/design/resources/). Design kits aid inspection;
 their availability does not authorize importing their assets or changing the product's design system.
+
+## Apply the reasoning to native Android
+
+For native Android, treat the Apple topic as design rationale, not native behavior or asset authority. Android guidance and applicable accessibility constraints determine platform behavior. Transfer hierarchy, readable typography, grouping, meaningful feedback, progressive disclosure and motion intent; use Android dp/sp, WindowInsets, Back/Predictive Back, supported input and platform accessibility rather than Apple points, Dynamic Type categories, safe-area constants or iOS gestures. Check actual component versions, contrast, hit bounds, text scaling and TalkBack; do not import SF Symbols, Apple fonts or Liquid Glass as defaults. Preserve existing project tokens and data density. When independently active, android-ui-ux supplies Android-specific design/review criteria; android-compose and android-testing retain implementation and device evidence. The Apple rule is not implicitly activated. Sources: [Android Design](https://developer.android.com/design/ui/mobile), [Android accessibility](https://developer.android.com/guide/topics/ui/accessibility/apps), [Material 3](https://m3.material.io/).
