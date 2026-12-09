@@ -1,0 +1,4 @@
+interface:
+  display_name: "Network Data Plane"
+  short_description: "Packet flow, coherent FIB updates and egress safety"
+  default_prompt: "Use $network-dataplane to inspect the actual network contract, implement only authorized changes and verify relevant failure paths."

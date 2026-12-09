@@ -1,0 +1,4 @@
+interface:
+  display_name: "gVisor Netstack"
+  short_description: "Userspace TCP/IP, endpoints and packet ownership"
+  default_prompt: "Use $gvisor-netstack to inspect the actual network contract, implement only authorized changes and verify relevant failure paths."

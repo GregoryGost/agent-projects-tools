@@ -1,0 +1,4 @@
+interface:
+  display_name: "lwIP Expert"
+  short_description: "lwIP porting, pbuf, threading, PPP and L2TP"
+  default_prompt: "Use $lwip-expert to inspect the actual protocol and integration contract, implement only authorized changes and verify relevant failure paths."

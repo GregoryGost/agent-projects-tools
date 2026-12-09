@@ -1,0 +1,4 @@
+interface:
+  display_name: "Network BGP"
+  short_description: "BGP control plane, GoBGP, BART and route policy"
+  default_prompt: "Use $network-bgp to inspect the actual protocol and integration contract, implement only authorized changes and verify relevant failure paths."

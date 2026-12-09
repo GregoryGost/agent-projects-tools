@@ -51,3 +51,5 @@ Load only relevant references. Verify disputed/version-sensitive contracts again
 Coordinate with independently active c-core/c-build/c-concurrency/c-testing for C, cpp-core/cpp-cmake/cpp-testing for C++, cmake-core for CMake, kotlin-core for Kotlin, go-core/go-cgo/go-testing for Go, android-gradle for packaging, android-testing for platform evidence, android-security for trust boundaries. No native language or build system is implied.
 
 Report location, evidence, violated invariant, consequence, smallest correction, verification and uncertainty.
+
+When independently active, network-core and protocol/network-stack skills own packet and socket contracts, network-dataplane owns stage ownership and forwarding, while Android NDK JNI retains JNI references, native FD transfer, ABI and thread/runtime lifecycle. No networking or VPN is implied.

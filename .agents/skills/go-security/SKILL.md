@@ -32,3 +32,4 @@ Apply `.codex/rules/go_security.md` only when independently active.
 
 `go-observability`, `go-http-client`, `go-huma-v2` and `go-testing` are independent overlays when selected. The single target-project disclosure policy controls both security review and observability implementation.
 
+When independently active, network-core, network-dataplane, network-dns, network-bgp and selected VPN/stack materials own protocol and egress invariants. Preserve the project's explicit risk/disclosure policy and distinguish local diagnostics from exporting packet captures or credentials; do not broaden network permissions.

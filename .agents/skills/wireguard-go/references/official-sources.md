@@ -1,0 +1,7 @@
+# Primary sources and version boundaries
+
+Check the selected tag/module version, applicable RFC updates/errata, platform and build options. A moving upstream branch is not a compatibility guarantee. Additional authoritative lookup points are not proof that all sections have been reviewed or the target has been tested. Do not install or upgrade dependencies implicitly.
+
+- [WireGuard overview](https://www.wireguard.com/), [protocol](https://www.wireguard.com/protocol/), [quick start](https://www.wireguard.com/quickstart/), [cross-platform notes](https://www.wireguard.com/xplatform/): cryptokey routing, UDP, handshake and configuration; overview/protocol retrieved.
+- [wireguard-go upstream](https://git.zx2c4.com/wireguard-go/), [GitHub mirror](https://github.com/WireGuard/wireguard-go), [tun interface](https://github.com/WireGuard/wireguard-go/blob/master/tun/tun.go) (observed blob 336d642251f91a80e30eeb0c74d8afa15393b884), [conn interface](https://github.com/WireGuard/wireguard-go/blob/master/conn/conn.go) (blob 1304657e5e351eeeabf1835f4f940151af1ae494).
+- [tun Go API](https://pkg.go.dev/golang.zx2c4.com/wireguard/tun), [conn Go API](https://pkg.go.dev/golang.zx2c4.com/wireguard/conn), [device Go API](https://pkg.go.dev/golang.zx2c4.com/wireguard/device): selected revision contracts; conn/tun interfaces retrieved. Inspect actual selected version device implementation, UAPI and license; no exhaustive revision/OS audit.

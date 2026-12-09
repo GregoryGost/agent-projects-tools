@@ -225,6 +225,15 @@ Selection examples:
 - `android-ndk-jni`
 - `android-vpn`
 - `android-security`
+- `network-core`
+- `network-dataplane`
+- `ipsec-strongswan`
+- `lwip-expert`
+- `wireguard-go`
+- `network-bgp`
+- `gvisor-netstack`
+- `network-dns`
+- `network-testing`
 - `csharp-core`
 - `csharp-style`
 - `unity-core`
@@ -292,6 +301,7 @@ List only additional rule files active in this project.
 - Formatting/linting rules: `<csharp_style.md / prettier_formatting.md / eslint_typescript.md / none>`
 - Kotlin rules: `<kotlin_core.md / kotlin_coroutines.md / kotlin_flow.md / kotlin_testing.md / none>`
 - Android rules: `<android_core.md / android_gradle.md / android_compose.md / android_testing.md / android_ndk_jni.md / android_vpn.md / android_security.md / none>`
+- Network rules: `<network_core.md / network_dataplane.md / ipsec_strongswan.md / lwip_expert.md / wireguard_go.md / network_bgp.md / gvisor_netstack.md / network_dns.md / network_testing.md / none>`
 - Language rules: `<csharp_core.md / typescript_core.md / typescript_jest_testing.md / none / other>`
 - Game/engine rules: `<unity_core.md / unity_editor.md / unity_testing.md / unity_cli.md / none>`
 - DCC/asset rules: `<blender_core.md / blender_modeling.md / blender_materials_texturing.md / blender_rigging_animation.md / blender_mcp.md / blender_unity.md / none>`
@@ -318,6 +328,7 @@ List only reusable skills active in this project.
 - Python skills: `<python-core / python-testing / python-fastapi-expert / python-cashews-cache / python-nats-kv-cache / none / other>`
 - Kotlin skills: `<kotlin-core / kotlin-coroutines / kotlin-flow / kotlin-testing / none>`
 - Android skills: `<android-core / android-gradle / android-compose / android-testing / android-ndk-jni / android-vpn / android-security / none>`
+- Network skills: `<network-core / network-dataplane / ipsec-strongswan / lwip-expert / wireguard-go / network-bgp / gvisor-netstack / network-dns / network-testing / none>`
 - Language skills: `<csharp-core / typescript-core / typescript-jest-testing / none / other>`
 - Formatting/linting skills: `<csharp-style / prettier-formatting / eslint-typescript / none>`
 - Game/engine skills: `<unity-core / unity-editor / unity-testing / unity-cli / none>`
@@ -763,7 +774,7 @@ Keep only for the exact android_ndk_jni.md + android-ndk-jni pair. The skill has
 
 ## Android VPN Profile
 
-Keep only for the exact android_vpn.md + android-vpn pair. Requires independently active android_core.md + android-core and android_security.md + android-security, including transitive Kotlin core. No specific protocol, native engine, dynamic routing, pre-connect mechanism or UI is implied.
+Keep only for the exact android_vpn.md + android-vpn pair. Requires independently active android_core.md + android-core, android_security.md + android-security and network_core.md + network-core, including transitive Kotlin core. When updating an existing Android VPN profile, explicitly copy and activate the new network-core pair and dependency validator before applying the updated material. No specific protocol, native engine, dynamic routing, pre-connect mechanism or UI is implied.
 
 - Android VPN enabled: <yes/no>
 - Backend and versions: <VpnService engine / VpnManager profile / selected supported implementation, capability/API/feature matrix>
@@ -790,6 +801,132 @@ Keep only for the exact android_security.md + android-security pair. Requires in
 - Sensitive data logging/diagnostics: <redaction, retention, access and allowed evidence>
 - Release/supply chain and security gates: <signing, variant, dependencies, selected MASVS/MASTG controls and commands>
 - Active Android security rule/skill: <android_security.md + android-security / none>
+
+## Network Core Profile
+
+Keep only for the exact network_core.md + network-core pair. Language/platform neutral; no hard dependencies for the skill and no specific implementation is implied. Other network profiles reference this shared contract.
+Select independently; use references to canonical project decisions rather than duplicating or contradicting other active profiles. Replace placeholders with actual evidence; omit unused fields or mark not applicable, and report unknown required policy as unresolved rather than none. No implicit tool installation, live network changes or other profile activation.
+
+- Network Core enabled: <yes/no>
+- Architecture and target: <host/router/relay, kernel/userspace/hybrid, actual OS/API versions>
+- Address families and transport: <IPv4/IPv6, TCP/UDP/ICMP, unsupported behavior>
+- Socket and interface contracts: <bind/source, TUN/TAP format, owner, I/O/wakeup / not applicable>
+- Routing and NAT: <authority, policy/table/next-hop, reverse path, mappings / not applicable>
+- MTU and packet semantics: <link/tunnel MTU, overhead, PMTUD, fragmentation, offload / not applicable>
+- Security/failure/resource policy: <allowed traffic, fallback, bounds, ownership>
+- Evidence and validation: <authorized commands, topology/targets, relevant traffic and failure cases>
+- Active Network Core rule/skill: <network_core.md + network-core / none>
+
+## Network Data Plane Profile
+
+Keep only for the exact network_dataplane.md + network-dataplane pair. Requires independently active network-core skill only; network_core.md remains optional unless another selected material requires it. BGP/VPN/TUN, stateful flows and fast path are not required.
+Select independently; use references to canonical project decisions rather than duplicating or contradicting other active profiles. Replace placeholders with actual evidence; omit unused fields or mark not applicable, and report unknown required policy as unresolved rather than none. No implicit tool installation, live network changes or other profile activation.
+
+- Network Data Plane enabled: <yes/no>
+- Forwarding model and packet I/O: <kernel/userspace/hybrid/relay; interfaces/endpoints, formats, owners and buffer contracts>
+- Packet Flow contract: <existing architecture path/sections or authorized separate document; forward/reverse/local/inner/outer paths and stage table>
+- Routing sources and policy: <RIB/FIB, LPM, overrides/exclusions, bootstrap, next-hop, default/unsupported action>
+- Consistency and updates: <publication/generation, reader lifetime, enforcement point, stale/update failure behavior>
+- Flow lifecycle (if stateful): <identity, pinning/revalidation/termination, timers, queue and egress synchronization / not applicable>
+- Protection and local/control paths: <allowed outputs, failure policy, session/security gates, loop/leak prevention>
+- Protocol and family scope: <supported/unsupported IP families and transports>
+- MTU and resource policy: <MTU/PMTUD, budgets, backpressure, teardown, packet and flow ownership>
+- Fast path (if used): <cache eligibility/invalidation, reference equivalence / not applicable>
+- Observability and validation: <allowed counters/traces/captures, redaction, approved scenarios/commands, performance baseline>
+- Active Network Data Plane rule/skill: <network_dataplane.md + network-dataplane / none>
+
+## IPsec strongSwan Profile
+
+Keep only for the exact ipsec_strongswan.md + ipsec-strongswan pair. Requires independently active network_core.md + network-core; validate complete transitive closure. Also requires independently active c_core.md + c-core. No L2TP, daemon, Go or platform implied.
+Select independently; use references to canonical project decisions rather than duplicating or contradicting other active profiles. Replace placeholders with actual evidence; omit unused fields or mark not applicable, and report unknown required policy as unresolved rather than none. No implicit tool installation, live network changes or other profile activation.
+
+- IPsec strongSwan enabled: <yes/no>
+- Release/backend/build: <strongSwan exact version, kernel XFRM/userspace, libcharon/libipsec, selected plugins/ABI>
+- IKE/ESP and peer policy: <IKEv2 or explicitly approved legacy IKEv1, modes, selectors, authentication/identity, proposal/PFS policy>
+- SA lifecycle: <install/rekey/reauth, overlap, DPD/MOBIKE/NAT-T and lifetime as applicable>
+- Outer socket and routing: <endpoint reachability, actual ports/bind, selectors and protection>
+- Embedding/resource ownership: <init/jobs/listeners, buffers, failure/teardown, license compliance>
+- Interoperability and evidence: <authorized peer/versions, SA and real packet tests>
+- Active IPsec strongSwan rule/skill: <ipsec_strongswan.md + ipsec-strongswan / none>
+
+## lwIP Expert Profile
+
+Keep only for the exact lwip_expert.md + lwip-expert pair. Requires independently active network_core.md + network-core; validate complete transitive closure. Also requires independently active c_core.md + c-core. No PPP, L2TP or IPsec implied.
+Select independently; use references to canonical project decisions rather than duplicating or contradicting other active profiles. Replace placeholders with actual evidence; omit unused fields or mark not applicable, and report unknown required policy as unresolved rather than none. No implicit tool installation, live network changes or other profile activation.
+
+- lwIP Expert enabled: <yes/no>
+- Version/port/config: <lwIP tag/fork, lwipopts.h, sys_arch, NO_SYS/core-locking, enabled APIs>
+- Execution context: <main loop/core thread, callback and lock rules, timers>
+- Packet/PCB/netif: <pbuf refs, pools, input/output ownership, lifecycle, MTU>
+- PPP/L2TP if selected: <roles/features, authentication, NCP, peer and IPsec boundary / not applicable>
+- Resources and validation: <bounded memory, authorized runtime/interop, shutdown and allocation-failure tests>
+- Active lwIP Expert rule/skill: <lwip_expert.md + lwip-expert / none>
+
+## WireGuard Go Profile
+
+Keep only for the exact wireguard_go.md + wireguard-go pair. Requires independently active network_core.md + network-core; validate complete transitive closure. Also requires independently active go_core.md + go-core. No specific TUN or OS implied.
+Select independently; use references to canonical project decisions rather than duplicating or contradicting other active profiles. Replace placeholders with actual evidence; omit unused fields or mark not applicable, and report unknown required policy as unresolved rather than none. No implicit tool installation, live network changes or other profile activation.
+
+- WireGuard Go enabled: <yes/no>
+- Version and adapters: <module revision, Go target, tun.Device, conn.Bind, platform capabilities>
+- Peer/config policy: <identities and safe key references, endpoints, AllowedIPs, routing authority>
+- Session/transport: <device/peer readiness, underlying network protection/bind, roaming, keepalive, MTU>
+- Ownership and update policy: <buffer/FD/device/peer lifecycle, config/route consistency, fail behavior>
+- Interoperability and evidence: <authorized peer, allowed/denied packet paths, handover/teardown>
+- Active WireGuard Go rule/skill: <wireguard_go.md + wireguard-go / none>
+
+## Network BGP Profile
+
+Keep only for the exact network_bgp.md + network-bgp pair. Requires independently active network_core.md + network-core; validate complete transitive closure. GoBGP/BART are optional; coordinate with independently active go-core for actual Go work.
+Select independently; use references to canonical project decisions rather than duplicating or contradicting other active profiles. Replace placeholders with actual evidence; omit unused fields or mark not applicable, and report unknown required policy as unresolved rather than none. No implicit tool installation, live network changes or other profile activation.
+
+- Network BGP enabled: <yes/no>
+- Implementation and topology: <version, peer roles/ASN, families/capabilities, bootstrap path>
+- Policy: <import/export, default route, path selection, next hop, optional RPKI/limits/aggregation>
+- Control state: <RIB/FIB source reconciliation, update/withdraw, initial snapshot/events, stale and peer loss>
+- Prefix lookup implementation: <OS/table/BART or other, versions and concurrency / not applicable>
+- Route installation and validation: <effective route authority, authorized peer tests and egress>
+- Active Network BGP rule/skill: <network_bgp.md + network-bgp / none>
+
+## gVisor Netstack Profile
+
+Keep only for the exact gvisor_netstack.md + gvisor-netstack pair. Requires independently active network_core.md + network-core; validate complete transitive closure. Also requires independently active go_core.md + go-core. No runsc, VPN or specific endpoint implied.
+Select independently; use references to canonical project decisions rather than duplicating or contradicting other active profiles. Replace placeholders with actual evidence; omit unused fields or mark not applicable, and report unknown required policy as unresolved rather than none. No implicit tool installation, live network changes or other profile activation.
+
+- gVisor Netstack enabled: <yes/no>
+- Revision/platform: <gVisor module revision, Go version, standalone stack and capabilities>
+- Stack/link/transport: <protocols, NIC/addresses, endpoint format, routing/forwarding/relay>
+- Packet and endpoint ownership: <PacketBuffer, injection/write, request completion, waiter/gonet, shutdown>
+- Protection and unsupported policy: <actual egress, spoofing/promiscuity only if approved, failure behavior>
+- Validation: <synthetic/authorized actual I/O, MTU, flows, cleanup>
+- Active gVisor Netstack rule/skill: <gvisor_netstack.md + gvisor-netstack / none>
+
+## Network DNS Profile
+
+Keep only for the exact network_dns.md + network-dns pair. Requires independently active network_core.md + network-core; validate complete transitive closure. miekg/dns is optional; coordinate with independently active go-core for actual Go work.
+Select independently; use references to canonical project decisions rather than duplicating or contradicting other active profiles. Replace placeholders with actual evidence; omit unused fields or mark not applicable, and report unknown required policy as unresolved rather than none. No implicit tool installation, live network changes or other profile activation.
+
+- Network DNS enabled: <yes/no>
+- Resolver role/version: <stub/forwarder/recursive/authoritative, selected library and versions>
+- Upstreams and transport: <UDP/TCP/DoT/DoH/DoQ, trust identity, routing, bootstrap>
+- Resolution policy: <split views, address families, timeout/retry/fallback, DNSSEC responsibility>
+- Cache and failure semantics: <keys/view scope, TTL, negative and failure caching, invalidation>
+- Resource/disclosure/validation: <bounds, allowed diagnostics, authorized response and actual egress tests>
+- Active Network DNS rule/skill: <network_dns.md + network-dns / none>
+
+## Network Testing Profile
+
+Keep only for the exact network_testing.md + network-testing pair. Requires independently active network_core.md + network-core; validate complete transitive closure. No specific OS/tool, privilege, VPN or live network access implied.
+Select independently; use references to canonical project decisions rather than duplicating or contradicting other active profiles. Replace placeholders with actual evidence; omit unused fields or mark not applicable, and report unknown required policy as unresolved rather than none. No implicit tool installation, live network changes or other profile activation.
+
+- Network Testing enabled: <yes/no>
+- Authorized environment: <isolated topology, endpoints, OS/tools/versions, privileges and scope>
+- Test matrix and oracles: <protocol/family, routing, failure, resource and interoperability scenarios>
+- Impairments and captures: <approved lab interfaces, netem or equivalent, capture/filter/retention/disclosure>
+- Performance methodology: <tool/traffic, direction, sizes, rate/duration, baseline and budget / not applicable>
+- Resource ownership and cleanup: <unique run IDs, stop/wake/drain, owned processes/handles/namespaces and verification>
+- Approved commands and evidence: <actual test/build commands, snapshot and expected/observed data paths>
+- Active Network Testing rule/skill: <network_testing.md + network-testing / none>
 
 ## C# Profile
 

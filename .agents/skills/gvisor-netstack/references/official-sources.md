@@ -1,0 +1,7 @@
+# Primary sources and version boundaries
+
+Check the selected tag/module version, applicable RFC updates/errata, platform and build options. A moving upstream branch is not a compatibility guarantee. Additional authoritative lookup points are not proof that all sections have been reviewed or the target has been tested. Do not install or upgrade dependencies implicitly.
+
+- [gVisor networking guide](https://gvisor.dev/docs/architecture_guide/networking/): stack architecture; distinguish runsc-specific features from standalone integration. Retrieved.
+- [Upstream source](https://github.com/google/gvisor), [tcpip](https://pkg.go.dev/gvisor.dev/gvisor/pkg/tcpip), [stack and PacketBuffer](https://pkg.go.dev/gvisor.dev/gvisor/pkg/tcpip/stack), [TCP forwarder](https://pkg.go.dev/gvisor.dev/gvisor/pkg/tcpip/transport/tcp), [UDP forwarder](https://pkg.go.dev/gvisor.dev/gvisor/pkg/tcpip/transport/udp): stack and forwarder API pages retrieved, TCP Complete contract inspected. Match exact module revision; no guarantee of API stability.
+- [channel](https://pkg.go.dev/gvisor.dev/gvisor/pkg/tcpip/link/channel), [fdbased](https://pkg.go.dev/gvisor.dev/gvisor/pkg/tcpip/link/fdbased), [gonet](https://pkg.go.dev/gvisor.dev/gvisor/pkg/tcpip/adapters/gonet), [waiter](https://pkg.go.dev/gvisor.dev/gvisor/pkg/waiter): relevant selected-version lookup points for I/O and lifetime. Inspect actual implementations/tests and LICENSE before integration. No exhaustive source/platform audit.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Network Testing"
+  short_description: "Isolated labs, packet captures and load verification"
+  default_prompt: "Use $network-testing to inspect the actual network contract, implement only authorized changes and verify relevant failure paths."

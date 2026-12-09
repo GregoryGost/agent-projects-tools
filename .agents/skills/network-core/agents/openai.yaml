@@ -1,0 +1,4 @@
+interface:
+  display_name: "Network Core"
+  short_description: "IP, transport, sockets, routing and packet safety"
+  default_prompt: "Use $network-core to inspect the actual network contract, implement only authorized changes and verify relevant failure paths."

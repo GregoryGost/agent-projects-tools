@@ -1,0 +1,4 @@
+interface:
+  display_name: "WireGuard Go"
+  short_description: "WireGuard device, TUN, UDP Bind and routing"
+  default_prompt: "Use $wireguard-go to inspect the actual protocol and integration contract, implement only authorized changes and verify relevant failure paths."

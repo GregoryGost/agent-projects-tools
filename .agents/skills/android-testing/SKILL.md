@@ -56,3 +56,5 @@ Load only relevant references. Verify disputed/version-sensitive contracts again
 Use independently active android-compose for Compose correctness, android-ndk-jni/go-cgo for native boundaries, android-vpn and android-security for their domain oracles, android-gradle for build configuration, and active kotlin-coroutines/kotlin-flow for async primitives. No test framework, emulator or SDK is automatically installed or activated.
 
 Report location, evidence, violated invariant, consequence, smallest correction, verification and uncertainty.
+
+When independently active, network-testing owns isolated network topology, fault injection, capture and actual egress evidence; Android testing retains device/API, instrumentation, permissions and lifecycle evidence. No live network changes are implied.

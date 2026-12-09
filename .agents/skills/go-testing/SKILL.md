@@ -82,3 +82,4 @@ Apply `go-huma-v2` for independently active Huma contract tests. Apply `go-gorm`
 
 Load `references/test-boundaries-and-patterns.md` for general examples, `references/leak-regression.md` for lifecycle/memory regression testing when relevant, `references/coverage-policy.md` for project-defined 85%-baseline coverage gates, `references/benchmark-regression.md` for performance claims, `.agents/skills/go-core/references/runtime-debugging.md` for authorized terminal Delve diagnostics, and `references/official-sources.md` for official tools.
 
+When independently active, network-testing owns isolated topologies, traffic/fault/capture evidence and network cleanup; go-testing owns Go runner, race/fuzz/benchmark and coverage policy. Use selected protocol/stack and network-dataplane contracts as independent oracles. No live endpoints or tools implied.
