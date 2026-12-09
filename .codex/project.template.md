@@ -774,7 +774,7 @@ Keep only for the exact android_ndk_jni.md + android-ndk-jni pair. The skill has
 
 ## Android VPN Profile
 
-Keep only for the exact android_vpn.md + android-vpn pair. Requires independently active android_core.md + android-core, android_security.md + android-security and network_core.md + network-core, including transitive Kotlin core. When updating an existing Android VPN profile, explicitly copy and activate the new network-core pair and dependency validator before applying the updated material. No specific protocol, native engine, dynamic routing, pre-connect mechanism or UI is implied.
+Keep only for the exact android_vpn.md + android-vpn pair. Requires independently active android_core.md + android-core, android_security.md + android-security and network_core.md + network-core, including transitive Kotlin core. When updating an existing Android VPN profile, explicitly copy and activate the new network-core pair; ensure the dependency validator is present and applied by the bootstrap before applying the updated material. No specific protocol, native engine, dynamic routing, pre-connect mechanism or UI is implied.
 
 - Android VPN enabled: <yes/no>
 - Backend and versions: <VpnService engine / VpnManager profile / selected supported implementation, capability/API/feature matrix>
