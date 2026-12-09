@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android VPN"
+  short_description: "VPN lifecycle, routing, TUN and network safety"
+  default_prompt: "Use $android-vpn to verify VPN session ownership, protected sockets, routing and DNS policy, lifecycle and runtime evidence."

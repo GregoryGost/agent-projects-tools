@@ -36,3 +36,5 @@ For CMake-specific work use independently active cmake-core and cmake_core.md; i
 - references/official-sources.md — official sources.
 
 Load only relevant references; use official-sources.md for version-sensitive or disputed contracts.
+
+When independently active, android-ndk-jni owns Android NDK public API/ABI/ELF, JNI and page-size runtime constraints; android-gradle owns AGP integration and packaging. C-specific compilation/link and cross-build evidence remain here. Android is not a hard dependency.

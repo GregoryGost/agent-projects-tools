@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android Security"
+  short_description: "Keystore, secret storage, IPC, TLS and backup"
+  default_prompt: "Use $android-security to review Android trust boundaries, Keystore, storage, IPC, TLS, backup and release security."

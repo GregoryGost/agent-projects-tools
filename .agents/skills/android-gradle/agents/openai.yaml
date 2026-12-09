@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android Gradle"
+  short_description: "AGP, Gradle Kotlin DSL, build and release"
+  default_prompt: "Use $android-gradle to verify the Android build, dependency graph, variants, toolchain and packaged artifacts."

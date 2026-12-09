@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android Testing"
+  short_description: "Android tests, ADB, devices and diagnostics"
+  default_prompt: "Use $android-testing to verify Android behavior with the correct tests, runtime targets and owned-resource cleanup."

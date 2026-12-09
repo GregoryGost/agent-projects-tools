@@ -32,3 +32,5 @@ Apply kotlin_testing.md only when independently active. This skill supports sync
 | Primary sources and tool versions | references/official-sources.md |
 
 Do not load unrelated references for small synchronous tests. Respect project-selected coverage and diagnostics, not another language's defaults. Testing tools do not grant permission to mutate production, attach debuggers or start external systems.
+
+When independently active, android-testing owns Android source-set/runner, instrumentation, emulators, device selection, ADB, Logcat and runtime evidence. Host Kotlin/JVM tests cannot replace required Android runtime tests. Use Android-specific materials only when independently selected.
