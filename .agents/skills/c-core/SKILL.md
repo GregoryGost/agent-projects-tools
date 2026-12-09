@@ -41,3 +41,5 @@ Base correctness includes data races and thread safety even if c-concurrency is 
 - references/official-sources.md — official sources.
 
 Load only relevant references; use official-sources.md for version-sensitive or disputed contracts.
+
+When independently active, go-cgo owns Go-specific FFI pointer/GC rules, callback/thread integration, FD ownership and Go runtime lifecycle. C core retains general C ABI, ownership and UB guidance; no Go dependency or activation for pure C.

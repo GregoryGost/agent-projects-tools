@@ -7,3 +7,5 @@
 - For cgo/JNI use their version-matched official contracts: cgo pointer retention/pinning and Go pointer restrictions, JNI local/global references, thread-specific JNIEnv and attach/detach rules, ownership of borrowed native buffers. Do not add a Go/JVM/Android dependency to a pure C target.
 - Validate sizes/offsets and calling/linkage with supported toolchains and actual boundary tests when contract changes. Static asserts may encode established ABI invariants; do not invent one. Do not change exports, calling convention, packing or allocator across consumers silently.
 - For ABI serialization separate external byte representation from in-memory struct layout; check length, encoding and endianness. Sources in official-sources.md.
+
+For actual Go/C boundaries, coordinate with independently active go-cgo and its c-abi-and-type-mapping.md, pointer-passing-and-pinning.md and handles-and-callback-context.md references as relevant. General C ABI correctness does not replace the Go runtime's additional pointer/retention contracts. No implicit Go activation.
