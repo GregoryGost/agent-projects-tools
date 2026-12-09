@@ -32,14 +32,16 @@ flowchart TD
 ```
 ```mermaid
 flowchart TD
- A[Outer packet] --> B[Authenticate and decapsulate]
- C[Relay response] --> F[Validate associated flow]
- B --> G[Inner session and ingress gate]
- F --> G
+ A[Outer packet] --> B{Authenticated and decapsulated?}
+ C[Relay response] --> F{Associated flow valid?}
+ B -->|yes| G[Inner session and ingress gate]
+ F -->|yes| G
+ B -->|no| D[Drop and release]
+ F -->|no| D
  G --> H{Delivery allowed?}
  H -->|local| L[Local service]
  H -->|TUN| T[Deliver inner or synthesized packet]
- H -->|no| D[Drop and release]
+ H -->|no| D
 ```
 Relay-generated packets are not necessarily original IP packets.
 
@@ -71,19 +73,22 @@ flowchart TD
 flowchart TD
  O[Old DIRECT decision] --> R{Current policy permits?}
  R -->|no| I[Invalidate and terminate or revalidate]
- I --> Q[Discard or reclassify queued work]
+ I --> Q{Queued packet still eligible?}
+ Q -->|no| D[Discard and release: terminal]
+ Q -->|reclassify| N[New decision under current policy]
  R -->|yes| E[Final synchronized egress gate]
- Q --> E
- E --> S[Send or release]
+ N --> E
+ E -->|permitted| S[Send and transfer or release]
+ E -->|denied| D
 ```
 ```mermaid
 flowchart TD
  P[Owned buffer] --> Q{Queue accepts?}
  Q -->|no| F[Producer releases]
  Q -->|yes| C[Consumer owns]
- C --> X{Success error or stop}
- X --> S[Transfer if accepted]
- X --> D[Release if not transferred]
+ C --> X{Downstream accepts ownership?}
+ X -->|yes| S[Transfer: downstream owns]
+ X -->|no or cancelled| D[Consumer releases: terminal]
 ```
 ```mermaid
 flowchart TD
