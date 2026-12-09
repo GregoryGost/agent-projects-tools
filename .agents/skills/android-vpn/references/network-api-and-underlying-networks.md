@@ -4,7 +4,7 @@
 
 - Use Network.bindSocket or network socket factory for selected upstream, and network-specific DNS (getAllByName) as appropriate. Bind unconnected socket before connecting and protect outer socket for app-owned VPN. Avoid bindProcessToNetwork by default; it affects future process sockets/DNS.
 
-- setUnderlyingNetworks on Builder/active service declares actual upstream networks; it does not bind sockets or automatically implement failover. Distinguish null (system default tracking), empty (no underlying network) and explicit set per API contract. Handle loss and capability/link property changes; unregister owned callbacks.
+- Builder.setUnderlyingNetworks sets initial upstream metadata; VpnService.setUnderlyingNetworks updates it for an established VPN, returns boolean and must be checked. For explicitly network-bound upstream channels, update whenever the actual set changes; the default null follows system default, empty means no upstream, non-empty networks are ordered by preference. These APIs do not bind sockets or implement failover. Handle loss and capability/link property changes; unregister owned callbacks.
 
 - Test Wi-Fi/cellular transitions, multiple networks, loss, DNS resolution and changed route/MTU; verify actual path and avoid stale Network objects.
 
