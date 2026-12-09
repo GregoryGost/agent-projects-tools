@@ -1,6 +1,6 @@
 # UI/UX validation rules
 
-Apply this rule only when independently active through an allowed CODEX_PROJECT.md activation signal and relevant to visible UI, user flow, navigation, accessibility-sensitive UI, layout stability, adaptive/responsive behavior, or interaction states.
+Apply this rule only when independently active through an allowed CODEX_PROJECT.md activation signal and relevant to designing, changing or reviewing visible UI, user flow, navigation, accessibility-sensitive UI, layout stability, adaptive/responsive behavior, or interaction states. Read-only review does not authorize implementation changes.
 
 This rule is framework-agnostic. Framework, styling, motion, and browser automation details are handled by active overlays.
 

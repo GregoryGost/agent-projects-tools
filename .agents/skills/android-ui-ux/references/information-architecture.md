@@ -10,5 +10,7 @@
 
 - https://developer.android.com/design/ui/mobile
 - https://developer.apple.com/design/human-interface-guidelines/navigation-and-search
+- https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns
+- https://developer.android.com/design/ui/mobile/guides/layout-and-content/app-anatomy
 
 Use the applicable source section and actual project/OS/library contract; these are synthesized review defaults, not copied specifications. See [source policy](official-sources.md).

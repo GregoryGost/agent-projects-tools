@@ -11,5 +11,6 @@
 - https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-basics
 - https://developer.android.com/design/ui/mobile/guides/foundations/system-bars
 - https://developer.android.com/guide/topics/ui/accessibility/apps
+- https://developer.android.com/design/ui/mobile/guides/layout-and-content/edge-to-edge
 
 Use the applicable source section and actual project/OS/library contract; these are synthesized review defaults, not copied specifications. See [source policy](official-sources.md).

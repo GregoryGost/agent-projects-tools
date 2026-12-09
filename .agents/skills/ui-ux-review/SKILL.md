@@ -5,7 +5,7 @@ description: "Use for UI/UX review of responsive layout, interaction states, acc
 
 # UI/UX Review
 
-Use this skill only when independently active and the task changes visible UI, user flows, responsive behavior, accessibility-sensitive UI, layout stability, or interaction states.
+Use this skill only when independently active and the task designs, changes or reviews visible UI, user flows, adaptive/responsive behavior, accessibility-sensitive UI, layout stability, or interaction states. Review-only tasks report findings without mutating the app.
 
 ## Required Dependencies
 
@@ -34,7 +34,7 @@ When independently active and relevant, use `apple-hig-design` and, if selected,
 
 ## Review Checklist
 
-- [ ] Visible UI change is covered by a UI/UX review.
+- [ ] The affected design, existing UI or visible change is covered by the requested UI/UX review.
 - [ ] Responsive behavior is checked for declared breakpoints or viewport policy.
 - [ ] Focus, hover, active, disabled, loading, empty, success, and error states are considered when relevant.
 - [ ] Surface-appropriate semantics, accessible names, roles, state and actions are considered.
