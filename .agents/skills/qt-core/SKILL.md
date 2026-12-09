@@ -34,4 +34,6 @@ Use qt_core.md only when independently active; the skill does not automatically 
 | Upstream Qt Company skills: reusable material, portability and conflict handling | references/qt-company-skill-assessment.md |
 | Review oracle and version-aware authoritative sources | references/official-sources.md |
 
+For CMake engineering, coordinate with independently active, dependency-valid cmake-core and cpp-cmake. Qt API, meta-object and framework behavior remain in the selected Qt materials; do not activate CMake overlays merely because Qt is present.
+
 Official The Qt Company qt-cpp-review and qt-cmake-project provide useful structured checks, but their automatic subagent fan-out, fixed thresholds, forced upgrades and 'linter is authoritative' statements do not override this repository's request routing, independent subagents, scope and evidence policy. Do not automatically install or vendor upstream packages. Follow verified Qt API contracts and the target's existing configuration.

@@ -8,6 +8,7 @@ description: "Use for C-specific compilation, linking, ABI, Make/Meson, cross co
 ## Activation
 
 Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/config. Use c_build.md only when independently active. File presence or mentioning C is not activation; this skill does not activate rules or other overlays. Respect request routing and declared dependency validation.
+
 ## Required Dependencies
 
 - c-core
@@ -22,7 +23,7 @@ Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/config. Use c_build.
 
 ## Build-system coordination
 
-For CMake-specific work use independently active cmake-core and cmake_core.md; do not apply their instructions or mutate the profile implicitly if missing. This skill owns C-specific compiler/linker, ABI and language requirements, not CMake mechanics. Make/Meson and other builds do not need CMake materials. Coordinate C++ only when independently active.
+For CMake-specific work use independently active cmake-core and cmake_core.md; if either is missing/inactive, report the missing selection before CMake-specific engineering; do not apply inactive materials or mutate the profile implicitly. This skill owns C-specific compiler/linker, ABI and language requirements, not CMake mechanics. Make/Meson and other builds do not need CMake materials. Coordinate C++ only when independently active.
 
 ## Reference routing
 

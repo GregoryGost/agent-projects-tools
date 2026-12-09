@@ -400,6 +400,21 @@ Use only project-declared commands.
 - Blender → Unity import validation: `<workflow or none>`
 - Other validation: `<command or none>`
 
+## CMake Profile
+
+Keep only for selected CMake projects; select exact cmake_core.md + cmake-core pair. The skill can be independently selected without its rule; dependent C++ CMake materials require both. No language or framework profile is implied.
+
+- CMake enabled: <yes/no>
+- Minimum/installed CMake, policy version and preset schema: <verified versions and source paths>
+- Enabled languages and affected targets: <actual languages, target graph and consumers>
+- Configured generator and build configurations: <Ninja/Makefiles/Visual Studio/Xcode/Ninja Multi-Config/other + actual config names>
+- Source/binary dirs and presets: <existing paths + configure/build/test/package/workflow presets when used>
+- Toolchain/SDK and dependency provenance: <existing paths, host/target/ABI, approved sources/provider/offline policy>
+- Compilation database/proven provider: <current compile_commands.json + target/config / alternative selected provider / unavailable>
+- Configure/build/test/install/package matrix and artifact policy: <project-owned commands/paths, permitted effects and cleanup>
+- Export/consumer/package validation: <existing contracts, commands / none>
+- Active CMake rule/skill: <cmake_core.md + cmake-core / none>
+
 ## C Core Profile
 
 Keep only for a verified C target. Select exact c_core.md + c-core pair for this base profile; no C++ or other language implied. When only c-core is independently selected, its optional rule is not automatically active. C23 is not a mandatory upgrade; retain verified older standards and extensions when selected.
@@ -445,15 +460,15 @@ Keep only for exact c_testing.md + c-testing pair. Requires independently active
 
 ## C Build Profile
 
-Keep only for exact c_build.md + c-build pair. Requires independently active c_core.md + c-core. No particular build system implied. For CMake-specific engineering select the independent cmake_core.md + cmake-core pair; no C++ material is required for C-only targets.
+Keep only for exact c_build.md + c-build pair. Requires independently active c_core.md + c-core. No particular build system implied. For CMake-specific engineering select the independent cmake_core.md + cmake-core pair; no C++ material is required for C-only targets. For CMake builds put common settings in CMake Profile and reference those settings below rather than duplicating them. When updating a previously active c-build profile using CMake, synchronize and explicitly select the CMake pair for continued CMake-specific engineering; do not add it to Make/Meson-only projects.
 
 - C build enabled: <yes/no>
 - Build system and version: <CMake / Make / Meson / other + actual config paths>
-- Targets, presets, compiler/linker/toolchain: <versions, generator if applicable, flags and platform ABI>
+- C targets, compiler/linker and platform ABI: <effective C dialect/flags, libc/SDK, target ABI; reference CMake Profile for common CMake settings>
 - Cross compilation: <build/host/target, sysroot/SDK, runner / not applicable>
 - Public usage/link requirements: <static/shared, exports, consumers, dependency policy>
-- Compilation database or diagnostic provider: <actual context, configuration and source / unavailable>
-- Approved configure/build/check commands: <scope, target and variants; side effects policy>
+- C diagnostic context: <actual C translation units and configuration; reference CMake Profile for CMake database/provider / unavailable>
+- Approved C build/check commands: <scope, target and variants; reference CMake Profile for common CMake commands and effects>
 - Optimization/hardening policy: <existing flags, measured requirements / none>
 - Active C build rule/skill: <c_build.md + c-build / none>
 
@@ -494,21 +509,6 @@ Keep only when selected; requires the active cpp-core base rule/skill.
 - Selected clang-format and version: <version + command / none>
 - Formatting scope and public/Qt ABI naming preservation: <changed paths/lines + policy>
 - Active C++ style rule/skill: <cpp_style.md + cpp-style / none>
-
-## CMake Profile
-
-Keep only for selected CMake projects; select exact cmake_core.md + cmake-core pair. The skill can be independently selected without its rule; dependent C++ CMake materials require both. No language or framework profile is implied.
-
-- CMake enabled: <yes/no>
-- Minimum/installed CMake, policy version and preset schema: <verified versions and source paths>
-- Enabled languages and affected targets: <actual languages, target graph and consumers>
-- Configured generator and build configurations: <Ninja/Makefiles/Visual Studio/Xcode/Ninja Multi-Config/other + actual config names>
-- Source/binary dirs and presets: <existing paths + configure/build/test/package/workflow presets when used>
-- Toolchain/SDK and dependency provenance: <existing paths, host/target/ABI, approved sources/provider/offline policy>
-- Compilation database/proven provider: <current compile_commands.json + target/config / alternative selected provider / unavailable>
-- Configure/build/test/install/package matrix and artifact policy: <project-owned commands/paths, permitted effects and cleanup>
-- Export/consumer/package validation: <existing contracts, commands / none>
-- Active CMake rule/skill: <cmake_core.md + cmake-core / none>
 
 ## C++ CMake Profile
 
