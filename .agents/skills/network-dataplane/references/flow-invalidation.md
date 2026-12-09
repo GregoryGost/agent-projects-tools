@@ -11,6 +11,6 @@ Define new packet/flow and existing flow behavior per event:
 | Network, tunnel or peer loss | Declared stale/failure/recovery semantics |
 | Session/profile switch | Reject old events, flows, sockets, queued work and generations |
 
-Good: serialize restrictive publication with final eligible send or revoke/wait for old senders before declaring the new policy effective; handle in-flight operations at actual boundary. Bad: load new atomic FIB while an existing DIRECT writer continues using old decisions. TCP endpoint migration can change source IP and transport state; no transparency guarantee. Already transmitted packets cannot be revoked.
+Good: serialize restrictive publication with final eligible submission or revoke/wait for old senders before declaring the application-side cutoff effective; account for downstream ownership and in-flight operations at the specified enforcement boundary. Bad: load new atomic FIB while an existing DIRECT writer continues using old decisions. Also bad: assert physical leak prevention based only on a successful socket close while old TCP data or device-queued traffic may still be sent. TCP endpoint migration can change source IP and transport state; no transparency guarantee. Already transmitted packets cannot be recalled. Previously submitted packets require a verified downstream policy/queue contract if physical egress is the claimed boundary; do not promise revocation that the platform cannot enforce.
 
 Use the actual project contract and version-matched [primary sources](official-sources.md).
