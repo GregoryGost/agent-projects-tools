@@ -5,7 +5,7 @@ Primary upstream: https://github.com/TheQtCompanyRnD/agent-skills (Qt Company Lt
 ## Ideas explicitly incorporated
 
 - qt-cpp-review A1..A6 domains: model contracts, ownership, threading, API/C++ correctness, error paths, performance. These are applied through qt-core/qt-widgets and ordinary code_reviewer, not a second independent fan-out topology.
-- qt-cmake-project: targeted checks for target-based dependencies, AUTOMOC/AUTOUIC, versionless Qt 6 functions, QML URIs/resources and versioned policies. See cpp-cmake/references/qt-cmake-and-review.md.
+- qt-cmake-project: targeted checks for target-based dependencies, AUTOMOC/AUTOUIC, versionless Qt 6 functions, QML URIs/resources and versioned policies. For CMake engineering use the independently active, dependency-valid cpp-cmake and cmake-core materials; Qt-specific checks remain in cpp-cmake/references/qt-cmake-and-review.md when applicable.
 - qt-qml: scrutinize declarative bindings, Loader and delegate lifetimes, alias/property typing, layouts, states and JS interop. See qt-quick-qml references.
 - qt-qml-test / qt-qml-test-run: real TestCase/SignalSpy/waits and bounded runner wiring with explicit authorization. See qt-testing references.
 

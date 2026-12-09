@@ -1,4 +1,4 @@
 interface:
   display_name: "C++ CMake"
-  short_description: "CMake targets, presets and build diagnostics"
-  default_prompt: "Use $cpp-cmake for target-aware CMake changes and compilation databases. Verify generator, compiler, presets, source context and authorization before configuring."
+  short_description: "C++ standards, ABI, modules and Qt CMake"
+  default_prompt: "Use $cpp-cmake with independently active cmake-core and cpp-core materials for C++-specific target, ABI and module integration. Preserve verified toolchain, language and framework contracts."

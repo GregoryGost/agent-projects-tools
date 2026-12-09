@@ -1,0 +1,8 @@
+# Build diagnostics and evidence
+
+- Identify the first failed stage: configure (discovery/probes), generate (graph/properties), build (compile/link/custom step), test, install or package. Read full relevant command output and preceding errors; distinguish root cause from cascade.
+- Inspect existing CMakeCache.txt, configured graph and generated build metadata read-only first. CMake File API codemodel/cache/toolchains replies can describe existing configurations; creating queries and regenerating replies writes state and needs authorization. Select correct reply index and configuration; do not edit generated replies.
+- CMake configure log (3.26+) records selected configure events; older versions use other logs. Inspect actual version and available evidence. --trace/--trace-expand, --debug-find and --debug-trycompile change diagnostic behavior and can expose credentials/paths or retain scratch artifacts; scope and redact output.
+- Use existing approved verbose build and effective compiler/link commands; generator-specific debug switches are not universal. Avoid clearing cache, reinstalling or changing compiler as the first diagnostic step.
+- Compare affected consumers, generated inputs, expected output and matrix. Distinguish inspection, executed command, PASS/FAIL and NOT VERIFIED; capture exact exit status, configuration and failing path. Do not infer successful link/runtime from a compile database.
+Sources: [File API](https://cmake.org/cmake/help/latest/manual/cmake-file-api.7.html), [configure log](https://cmake.org/cmake/help/latest/manual/cmake-configure-log.7.html), [cmake CLI](https://cmake.org/cmake/help/latest/manual/cmake.1.html).

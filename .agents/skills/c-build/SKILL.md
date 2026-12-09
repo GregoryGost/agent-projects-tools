@@ -1,6 +1,6 @@
 ---
 name: c-build
-description: "Use for C compilation, linking, build systems, CMake/Make/Meson, cross compilation, ABI and compilation databases."
+description: "Use for C-specific compilation, linking, ABI, Make/Meson, cross compilation and diagnostic build context; coordinate CMake mechanics with cmake-core."
 ---
 
 # C Build — version-aware C engineering
@@ -8,6 +8,7 @@ description: "Use for C compilation, linking, build systems, CMake/Make/Meson, c
 ## Activation
 
 Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/config. Use c_build.md only when independently active. File presence or mentioning C is not activation; this skill does not activate rules or other overlays. Respect request routing and declared dependency validation.
+
 ## Required Dependencies
 
 - c-core
@@ -20,10 +21,14 @@ Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/config. Use c_build.
 3. Use actual supported diagnostic database/provider; verify configure/build side effects and authorization before executing. No automatic installs, downloads, generator change or global flag churn.
 4. Validate scoped compile/link and actual supported matrix, report exact configuration and gaps. Coordinate with c-testing/c-style or C++ overlays only when independently active.
 
+## Build-system coordination
+
+For CMake-specific work use independently active cmake-core and cmake_core.md; if either is missing/inactive, report the missing selection before CMake-specific engineering; do not apply inactive materials or mutate the profile implicitly. This skill owns C-specific compiler/linker, ABI and language requirements, not CMake mechanics. Make/Meson and other builds do not need CMake materials. Coordinate C++ only when independently active.
+
 ## Reference routing
 
 - references/compiler-and-linker.md — compiler and linker.
-- references/cmake.md — cmake.
+- references/cmake.md — C-specific requirements for CMake targets.
 - references/make-and-meson.md — make and meson.
 - references/cross-compilation.md — cross compilation.
 - references/compilation-database.md — compilation database.

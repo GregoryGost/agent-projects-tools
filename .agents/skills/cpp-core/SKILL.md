@@ -37,7 +37,7 @@ Language-level guidance for standalone C++ libraries, applications and native pl
 | General code audit, tradeoffs, evidence and review | references/review-checklist.md |
 | Disputed, version-sensitive or tool-specific behavior | references/official-sources.md |
 
-Load focused references, not every file for a small change. Formatting belongs to cpp-style, CMake to cpp-cmake, tests to cpp-testing and Qt to independently active Qt overlays.
+Load focused references, not every file for a small change. Formatting belongs to cpp-style, common CMake mechanics to cmake-core, C++-specific CMake to cpp-cmake, tests to cpp-testing and Qt to independently active Qt overlays.
 
 ## Defaults, not dogma
 
