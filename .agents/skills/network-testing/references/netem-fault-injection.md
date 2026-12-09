@@ -1,0 +1,5 @@
+# netem impairment design
+
+Apply tc netem only on an explicitly owned, isolated lab path. Choose placement by purpose and direction; record delay/jitter/loss/duplicate/reorder/rate parameters and optional supported seed. For realistic TCP performance, tc-netem(8) recommends impairment at receiver ingress because of TCP Small Queues; an owned intermediate router/veth egress toward the receiver or an authorized ingress redirection to an owned IFB can model that path. Do not apply a qdisc to shared or host interfaces. Test placement and both directions independently where needed. Loss/reorder timing depends on qdisc placement and kernel timers; verify actual impairment, including reverse direction where required. netem is not a full network model; account for TCP behavior and queue capacity. Avoid modifying root qdisc on host or shared links. Record setup/teardown and observed counters; do not claim deterministic result from configured percent alone.
+
+Verify the actual selected version and [primary sources](official-sources.md).

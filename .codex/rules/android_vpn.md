@@ -7,10 +7,12 @@ Activate only through exact android_vpn.md Active Rules entry, android-vpn Activ
 - android-vpn
 - android-core
 - android-security
+- network-core
 
 Required rules (independently active):
 - .codex/rules/android_core.md
 - .codex/rules/android_security.md
+- .codex/rules/network_core.md
 
 Validate the complete transitive dependency closure through material_dependencies.md.
 
@@ -22,5 +24,5 @@ Validate the complete transitive dependency closure through material_dependencie
 - Define protected transport and selected underlying Network, address families, routes, DNS, MTU, per-app scope, bypass and fail-open/fail-closed behavior on startup, handover, failure and stop. No silent policy weakening or traffic leakage; verify effective data path.
 - Handle network replacement, loss, user stop, process death, Doze, profile changes, retry bounds and resource cleanup. No unapproved perpetual wake locks, polling, privilege escalation or protocol change.
 - Use project-authorized isolated device and network tests with actual backend, relevant API and negative paths. Report exact scenario/artifact, observed path and NOT VERIFIED for missing required checks; preserve sensitive traffic and credentials.
-- Coordinate with independently active kotlin-coroutines/kotlin-flow, android-ndk-jni/go-cgo for actual native engines, android-gradle for packaging, android-testing for device verification and android-compose for UI. No protocol, BGP client, Go, NDK, UI, rooting or device administration is implied.
+- Coordinate with independently active kotlin-coroutines/kotlin-flow, android-ndk-jni/go-cgo for actual native engines, android-gradle for packaging, android-testing for device verification and android-compose for UI. Coordinate with independently active network-dataplane, network-bgp, network-dns, selected VPN/network-stack skills and network-testing for their domains. Android VPN retains platform-specific routing, protect/bind, consent and lifecycle; network-core owns general protocol/socket/MTU concepts. No protocol, BGP client, Go, NDK, UI, rooting or device administration is implied.
 - Use focused android-vpn references and actual project validation. Preserve request routing, ownership and independently active cross-cutting rules. No implicit activation or installations.

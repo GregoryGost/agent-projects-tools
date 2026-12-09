@@ -31,3 +31,5 @@ Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/config. Use c_testin
 - references/official-sources.md — official sources.
 
 Load only relevant references; use official-sources.md for version-sensitive or disputed contracts.
+
+When independently active, network-testing owns isolated topology, fault injection, packet capture and egress evidence. C testing retains language runner, ABI/sanitizer/fuzz and resource validation; selected protocol/stack and network-dataplane materials supply network oracles. No privileged or live-network test is implied.

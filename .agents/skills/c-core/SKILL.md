@@ -43,3 +43,5 @@ Base correctness includes data races and thread safety even if c-concurrency is 
 Load only relevant references; use official-sources.md for version-sensitive or disputed contracts.
 
 When independently active, go-cgo owns Go-specific FFI pointer/GC rules, callback/thread integration, FD ownership and Go runtime lifecycle. C core retains general C ABI, ownership and UB guidance; no Go dependency or activation for pure C.
+
+When independently active, network-core owns network protocol and packet semantics, ipsec-strongswan/lwip-expert own their C integration contracts, and network-dataplane owns pipeline/forwarding. C core retains language lifetime, bounds, UB and API/ABI constraints; no network stack or C library is implied.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Network DNS"
+  short_description: "DNS transport, caching, bootstrap and leak safety"
+  default_prompt: "Use $network-dns to inspect the actual network contract, implement only authorized changes and verify relevant failure paths."

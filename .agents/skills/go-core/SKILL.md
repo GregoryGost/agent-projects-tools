@@ -89,3 +89,4 @@ Do not present a preference (e.g. "always use interfaces"/"always use pointer re
 
 This skill remains framework-neutral and does not select DB, router, migration strategy or runtime toolchain for a target project.
 
+When independently active, network-core owns protocol and socket semantics; network-dataplane owns forwarding architecture, network-bgp and network-dns their protocol/control contracts, wireguard-go and gvisor-netstack their actual Go engine APIs. Keep Go language and concurrency guarantees here; no network overlay activates automatically.

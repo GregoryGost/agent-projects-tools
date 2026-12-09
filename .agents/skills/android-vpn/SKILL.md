@@ -13,6 +13,8 @@ Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply
 - .codex/rules/android_core.md
 - android-security
 - .codex/rules/android_security.md
+- network-core
+- .codex/rules/network_core.md
 
 Validate the complete transitive closure before use; each artifact must be independently active.
 
@@ -58,6 +60,6 @@ Load only relevant references. Verify disputed/version-sensitive contracts again
 
 ## Optional coordination
 
-Coordinate with independently active kotlin-coroutines/kotlin-flow, android-ndk-jni/go-cgo for actual native engines, android-gradle for packaging, android-testing for device verification and android-compose for UI. No protocol, BGP client, Go, NDK, UI, rooting or device administration is implied.
+Coordinate with independently active kotlin-coroutines/kotlin-flow, android-ndk-jni/go-cgo for actual native engines, android-gradle for packaging, android-testing for device verification and android-compose for UI. Coordinate with independently active network-dataplane for end-to-end packet paths and policy updates, network-bgp for dynamic routes, network-dns for resolver semantics, selected protocol/stack skills for engine contracts and network-testing for isolated traffic evidence. Network-core owns general protocol/socket/MTU concepts; Android VPN retains platform-specific routing, protect/bind, consent, session and lifecycle. No protocol, BGP client, Go, NDK, UI, rooting or device administration is implied.
 
 Report location, evidence, violated invariant, consequence, smallest correction, verification and uncertainty.

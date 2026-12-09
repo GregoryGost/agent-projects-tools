@@ -1,0 +1,5 @@
+# IKEv2 exchanges and authentication state
+
+IKE_SA_INIT negotiates algorithms, DH/nonces; IKE_AUTH authenticates the peer identities, using the configured signature, shared-key or applicable EAP method, and normally negotiates an initial CHILD SA (exceptions such as childless initiation or CHILD SA negotiation failure). An authenticated IKE SA may exist without an installed CHILD SA; distinguish an authentication failure from a TS/proposal or other CHILD SA failure. CREATE_CHILD_SA creates additional Child SAs or rekeys IKE/Child SAs; INFORMATIONAL handles control/delete/liveness. IKEv2 virtual-address assignment uses Configuration Payloads, not IKEv1 Mode Config. Do not equate protocol authentication success with authorized IP traffic. Separate exchange progress, authenticated IKE SA, installed CHILD SA and observed protected traffic. Handle retransmissions, failure notifications, simultaneous negotiation/rekey and stale callback generation through actual engine, not a second hand-written FSM.
+
+Verify the actual selected version and [primary sources](official-sources.md).

@@ -1,0 +1,5 @@
+# Packet injection and outbound delivery
+
+Identify validated protocol number, packet format and link dispatcher entry; inject only after correct header/family and ownership checks. Trace stack outbound packet to real egress, not merely a channel read. If endpoint writes multiple packets, honor returned count/errors and caller ownership per version; do not re-send accepted datagrams. On receive error or shutdown stop ingress before freeing stack. In the inspected channel endpoint, InjectInbound returns no status and does not deliver if no dispatcher is attached; it calls DeliverNetworkPacket when attached and does not consume the caller's original reference. Release the caller-owned input according to that contract, and do not report delivery simply from an injection call. Endpoint.Close closes the outbound queue, not the application-owned injector; gate input and join it separately. Verify whether the selected version changes these contracts. Verify packet metadata and offload handling with synthetic and real authorized I/O.
+
+Verify the actual selected version and [primary sources](official-sources.md).

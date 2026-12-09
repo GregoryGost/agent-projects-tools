@@ -1,0 +1,5 @@
+# tun.Device packet I/O
+
+Review exact interface Read/Write batches, sizes, offset, MTU, Name/File, Events, Close and BatchSize. Upstream inspected interface makes BatchSize stable over device lifetime; verify current revision. Preserve packet lengths and headroom: Read writes each packet starting at the supplied offset and reports packet count plus per-entry length; Write consumes packet data starting at that offset and reports packet count, not byte count. The inspected interface does not include PI/virtio headers in its packet contract. Do not retain or reuse caller-owned memory outside the documented lifetime. Close stops the adapter and closes its Events channel; ensure pending reads wake, event producers stop before channel closure, and do not close a receive-only Events channel from the consumer. TUN reads IP packets, not Ethernet or a stream, unless adapter contract says otherwise. Handle event closure and errors, verify FD ownership and blocking/wakeup on each target; no assumption that native File exists for custom adapters.
+
+Verify the actual selected version and [primary sources](official-sources.md).

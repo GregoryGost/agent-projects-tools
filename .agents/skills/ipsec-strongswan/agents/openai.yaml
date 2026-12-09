@@ -1,0 +1,4 @@
+interface:
+  display_name: "IPsec strongSwan"
+  short_description: "IKE, SA lifecycle and strongSwan C integration"
+  default_prompt: "Use $ipsec-strongswan to inspect the actual protocol and integration contract, implement only authorized changes and verify relevant failure paths."

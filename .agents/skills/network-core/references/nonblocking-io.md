@@ -1,0 +1,5 @@
+# Readiness, deadlines and partial I/O
+
+Readiness is advisory; retry appropriate EINTR/EAGAIN according to API, not unbounded spinning. With edge-triggered readiness use nonblocking I/O and process until would-block, EOF or terminal error. If a fairness budget expires before the ready state has been exhausted, retain the descriptor in an application ready queue and reschedule it; do not wait exclusively for a new edge. For example, an EPOLLET handler that consumes only 64 KiB of a larger available buffer and then waits for epoll again can stall. Account for errors/hangup even when readable, one-shot rearming where selected, and stale events after descriptor close/reuse. A readiness event identifies an opportunity, not an ownership lease. For stream writes preserve remaining bytes; for packet writes follow exact atomicity/truncation semantics, never replay a partial datagram as a second fragment. Separate cancellation request, wakeup, worker exit and final close; prove no use-after-close or descriptor reuse.
+
+Use the actual project contract and version-matched [primary sources](official-sources.md).

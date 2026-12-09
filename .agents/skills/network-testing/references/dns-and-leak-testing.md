@@ -1,0 +1,5 @@
+# DNS policy and leak scenarios
+
+Use controlled resolver responses for NXDOMAIN/NODATA/SERVFAIL, TC with TCP retry, timeout, TLS identity failure, TTL expiry and split views. When DNS caching or query coalescing is implemented, test two clients with different IDs/EDNS sizes, validating vs explicitly unchecked requests, incompatible views, and ECS scope if enabled; confirm correct downstream response framing without cached OPT or shared transaction-specific credentials/options. Check that one cancelled waiter does not abort another's required query. For DoH, exercise HTTP 200 carrying SERVFAIL/NXDOMAIN versus HTTP 404/503, and aged answers; verify retry/cache handling follows the right layer. Test bootstrap cold start and circular dependency, network/profile switch, v4/v6 and app/system resolver coverage. Observe relevant physical and tunnel egress including configured encrypted DNS endpoints; DNS port 53 capture alone cannot prove no encrypted bypass. No sensitive query history or real resolver mutation without authorization.
+
+Verify the actual selected version and [primary sources](official-sources.md).
