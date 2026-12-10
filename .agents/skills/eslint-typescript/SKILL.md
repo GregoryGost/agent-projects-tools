@@ -9,7 +9,7 @@ Use this skill when ESLint is active for a TypeScript project.
 
 Apply `AGENT_PROJECT.md`, `.agents/rules/eslint_typescript.md`, and `typescript-core` together with this skill.
 
-For review checks, load `references/review-checklist.md`. For official docs, load `references/official-sources.md`.
+For review checks, use the Review Checklist below. For official docs, load `references/official-sources.md`.
 
 ## Workflow
 

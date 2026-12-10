@@ -15,6 +15,8 @@ Support targets the new Node.js-based Kimi Code runtime, not the older Python ki
 
 ## Fresh dispatch and lifecycle
 
+Dispatch is allowed only if this client is explicitly in the project's Delegated clients. Never waive a mandatory gate or substitute a role because this client is not delegated or its capabilities are unavailable.
+
 Apply .agents/rules/subagent_coordination.md and the common Architecture Gate, DBA and Validation Gate without weakening them.
 - Use only a fresh Agent call with explicit subagent_type (the verified kebab-case role), description and complete bounded prompt. Omit resume entirely; never resume a previous instance. Use the explicit verified model binding according to the policy above. Set run_in_background: false (or omit it when documented foreground is the default); foreground is this adapter's initial supported workflow. Several independent foreground calls may be used only when the actual runtime supports them and ownership is disjoint. Do not use AgentSwarm, Tower or other orchestration modes in this adapter.
 - A fresh Agent context lacks parent conversation history; provide the current original request, restrictions, authorized scope, baseline, gates and assigned verified predecessor evidence in its prompt. Verify the correlation of each new invocation and complete result against its role, scope, assignment ID, baseline and decision version. Do not fabricate a thread ID if the client returns only the correlated result.

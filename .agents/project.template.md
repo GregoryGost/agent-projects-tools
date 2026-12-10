@@ -15,6 +15,7 @@ The template may list many possible profiles, rules, skills, commands, and polic
 The final `AGENT_PROJECT.md` must contain:
 
 - the required routing rule `.agents/rules/request_routing.md`;
+- Agent Runtime Profiles with explicit supported clients and adapter declarations;
 - active stack profiles;
 - active additional rule files;
 - active skills;
@@ -77,9 +78,10 @@ If the project type, stack, or intended active profiles cannot be determined wit
 
 Keep only when the target project enables delegated authorized executable application/test-code changes. Copy the native definitions for every selected role and every supported delegated client, together with the corresponding runtime adapter and `.agents/rules/subagent_coordination.md`. This policy does not itself configure a running client, grant permission or activate a material. Generated definitions are self-contained; the canonical role sources and generator are maintained in the template repository, not required in target projects.
 
-- Subagents enabled: <yes / no>
+- Subagents enabled: <yes / no> (project-wide policy).
+- Delegated clients: <explicit nonempty subset of Supported clients when enabled / none when disabled>. A supported client without delegation may perform only otherwise permitted work; it cannot waive required architecture/DBA/test/review gates. If a required assignment cannot run in the actual client, block the affected scope. Do not silently disable selected roles or the project-wide policy.
 - Delegation scope: authorized executable application/test-code changes only (not documentation-only, comment-only, docstring-only or instruction-only tasks).
-- Selected roles: <explicit stable role identifiers from the table / none>. A role is selected once, with a binding for each supported delegated client. Do not infer selection from installed files; no built-in substitute.
+- Selected roles: <explicit stable role identifiers from the table / none>. A role is selected once, with a binding for each explicitly delegated client. Do not infer selection from installed files; no built-in substitute.
 - Model availability: confirm the selected client, actual role identity, model and effort/thinking contract against the executing runtime/account. Do not claim equivalent cross-vendor reasoning levels or silently substitute.
 - Kimi Code model policy (when delegated): <explicit pool aliases per role or explicit configured pool default / inherit-caller without a pool>; record actual verified thinking configuration. With a pool use its verified aliases; without a pool omit the model argument and verify the inherited model/thinking. There is no per-dispatch effort override in the documented Agent tool. Unresolved mandatory role bindings block affected work.
 - Fresh thread policy: EVERY delegated assignment uses a new no-history context through the verified runtime adapter; no resume, follow-up assignment or reuse.
@@ -99,7 +101,7 @@ Keep only when the target project enables delegated authorized executable applic
 | code_reviewer | .codex/agents/code_reviewer.toml | gpt-6.2-sol / high | .kimi-code/agents/code-reviewer.md | <verified binding / effort> |
 | deep_debugger | .codex/agents/deep_debugger.toml | gpt-6.2-astra / xhigh | .kimi-code/agents/deep-debugger.md | <verified binding / effort> |
 
-Remove unused role rows and unsupported-client bindings; retain a verified binding for each selected role in every client where delegation is enabled. Runtime adapter limitations are blockers, not permission to change selection.
+Remove unused role rows and bindings for clients not explicitly in Delegated clients; retain a verified binding for each selected role in every client where delegation is enabled. Runtime adapter limitations are blockers, not permission to change selection.
 
 ### Delegation And Ownership
 

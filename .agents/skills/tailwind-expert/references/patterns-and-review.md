@@ -6,7 +6,7 @@ This reference focuses only on Tailwind CSS: utility class usage, theme variable
 
 ## Core Principles
 
-- Treat Tailwind CSS as an optional standalone styling overlay activated by `CODEX_PROJECT.md`.
+- Treat Tailwind CSS as an optional standalone styling overlay activated by `AGENT_PROJECT.md`.
 - Resolve stylesheet integration from the declared Tailwind version and the project's actual build pipeline. Do not assume that Tailwind belongs in an SCSS entry point.
 - Prefer existing utility patterns and theme variables before adding new design tokens.
 - Use complete, statically detectable class names.

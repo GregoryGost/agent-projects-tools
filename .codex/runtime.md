@@ -10,6 +10,8 @@ This is project instruction material, not native Codex configuration and not an 
 
 ## Fresh dispatch and lifecycle
 
+Dispatch is allowed only if this client is explicitly in the project's Delegated clients. Never waive a mandatory gate or substitute a role because this client is not delegated or its capabilities are unavailable.
+
 Apply .agents/rules/subagent_coordination.md and all common architecture/DBA/validation gates. With verified MultiAgentV2 use spawn_agent with the explicit selected role and fork_turns: "none". Omitting the field or using "all"/numeric forks does not create a fresh no-history context. On an older verified schema use fork_context: false only when that schema documents it; never mix the two parameters. If neither mechanism is verified, block affected delegation.
 - Never call followup_task or reuse/resume a previous assignment. send_message, if exposed, may only clarify, steer or stop an active assignment within its existing scope. New assignments always start fresh.
 - Confirm new invocation identity, selected role, scope, decision version and relevant baseline; collect complete reports before dependent dispatch. Respect thread capacity; wait/close finished threads using the actual available tools. Closing a thread is not evidence its commands or owned resources stopped. Nested dispatch is permitted only where the actual selected policy and runtime allow it; the same gates apply.
