@@ -17,7 +17,7 @@ Run the right workload and record configuration. Sanitizers can alter scheduling
 - Coverage source and toolchain may use llvm-cov/llvm-profdata, gcov/lcov or compatible approved equivalents. Builds require matching compiler flags and fresh counters.
 - Distinguish line, region, branch and function coverage; do not equate them or compare arbitrary tools' percentages.
 - Count coverage only over the declared production source set and successful complete test run. Exclude generated/vendored code by explicit policy, not to inflate results.
-- No universal 85% minimum inherited from Go. A threshold is a project-owner decision recorded in CODEX_PROJECT.md with scope, metric and command.
+- No universal 85% minimum inherited from Go. A threshold is a project-owner decision recorded in AGENT_PROJECT.md with scope, metric and command.
 
 ## Acceptance
 

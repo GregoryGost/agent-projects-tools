@@ -23,4 +23,4 @@ Use these sources for Jest-based TypeScript unit and integration testing.
 - ts-jest Options: https://kulshekhar.github.io/ts-jest/docs/getting-started/options
 - ts-jest ESM Support: https://kulshekhar.github.io/ts-jest/docs/guides/esm-support
 
-Project Jest version, transformer choice, environment, setup files, test command, dependency policy, and coverage policy come from `CODEX_PROJECT.md` and the target repository.
+Project Jest version, transformer choice, environment, setup files, test command, dependency policy, and coverage policy come from `AGENT_PROJECT.md` and the target repository.

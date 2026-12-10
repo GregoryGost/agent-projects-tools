@@ -1,0 +1,18 @@
+# INERT EXAMPLE. Not auto-loaded from a project.
+# Merge only after explicit authorization into the user's KIMI_CODE_HOME/config.toml.
+# The hook applies globally to all sessions. It blocks resume and AgentSwarm.
+# Use an absolute trusted local path to a reviewed copy, not a remote checkout.
+# On Windows use the appropriate installed Python command and TOML escaping.
+[[hooks]]
+event = "PreToolUse"
+matcher = "^(Agent|AgentSwarm)$"
+command = 'python3 "/ABSOLUTE/TRUSTED/LOCAL/PATH/require_fresh_subagent.py"'
+timeout = 10
+
+# Optional model pool: use ONLY aliases already defined in the actual user config.
+# No pool: omit this section; Agent inherits the caller's model/thinking.
+# [secondary_model]
+# default_model = "<verified-existing-model-alias>"
+# default_effort = "<verified-supported-effort>"
+# [secondary_model.models]
+# "<verified-existing-model-alias>" = "Explicit selection hint"

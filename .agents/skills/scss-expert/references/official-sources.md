@@ -15,4 +15,4 @@
 - Vue Single-File Components: https://vuejs.org/guide/scaling-up/sfc.html
 - Vue SFC CSS Features: https://vuejs.org/api/sfc-css-features.html
 
-Project style entry points, validation commands, dependency policy, design-token ownership, and Vue SFC style policy come from `CODEX_PROJECT.md` and the target repository.
+Project style entry points, validation commands, dependency policy, design-token ownership, and Vue SFC style policy come from `AGENT_PROJECT.md` and the target repository.

@@ -13,7 +13,7 @@ This is an automation/inspection overlay. It is not a hard dependency of Blender
 
 Required rules:
 
-- `.codex/rules/blender_mcp.md`.
+- `.agents/rules/blender_mcp.md`.
 
 The mutual `blender_mcp.md ↔ blender-mcp` pair is intentional; both artifacts must be active independently through the project profile.
 

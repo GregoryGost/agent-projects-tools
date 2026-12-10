@@ -11,8 +11,8 @@ HTTP/Huma, GORM/SQLite/Goose and testing framework specifics belong to separatel
 
 ## Activation and coordination
 
-- Inspect `CODEX_PROJECT.md`, `go.mod`, `go.work` if present, source, build tags, CI and the declared active stack. Select only active rules and skills using `AGENTS.md` and `.codex/rules/material_dependencies.md`.
-- Use `.codex/rules/go_core.md` when it is independently active. This skill does not activate that rule or any optional overlay by itself.
+- Inspect `AGENT_PROJECT.md`, `go.mod`, `go.work` if present, source, build tags, CI and the declared active stack. Select only active rules and skills using `AGENTS.md` and `.agents/rules/material_dependencies.md`.
+- Use `.agents/rules/go_core.md` when it is independently active. This skill does not activate that rule or any optional overlay by itself.
 - When a target project selects only `go-core` without the rule, respect that active selection and do not silently create an undeclared dependency.
 - Obey project language, code-comment policy, existing conventions, dependency policy, mutation scope and approved validation commands. When `code_comment_quality.md` + `code-comment-quality` is independently active, document **every** new/affected function and method (including short/private helpers), every field, constant and local/loop binding in owned affected definitions, using nearby comments or an explicitly mapped group for variables. Go declaration comments must keep idiomatic symbol-leading text for exported names; this skill does not activate the pair.
 
@@ -59,10 +59,10 @@ Do not load every reference for a one-line change; do not skip the relevant refe
 - Bound goroutine lifetimes and queue capacity, synchronize shared mutable state and separate correctness from performance guesses.
 - For long-running work and changes that affect resource ownership, check cancellation/join, cleanup on all exit paths, bounded retention and appropriate memory diagnostics. Distinguish live Go heap, native/CGO memory and process RSS; do not require profiling for unrelated small changes. See `references/memory-and-resource-leaks.md`.
 - For reproducible failures needing runtime state, optionally use terminal-only Delve via `references/runtime-debugging.md`, but only after verifying the toolchain, debugger availability, interactive input and allowed side effects. Debugging is not a required step for routine tasks.
-- Apply a target's established application role, operational boundary and disclosure policy from `CODEX_PROJECT.md` without inventing new assumptions on each task. Choose `references/service-lifecycle.md`, `references/performance-engineering.md` and `references/modules-and-build.md` for relevant work; no mandatory profiler, new process, dependency upgrade or PGO.
+- Apply a target's established application role, operational boundary and disclosure policy from `AGENT_PROJECT.md` without inventing new assumptions on each task. Choose `references/service-lifecycle.md`, `references/performance-engineering.md` and `references/modules-and-build.md` for relevant work; no mandatory profiler, new process, dependency upgrade or PGO.
 - Keep package imports acyclic and exported contracts intentional. Do not introduce new dependencies, tools, language-version upgrades or source rewrites without the active project policy/user authorization.
 - `gofmt` is the standard baseline; apply additional local linting/testing tools only when already declared and permitted.
-- Treat `gopls` as an independent source of language-server analysis, not an alias for `go vet`, tests, or a project's linters. If the active `CODEX_PROJECT.md` declares a gopls diagnostic check, use the verified available MCP/LSP/CLI mode for changed files and relevant workspace breakages on the final saved source snapshot. Inspect new findings against the declared severity/analyzer policy; fix only authorized actionable defects, not every Hint by default. Report unavailable or unrun required diagnostics as **NOT VERIFIED**, never silently as a pass.
+- Treat `gopls` as an independent source of language-server analysis, not an alias for `go vet`, tests, or a project's linters. If the active `AGENT_PROJECT.md` declares a gopls diagnostic check, use the verified available MCP/LSP/CLI mode for changed files and relevant workspace breakages on the final saved source snapshot. Inspect new findings against the declared severity/analyzer policy; fix only authorized actionable defects, not every Hint by default. Report unavailable or unrun required diagnostics as **NOT VERIFIED**, never silently as a pass.
 
 ## Review output contract
 

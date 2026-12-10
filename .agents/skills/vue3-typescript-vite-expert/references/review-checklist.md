@@ -4,7 +4,7 @@ Load this file when implementing or reviewing Vue frontend changes.
 
 ## Project Context
 
-- [ ] `CODEX_PROJECT.md` was read.
+- [ ] `AGENT_PROJECT.md` was read.
 - [ ] `vue3-typescript-vite` is active or the task explicitly touches Vue code.
 - [ ] Active overlays are known and not assumed.
 - [ ] Package versions and project scripts were checked when relevant.
@@ -32,4 +32,4 @@ Load this file when implementing or reviewing Vue frontend changes.
 ## Vite
 
 - [ ] `vite.config.*` was checked when aliases, plugins, env, build, or asset behavior changed.
-- [ ] Script names came from `CODEX_PROJECT.md` or `package.json`.
+- [ ] Script names came from `AGENT_PROJECT.md` or `package.json`.

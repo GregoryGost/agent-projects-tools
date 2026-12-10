@@ -11,8 +11,8 @@ JavaScript-only Node-RED modules are outside this portable profile and require s
 
 ## Required Dependencies
 
-- `.codex/rules/node_red_contrib.md`
-- `.codex/rules/typescript_core.md`
+- `.agents/rules/node_red_contrib.md`
+- `.agents/rules/typescript_core.md`
 - `typescript-core`
 
 Load references when needed:
@@ -30,7 +30,7 @@ Reusable skill asset:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md` in a target project.
+1. Read `AGENT_PROJECT.md` in a target project.
 2. Confirm the `node-red-contrib` and `typescript-core` profiles/materials and validate all required dependencies.
 3. Inspect `package.json`, lockfile, TypeScript version/configuration, Node-RED type-definition source, `node-red` metadata, Node.js engines, build scripts, source/build layout, emitted module format, runtime `.ts` files, generated `.js` files, editor HTML/resources, config nodes, credentials, examples, and relevant tests.
 4. Inspect the Node-RED postbuild/artifact policy: project-owned script path, `node-red-build` config, source/output roots, HTML strategy, clean-build policy, artifact-check command, and packed-package validation command.

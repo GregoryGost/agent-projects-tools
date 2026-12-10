@@ -9,7 +9,7 @@ Use this skill only when independently active and the task designs, changes or r
 
 ## Required Dependencies
 
-- .codex/rules/ui_ux_validation.md
+- .agents/rules/ui_ux_validation.md
 
 The existing mutual rule/skill pair is intentional. Both artifacts must be independently active; validate the full closure through material_dependencies.md before applying either.
 
@@ -20,11 +20,11 @@ Load references when needed:
 
 ## Optional coordination
 
-When independently active and relevant, use `apple-hig-design` and, if selected, `.codex/rules/apple_design.md` for the rationale behind design decisions. Review against the approved project design and applicable accessibility baseline, not an automatic Apple visual style. This does not activate either material or change required validation evidence.
+When independently active and relevant, use `apple-hig-design` and, if selected, `.agents/rules/apple_design.md` for the rationale behind design decisions. Review against the approved project design and applicable accessibility baseline, not an automatic Apple visual style. This does not activate either material or change required validation evidence.
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Identify actual surface(s), active toolkit and design/styling overlays, applicable accessibility baseline, validation commands and artifact policy. For web, confirm browser targets and routes; for native, confirm device/API/window/input and applicable assistive technology.
 3. Inspect the affected design and user-flow context, and for implementation work the changed UI code and related style/config files.
 4. Check layout, hierarchy, interaction states, accessibility-sensitive behavior, responsive behavior, and visible error/loading/empty states.

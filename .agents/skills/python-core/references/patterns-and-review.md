@@ -2,7 +2,7 @@
 
 Load this file when reviewing Python code quality, refactoring Python files, or checking Python anti-patterns.
 
-Examples in this reference use PEP 8's default 4-space indentation. When editing a repository, adapt indentation, line length, formatter behavior, and natural-language comments/docstrings to `CODEX_PROJECT.md` and repository tooling.
+Examples in this reference use PEP 8's default 4-space indentation. When editing a repository, adapt indentation, line length, formatter behavior, and natural-language comments/docstrings to `AGENT_PROJECT.md` and repository tooling.
 
 ## Pythonic Patterns
 
@@ -281,7 +281,7 @@ if isinstance(value, str):
 
 ## Review Checklist
 
-- [ ] Python is active in `CODEX_PROJECT.md` or the task explicitly asks about Python files.
+- [ ] Python is active in `AGENT_PROJECT.md` or the task explicitly asks about Python files.
 - [ ] Code follows repository formatter/linter/type-checker configuration.
 - [ ] PEP 8 defaults are used when the repository has no stronger style configuration.
 - [ ] Portable examples or new modules use 4-space indentation unless project configuration explicitly overrides it.
@@ -289,7 +289,7 @@ if isinstance(value, str):
 - [ ] Public functions and methods have useful type hints when they form a stable project contract.
 - [ ] Type annotations avoid deprecated/private typing APIs and are compatible with the active Python version.
 - [ ] Runtime annotation introspection uses documented APIs.
-- [ ] Comments and docstrings follow the natural-language policy declared in `CODEX_PROJECT.md`.
+- [ ] Comments and docstrings follow the natural-language policy declared in `AGENT_PROJECT.md`.
 - [ ] Public docstrings follow PEP 257 structure where applicable.
 - [ ] No mutable default arguments are introduced.
 - [ ] No bare `except` or silent broad exception handling is introduced.

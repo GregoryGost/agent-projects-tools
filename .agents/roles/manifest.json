@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "roles": [
+    {
+      "id": "architect_evolution",
+      "description": "Read-only full software architect B: independent, evidence-based system design with additional scrutiny of coherence and evolution.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "architect-evolution"
+      }
+    },
+    {
+      "id": "architect_stability",
+      "description": "Read-only full software architect A: independent, evidence-based system design with additional scrutiny of stability and compatibility.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "architect-stability"
+      }
+    },
+    {
+      "id": "code_explorer",
+      "description": "Read-only codebase researcher: verify existing behavior, execution/data flows, dependencies and bounded change impact.",
+      "codex": {
+        "model": "gpt-6-luna",
+        "effort": "high",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "code-explorer"
+      }
+    },
+    {
+      "id": "code_reviewer",
+      "description": "Independent read-only software reviewer: assess change impact, code/test contracts and evidence-ranked defects or risks.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "high",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "code-reviewer"
+      }
+    },
+    {
+      "id": "complex_implementer",
+      "description": "Senior-level implementation engineer for complex authorized code changes, architecture fidelity, safe construction and evidence-based handoff.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "high",
+        "disable_request_permissions_tool": false
+      },
+      "kimi": {
+        "name": "complex-implementer"
+      }
+    },
+    {
+      "id": "database_architect",
+      "description": "Read-only principal database architect: independently assess data design, transactional correctness, migrations, performance and operational safety for the actual storage stack.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "database-architect"
+      }
+    },
+    {
+      "id": "deep_debugger",
+      "description": "Read-only causal failure investigator and factual arbiter: diagnose difficult bugs, distributed state failures and architecture disputes.",
+      "codex": {
+        "model": "gpt-6.2-astra",
+        "effort": "xhigh",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "deep-debugger"
+      }
+    },
+    {
+      "id": "docs_researcher",
+      "description": "Read-only documentation and API research engineer: verify versioned external contracts using applicable project rules, skills and primary sources.",
+      "codex": {
+        "model": "gpt-6-luna",
+        "effort": "high",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "docs-researcher"
+      }
+    },
+    {
+      "id": "simple_implementer",
+      "description": "Focused software maintenance engineer: deliver bounded code fixes with proven locality, full correctness and evidence-based regression checks.",
+      "codex": {
+        "model": "gpt-6-luna",
+        "effort": "high",
+        "disable_request_permissions_tool": false
+      },
+      "kimi": {
+        "name": "simple-implementer"
+      }
+    },
+    {
+      "id": "test_engineer",
+      "description": "Independent software test engineer: verify requirement-based oracles, risk-based test quality, isolated execution and revision-specific acceptance.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "high",
+        "disable_request_permissions_tool": false
+      },
+      "kimi": {
+        "name": "test-engineer"
+      }
+    }
+  ]
+}

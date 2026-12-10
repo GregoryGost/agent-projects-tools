@@ -6,7 +6,7 @@ description: "Use for Python 3.14+ implementation, refactoring, typing, PEP-orie
 
 ## Overview
 
-Use this skill for Python-language coding and review work when `CODEX_PROJECT.md` declares Python as an active programming language, or when the task explicitly asks to inspect Python files.
+Use this skill for Python-language coding and review work when `AGENT_PROJECT.md` declares Python as an active programming language, or when the task explicitly asks to inspect Python files.
 
 This skill covers Python-level rules only: syntax, style, typing, resource ownership, exceptions, comments/docstrings, validation, and language-level review. It does not define framework, database, HTTP client, cache, web API, or security policy. Combine it with active specialist skills when the task touches those areas.
 
@@ -14,16 +14,16 @@ For concrete examples, anti-patterns, and review checklist items, load `referenc
 
 ## Scope And Coordination
 
-- Read `CODEX_PROJECT.md` and repository metadata before changing Python behavior.
+- Read `AGENT_PROJECT.md` and repository metadata before changing Python behavior.
 - Follow repository configuration over generic preferences: formatter, linter, type checker, dependency manager, virtual environment, and test runner.
 - Do not assume `poetry`, `uv`, `pip`, `pytest`, `ruff`, `mypy`, `pyright`, or another tool when repository metadata declares something else.
 - Apply this skill before Python implementation changes and then add relevant active specialist skills for tests, framework code, persistence, HTTP clients, security, caching, CLI, packaging, or other stack-specific behavior.
-- Do not copy framework/database/HTTP/security rules into this skill. Route to active specialist skills declared by `CODEX_PROJECT.md` instead.
+- Do not copy framework/database/HTTP/security rules into this skill. Route to active specialist skills declared by `AGENT_PROJECT.md` instead.
 
 ## PEP-Oriented Style Defaults
 
 - Use PEP 8 as the default style baseline when the repository has no stronger configuration.
-- Prefer 4 spaces per indentation level in portable examples and new Python projects. Use a different indentation style only when `CODEX_PROJECT.md`, repository formatter configuration, or existing local code explicitly requires it.
+- Prefer 4 spaces per indentation level in portable examples and new Python projects. Use a different indentation style only when `AGENT_PROJECT.md`, repository formatter configuration, or existing local code explicitly requires it.
 - Keep imports at the top of the file after module comments/docstrings and before module globals/constants.
 - Group imports as standard library, third-party, then local imports, separated by one blank line. Sort within groups when this matches repository tooling.
 - Prefer absolute imports for clarity. Use explicit relative imports only when they fit the package layout better.
@@ -35,7 +35,7 @@ For concrete examples, anti-patterns, and review checklist items, load `referenc
 
 ## Python Version And Compatibility
 
-- Use the Python version declared by `CODEX_PROJECT.md` and repository metadata. Never introduce Python 2 syntax or patterns.
+- Use the Python version declared by `AGENT_PROJECT.md` and repository metadata. Never introduce Python 2 syntax or patterns.
 - For Python 3.14+ projects, prefer modern built-in generic types such as `list[str]`, `dict[str, int]`, `set[str]`, and `tuple[str, ...]`.
 - Prefer `X | None` and `A | B` union syntax when the active Python version supports it and repository style agrees.
 - Use `type AliasName = ...` for new type aliases when the active Python version is Python 3.12+ and type-checker/tooling support is adequate.
@@ -50,9 +50,9 @@ For concrete examples, anti-patterns, and review checklist items, load `referenc
 ## Environment And Dependency Discovery
 
 - Detect dependency tooling from repository metadata before adding or changing dependencies: `pyproject.toml`, lock files, README instructions, CI, and existing scripts.
-- Use the project virtual environment only when `CODEX_PROJECT.md` or repository setup declares it.
+- Use the project virtual environment only when `AGENT_PROJECT.md` or repository setup declares it.
 - Do not add or replace runtime, development, testing, security, retry, database, cache, or formatting dependencies without explicit user approval.
-- If repository metadata and `CODEX_PROJECT.md` disagree, report the conflict before changing dependency behavior.
+- If repository metadata and `AGENT_PROJECT.md` disagree, report the conflict before changing dependency behavior.
 - Prefer the standard library for straightforward functionality when it is readable and maintainable. Do not add dependencies to avoid a small amount of clear project-local code.
 
 ## Validation Workflow
@@ -83,7 +83,7 @@ For concrete examples, anti-patterns, and review checklist items, load `referenc
 
 ## Comments And Docstrings
 
-- Follow the natural-language policy declared in `CODEX_PROJECT.md` for comments, docstrings, test comments, and documentation.
+- Follow the natural-language policy declared in `AGENT_PROJECT.md` for comments, docstrings, test comments, and documentation.
 - Use triple double quotes for docstrings.
 - Put docstrings immediately after the module, class, function, or method definition.
 - When the `code_comment_quality.md` + `code-comment-quality` pair is validly active, **every authored module/class, function, method (including private, tests, fixtures, and short accessors), field, constant and variable in the affected scope must be documented**. Do not use function size or descriptive names to omit a docstring or local comment; follow that pair's inventory and group-variable rules. This language skill does not activate the pair.
@@ -97,11 +97,11 @@ When reviewing Python code:
 
 1. Inspect changed production files, nearby tests, project metadata, settings, and existing patterns before proposing changes.
 2. Identify touched areas: Python language/core, tests, framework/API, service layer, persistence, HTTP client, cache, security, configuration, tooling, packaging, or CLI.
-3. Apply this skill together with every relevant active specialist skill declared by `CODEX_PROJECT.md`.
+3. Apply this skill together with every relevant active specialist skill declared by `AGENT_PROJECT.md`.
 4. Review code and tests together. Do not approve a functional change when important success, failure, boundary, integration, or regression behavior is untested.
 5. Check that new code follows existing project architecture instead of introducing parallel patterns.
 6. Check that errors are mapped at the correct boundary and do not leak internal implementation details.
 7. Check that resources have explicit lifecycle ownership: files, temporary directories, locks, subprocesses, async tasks, network clients, database sessions when present, streams, and fixtures.
 8. Check that tests do not introduce real network calls, real sleeps, hidden global state, hardcoded secrets, or environment-specific assumptions.
-9. Run or request validation commands declared by `CODEX_PROJECT.md` and repository metadata.
+9. Run or request validation commands declared by `AGENT_PROJECT.md` and repository metadata.
 10. Report what was checked, what could not be checked, and why.

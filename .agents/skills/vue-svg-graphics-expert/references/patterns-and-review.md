@@ -378,7 +378,7 @@ Problems:
 ### Activation And Dependencies
 
 - [ ] The `vue-svg-graphics` profile is active through an allowed signal.
-- [ ] `.codex/rules/vue3_typescript_vite.md`, `.codex/rules/vue_svg_graphics.md`, `vue3-typescript-vite-expert`, and `vue-svg-graphics-expert` are present and active.
+- [ ] `.agents/rules/vue3_typescript_vite.md`, `.agents/rules/vue_svg_graphics.md`, `vue3-typescript-vite-expert`, and `vue-svg-graphics-expert` are present and active.
 - [ ] Optional CSS, animation, Tailwind, UI, and testing overlays are applied only when active.
 
 ### Rendering And Architecture

@@ -2,7 +2,7 @@
 
 ## Select once during skill integration
 
-The target owner records the **single** Go Application Context And Data Disclosure Policy in `CODEX_PROJECT.md` when installing the relevant Go profiles. This establishes application role, network reachability, trusted actors, protected assets, accepted risks, security controls, log audiences and data categories. Agent tasks use it directly rather than redoing a risk evaluation every time.
+The target owner records the **single** Go Application Context And Data Disclosure Policy in `AGENT_PROJECT.md` when installing the relevant Go profiles. This establishes application role, network reachability, trusted actors, protected assets, accepted risks, security controls, log audiences and data categories. Agent tasks use it directly rather than redoing a risk evaluation every time.
 
 | Selected role | Possible requirements | Avoid without project evidence |
 | --- | --- | --- |

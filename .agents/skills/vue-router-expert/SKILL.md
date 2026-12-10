@@ -5,9 +5,9 @@ description: "Use for Vue Router route design, params, query, guards, redirects,
 
 # Vue Router Expert
 
-Use this skill only when Vue Router is active in `CODEX_PROJECT.md` or the task directly touches routing behavior.
+Use this skill only when Vue Router is active in `AGENT_PROJECT.md` or the task directly touches routing behavior.
 
-Apply `.codex/rules/vue_router.md`, `vue3-typescript-vite-expert`, and `typescript-core` together with this skill.
+Apply `.agents/rules/vue_router.md`, `vue3-typescript-vite-expert`, and `typescript-core` together with this skill.
 
 Load references when needed:
 
@@ -16,7 +16,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm Vue Router is active or route behavior is directly in scope.
 3. Inspect the existing router setup, route records, route names, meta fields, guards, redirects, scroll behavior, and route-view lazy imports.
 4. Identify the route contract affected by the task: path, name, params, query, meta, title, auth, layout, redirect, guard, or lazy component.

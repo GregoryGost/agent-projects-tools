@@ -10,4 +10,4 @@
 - Prettier Editor Integration: https://prettier.io/docs/editors
 - prettier-plugin-tailwindcss: https://github.com/tailwindlabs/prettier-plugin-tailwindcss
 
-Project formatting commands, plugin policy, file scope, dependency policy, generated-file policy, and class ordering policy come from `CODEX_PROJECT.md` and the target repository.
+Project formatting commands, plugin policy, file scope, dependency policy, generated-file policy, and class ordering policy come from `AGENT_PROJECT.md` and the target repository.

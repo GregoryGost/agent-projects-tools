@@ -17,10 +17,10 @@ Apply additional active skills only when the task touches their area:
 
 - `python-testing` for pytest policy, fixtures, mocks/fakes, coverage, retry tests, and integration-client regression tests.
 - `python-fastapi-expert` when FastAPI lifespan, dependency injection, routing, services, or application shutdown own the client lifecycle.
-- The active database skill from `CODEX_PROJECT.md` when outbound HTTP behavior interacts with transactions, repositories, or persistence.
+- The active database skill from `AGENT_PROJECT.md` when outbound HTTP behavior interacts with transactions, repositories, or persistence.
 - `python-backend-security` when user-influenced URLs, redirects, callbacks, webhooks, proxy-like fetches, credentials, logging, or SSRF risk are in scope.
 
-Read `CODEX_PROJECT.md` and repository metadata before changing HTTP client behavior. Confirm the active HTTP client library, retry layer, dependency versions, dependency source of truth, timeout policy, and project-declared validation commands.
+Read `AGENT_PROJECT.md` and repository metadata before changing HTTP client behavior. Confirm the active HTTP client library, retry layer, dependency versions, dependency source of truth, timeout policy, and project-declared validation commands.
 
 Use this skill for FastAPI features only when the feature calls an external HTTP API. Do not use it for inbound FastAPI routing unless outbound HTTP behavior is part of the work.
 
@@ -207,5 +207,5 @@ The integration client still owns:
 
 ## Caching
 
-- For cached external reads, follow the active cache policy declared by `CODEX_PROJECT.md`; use active cache and framework skills for cache mechanics.
+- For cached external reads, follow the active cache policy declared by `AGENT_PROJECT.md`; use active cache and framework skills for cache mechanics.
 - Do not duplicate cache policy inside HTTPX clients; cache only deterministic, idempotent reads where bounded staleness is acceptable.

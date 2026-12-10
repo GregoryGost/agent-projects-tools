@@ -15,8 +15,8 @@ Required skills:
 
 Required rules:
 
-- `.codex/rules/blender_core.md`;
-- `.codex/rules/blender_rigging_animation.md`.
+- `.agents/rules/blender_core.md`;
+- `.agents/rules/blender_rigging_animation.md`.
 
 The mutual `blender_rigging_animation.md ↔ blender-rigging-animation` pair is intentional.
 

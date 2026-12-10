@@ -30,7 +30,7 @@ Do not use this skill for Jira Cloud, Jira Service Management Cloud, an arbitrar
 
 ## Required Dependencies
 
-- `.codex/rules/jira_data_center.md`
+- `.agents/rules/jira_data_center.md`
 
 Load references when needed:
 
@@ -66,7 +66,7 @@ This skill package supports Jira Data Center / Jira Software `8.22.x` only.
 
 Mandatory constraints:
 
-1. `CODEX_PROJECT.md` must declare `8.22.x` or the exact deployed `8.22.z` version before this skill is applied.
+1. `AGENT_PROJECT.md` must declare `8.22.x` or the exact deployed `8.22.z` version before this skill is applied.
 2. Use Jira Server/Data Center REST APIs, not Jira Cloud REST APIs.
 3. Use `/rest/api/2` for the platform API, not `/rest/api/3`.
 4. Use `/rest/agile/1.0` only when the profile declares Jira Software available.
@@ -91,7 +91,7 @@ If `serverInfo` reports a version outside `8.22.x`, stop applying this skill aft
 
 Before adding or changing a Jira integration:
 
-1. Read `CODEX_PROJECT.md`, manifests, settings, existing client code, tests, and validation commands.
+1. Read `AGENT_PROJECT.md`, manifests, settings, existing client code, tests, and validation commands.
 2. Validate the Jira specialized profile and the exact active rule/skill pair before applying Jira-specific guidance.
 3. Confirm the declared version through `serverInfo`; stop on a version mismatch as defined above.
 4. Check whether a shared HTTP client/factory already exists; do not create a parallel transport layer without need.

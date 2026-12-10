@@ -5,7 +5,7 @@ description: "Use for Android NDK, JNI and ART, native ABI/ELF, threads and JVM 
 
 # Android NDK JNI
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply android_ndk_jni.md only when independently active. File presence, SDK/library presence or mention in a task is not activation. This standalone skill has no required material dependencies.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply android_ndk_jni.md only when independently active. File presence, SDK/library presence or mention in a task is not activation. This standalone skill has no required material dependencies.
 
 ## Workflow and engineering defaults
 

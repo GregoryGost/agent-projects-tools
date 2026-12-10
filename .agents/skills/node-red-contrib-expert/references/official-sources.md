@@ -62,7 +62,7 @@ If an `@types/*` package lags a verified runtime API, prefer a minimal project d
 
 ## Source precedence
 
-1. `CODEX_PROJECT.md`, `package.json`, lockfile, TypeScript/build config, and runtime evidence determine what versions/configuration actually apply.
+1. `AGENT_PROJECT.md`, `package.json`, lockfile, TypeScript/build config, and runtime evidence determine what versions/configuration actually apply.
 2. Current official Node-RED creating-node documentation is the preferred runtime behavior source.
 3. Release plan/changelog/repository history resolve Node-RED version-specific changes.
 4. Project-declared TypeScript declarations provide static types only after their compatibility with the used runtime API is established.

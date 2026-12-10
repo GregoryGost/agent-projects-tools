@@ -9,7 +9,7 @@ Use this skill for Node-RED-specific runtime/component tests of TypeScript-autho
 
 ## Required Dependencies
 
-- `.codex/rules/node_red_contrib_testing.md`
+- `.agents/rules/node_red_contrib_testing.md`
 
 The testing rule requires the base `node-red-contrib` rule/skill, which in turn requires `typescript-core`; validate that complete transitive graph instead of restating it here.
 
@@ -22,7 +22,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md` in a target project.
+1. Read `AGENT_PROJECT.md` in a target project.
 2. Confirm the `node-red-contrib` and `node-red-contrib-testing` profiles and validate the full transitive TypeScript/Node-RED dependency graph.
 3. Inspect TypeScript/test compilation configuration, Node-RED/runtime/helper versions, Node-RED/helper declaration sources, test-runner configuration, setup/teardown, existing `.ts` test helpers, flow fixtures, credentials fixtures, and relevant runtime node code.
 4. Classify the behavior: framework-neutral TypeScript logic, Node-RED runtime/component contract, browser editor behavior, or separate-process E2E.

@@ -4,7 +4,7 @@ This is a `go-core` reference for long-running services and local commands. Do n
 
 ## Service contracts chosen by project
 
-Before implementing, read `CODEX_PROJECT.md` for application role, process ownership, startup/health policy, OS/platform, service manager, shutdown deadline and external system access. Startup, daemonization, signal handling, dependency checks and health routes are **project decisions**, not automatic requirements for a Go module.
+Before implementing, read `AGENT_PROJECT.md` for application role, process ownership, startup/health policy, OS/platform, service manager, shutdown deadline and external system access. Startup, daemonization, signal handling, dependency checks and health routes are **project decisions**, not automatic requirements for a Go module.
 
 ## Startup and state
 

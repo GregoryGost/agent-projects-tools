@@ -7,12 +7,12 @@ description: "Use for BGP sessions, AFI/SAFI, route policy, RIB/FIB, GoBGP integ
 
 Own dynamic routing control-plane correctness, BGP and optional GoBGP/BART implementation details. Not a generic packet pipeline or VPN. Protocol-level work is language-neutral; Go-specific implementation coordinates with independently active go-core.
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply network_bgp.md only when independently active. File presence, installation or task mention is not activation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply network_bgp.md only when independently active. File presence, installation or task mention is not activation.
 
 ## Required Dependencies
 
 - network-core
-- .codex/rules/network_core.md
+- .agents/rules/network_core.md
 
 Validate the complete transitive closure before use; each artifact must be independently active.
 

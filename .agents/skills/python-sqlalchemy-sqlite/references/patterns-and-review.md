@@ -374,7 +374,7 @@ async def create_event(writer_queue: EventWriterQueue, payload: EventCreateReque
 
 ## Review Checklist
 
-Apply the general checklist to every SQLAlchemy + SQLite project. Apply the single-writer queue checklist only when `CODEX_PROJECT.md` declares `Runtime write policy: single writer queue` or the task directly reviews that architecture. When another runtime write policy is active, review that policy without requiring a writer queue.
+Apply the general checklist to every SQLAlchemy + SQLite project. Apply the single-writer queue checklist only when `AGENT_PROJECT.md` declares `Runtime write policy: single writer queue` or the task directly reviews that architecture. When another runtime write policy is active, review that policy without requiring a writer queue.
 
 ### General SQLite Checklist
 
@@ -394,11 +394,11 @@ Apply the general checklist to every SQLAlchemy + SQLite project. Apply the sing
 - [ ] Cache invalidation happens only after successful commit and follows existing cashews rules.
 - [ ] Integration tests use temporary file SQLite when PRAGMA, WAL, locking, or multiple connections matter.
 - [ ] Repository integration tests assert typed repository/domain errors and verify that raw persistence exceptions do not escape.
-- [ ] The implementation matches the runtime write policy declared in `CODEX_PROJECT.md`; direct sessions and unit-of-work writes are not rejected merely because they do not use a queue.
+- [ ] The implementation matches the runtime write policy declared in `AGENT_PROJECT.md`; direct sessions and unit-of-work writes are not rejected merely because they do not use a queue.
 
 ### Single-Writer Queue Checklist
 
-Apply this subsection only when `CODEX_PROJECT.md` declares `Runtime write policy: single writer queue` or the task directly reviews that pattern.
+Apply this subsection only when `AGENT_PROJECT.md` declares `Runtime write policy: single writer queue` or the task directly reviews that pattern.
 
 - [ ] All normal runtime SQLite writes go through the single writer queue.
 - [ ] Runtime mutations are modeled as explicit write commands/events.

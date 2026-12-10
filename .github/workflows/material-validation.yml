@@ -1,0 +1,29 @@
+name: Material validation
+
+on:
+  pull_request:
+    branches:
+      - master
+    types:
+      - opened
+      - reopened
+      - synchronize
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate shared materials and client adapters
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate material references and roles
+        run: |
+          python3 scripts/sync_roles.py --check
+          python3 scripts/validate_materials.py
+      - name: Test generators and client hooks
+        run: |
+          python3 -m unittest discover -s tests
+          python3 -m unittest discover -s .codex/hooks/tests
+          python3 -m unittest discover -s .kimi-code/hooks/tests

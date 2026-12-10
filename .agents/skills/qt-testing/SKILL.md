@@ -9,8 +9,8 @@ description: "Use for Qt 6 QTest, QSignalSpy, asynchronous event-loop tests, GUI
 
 - cpp-testing
 - qt-core
-- .codex/rules/cpp_testing.md
-- .codex/rules/qt_core.md
+- .agents/rules/cpp_testing.md
+- .agents/rules/qt_core.md
 
 Use qt_testing.md only when independently active. The C++ testing core remains responsible for ordinary C++ runner, sanitizer and coverage policies.
 

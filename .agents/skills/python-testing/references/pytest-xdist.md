@@ -1,6 +1,6 @@
 # pytest-xdist Patterns And Review
 
-Use this reference when `pytest-xdist` is declared in project dependencies or when `CODEX_PROJECT.md` explicitly declares parallel pytest execution active.
+Use this reference when `pytest-xdist` is declared in project dependencies or when `AGENT_PROJECT.md` explicitly declares parallel pytest execution active.
 
 Do not add `pytest-xdist` to a project without explicit user approval.
 
@@ -111,7 +111,7 @@ When a parallel run fails:
 
 ## Review Checklist
 
-- [ ] `pytest-xdist` is declared in project dependencies or `CODEX_PROJECT.md`.
+- [ ] `pytest-xdist` is declared in project dependencies or `AGENT_PROJECT.md`.
 - [ ] Focused serial tests pass before broad xdist validation.
 - [ ] Tests do not depend on execution order.
 - [ ] Parametrization order is deterministic.

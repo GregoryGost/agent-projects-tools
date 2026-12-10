@@ -5,15 +5,15 @@ description: "Use for Vue 3 unit and component integration tests with Vitest: co
 
 # Vitest Vue Testing
 
-Use this skill only when `CODEX_PROJECT.md` declares the `vitest-vue-testing` active stack profile, or when the task directly adds, changes, or reviews existing Vitest-based Vue unit or component tests.
+Use this skill only when `AGENT_PROJECT.md` declares the `vitest-vue-testing` active stack profile, or when the task directly adds, changes, or reviews existing Vitest-based Vue unit or component tests.
 
 Do not activate this skill solely because `vue3-typescript-vite` is active. Vue unit/component testing remains a separate opt-in testing profile.
 
-Apply `.codex/rules/vitest_vue_testing.md`, `typescript-core`, and `vue3-typescript-vite-expert` together with this skill.
+Apply `.agents/rules/vitest_vue_testing.md`, `typescript-core`, and `vue3-typescript-vite-expert` together with this skill.
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm that `vitest-vue-testing` is active or that existing Vitest-based Vue tests are directly in scope.
 3. Identify test commands, test environment, coverage policy, and dependency policy.
 4. Inspect `package.json`, lockfile, `vitest.config.*`, `vite.config.*`, `tsconfig*`, setup files, and existing test patterns.

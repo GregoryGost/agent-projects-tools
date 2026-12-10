@@ -7,7 +7,7 @@ description: "Use for framework-neutral TypeScript implementation, typing, publi
 
 Use this skill for TypeScript code changes, TypeScript review, type-level refactoring, class/object modeling, contract updates, DTO/model changes, and framework-specific work that depends on TypeScript correctness.
 
-Apply `CODEX_PROJECT.md` and `.codex/rules/typescript_core.md` together with this skill.
+Apply `AGENT_PROJECT.md` and `.agents/rules/typescript_core.md` together with this skill.
 
 Load references when needed:
 
@@ -18,7 +18,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm that TypeScript is active or that the task explicitly touches TypeScript.
 3. Inspect `tsconfig*`, package scripts, module format, runtime, and existing type/code style conventions when available.
 4. Identify public boundaries affected by the task: exports, DTOs, API clients, public helpers, classes, integration inputs and outputs, and test helpers.
@@ -27,7 +27,7 @@ Load references when needed:
 7. Keep implementation structure consistent with the existing project.
 8. Narrow untrusted data before use.
 9. Check call sites when a type changes.
-10. Run or report the TypeScript validation command declared in `CODEX_PROJECT.md` when possible.
+10. Run or report the TypeScript validation command declared in `AGENT_PROJECT.md` when possible.
 
 ## Code Style Baseline
 

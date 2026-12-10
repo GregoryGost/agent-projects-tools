@@ -100,7 +100,7 @@ Do not add Prettier plugin decisions to `tailwind-expert`. Tailwind skill owns u
 
 ## Review Questions
 
-- Is Prettier active in `CODEX_PROJECT.md`?
+- Is Prettier active in `AGENT_PROJECT.md`?
 - Which files are in formatter scope?
 - Is check-only validation enough for this task?
 - Is write formatting explicitly requested or project-approved?

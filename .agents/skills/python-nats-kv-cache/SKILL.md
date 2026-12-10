@@ -20,7 +20,7 @@ This skill is specific to direct `nats-py` use of NATS JetStream Key/Value as a 
 ## Required Dependencies
 
 - `python-core`
-- `.codex/rules/python_nats_kv_cache.md`
+- `.agents/rules/python_nats_kv_cache.md`
 
 ## Optional Coordination
 
@@ -45,7 +45,7 @@ Load references when needed:
 
 Before changing NATS KV cache behavior:
 
-1. Read `CODEX_PROJECT.md` and confirm the exact active rule/skill pair.
+1. Read `AGENT_PROJECT.md` and confirm the exact active rule/skill pair.
 2. Read dependency metadata and resolve the installed `nats-py` version.
 3. Resolve the deployed `nats-server` version, JetStream availability, account/domain, and environment from declared sources.
 4. Locate connection, authentication, TLS, bucket, timeout, and lifecycle settings without printing secrets.

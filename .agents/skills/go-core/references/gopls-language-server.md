@@ -7,7 +7,7 @@ none is a complete substitute for another.
 
 ## 1. Resolve the project-selected integration
 
-Read `CODEX_PROJECT.md` for the selected gopls mode, executable/version source,
+Read `AGENT_PROJECT.md` for the selected gopls mode, executable/version source,
 workspace roots, Go build environment, enabled analyzers, diagnostic scope,
 severity/acceptance policy and authorized execution side effects. The owner
 selects these settings once when adopting the profile; do not invent new

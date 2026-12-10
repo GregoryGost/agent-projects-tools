@@ -11,7 +11,7 @@ Own the Huma v2 HTTP/API layer. Do not replace backend logic or data models with
 
 - `go-core`
 
-Use `.codex/rules/go_huma_v2.md` only when independently active; its required skills are validated under `material_dependencies.md`.
+Use `.agents/rules/go_huma_v2.md` only when independently active; its required skills are validated under `material_dependencies.md`.
 
 ## Verify before implementation
 

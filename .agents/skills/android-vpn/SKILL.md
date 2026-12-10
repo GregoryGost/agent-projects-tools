@@ -5,16 +5,16 @@ description: "Use for VpnService, VpnManager, TUN and FD ownership, protected so
 
 # Android VPN
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply android_vpn.md only when independently active. File presence, SDK/library presence or mention in a task is not activation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply android_vpn.md only when independently active. File presence, SDK/library presence or mention in a task is not activation.
 
 ## Required Dependencies
 
 - android-core
-- .codex/rules/android_core.md
+- .agents/rules/android_core.md
 - android-security
-- .codex/rules/android_security.md
+- .agents/rules/android_security.md
 - network-core
-- .codex/rules/network_core.md
+- .agents/rules/network_core.md
 
 Validate the complete transitive closure before use; each artifact must be independently active.
 

@@ -7,7 +7,7 @@ description: "Use for language-neutral CMake build engineering: language, target
 
 ## Activation and scope
 
-Read AGENTS.md, CODEX_PROJECT.md and the actual relevant build configuration. This standalone skill has no required material dependencies. Apply cmake_core.md only when independently active. CMake does not imply C, C++, Qt or another language/framework profile. Do not silently activate any material or migrate a project to CMake.
+Read AGENTS.md, AGENT_PROJECT.md and the actual relevant build configuration. This standalone skill has no required material dependencies. Apply cmake_core.md only when independently active. CMake does not imply C, C++, Qt or another language/framework profile. Do not silently activate any material or migrate a project to CMake.
 
 ## Workflow
 

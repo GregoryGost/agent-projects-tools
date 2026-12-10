@@ -7,13 +7,13 @@ description: "Use for ESLint configuration in TypeScript projects, including typ
 
 Use this skill when ESLint is active for a TypeScript project.
 
-Apply `CODEX_PROJECT.md`, `.codex/rules/eslint_typescript.md`, and `typescript-core` together with this skill.
+Apply `AGENT_PROJECT.md`, `.agents/rules/eslint_typescript.md`, and `typescript-core` together with this skill.
 
 For review checks, load `references/review-checklist.md`. For official docs, load `references/official-sources.md`.
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm ESLint is active and identify TypeScript profile, runtime, config path, lint command, and dependency policy.
 3. Inspect `package.json`, lockfile, `eslint.config.*`, `tsconfig*`, and existing lint target patterns.
 4. Check whether Prettier is active and whether conflict-resolution config is present.

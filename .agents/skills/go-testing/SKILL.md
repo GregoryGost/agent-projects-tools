@@ -11,11 +11,11 @@ Use Go standard-library `testing` and project-declared tools. Tests prove behavi
 
 - `go-core`
 
-Use `.codex/rules/go_testing.md` only when it is independently active; its required skill pair is validated under `material_dependencies.md`.
+Use `.agents/rules/go_testing.md` only when it is independently active; its required skill pair is validated under `material_dependencies.md`.
 
 ## Workflow
 
-1. Inspect `CODEX_PROJECT.md`, `go.mod`, existing `*_test.go`, code under test, package boundaries, build tags, CI commands and available test dependencies.
+1. Inspect `AGENT_PROJECT.md`, `go.mod`, existing `*_test.go`, code under test, package boundaries, build tags, CI commands and available test dependencies.
 2. Categorize the change as pure unit, HTTP/handler integration, real-database integration, external-system integration, process/service E2E, fuzzing or performance.
 3. Select the narrowest test boundary that catches the bug. Write relevant tests before implementation when practical.
 4. Cover happy path, failures, edge cases, cancellation and data invariants proportional to the change.
@@ -66,7 +66,7 @@ When an authorized isolated Go test failure needs runtime inspection, use the te
 
 ## Coverage policy and reporting
 
-Coverage is configured **once** when integrating `go-testing` in a target project's `CODEX_PROJECT.md`, not inferred anew on every task. New projects should configure a **minimum 85% statement coverage** for the declared production package scope. A higher limit is allowed; a lower limit or disabled gate requires an explicit owner-approved exception documented in that project profile. Do not retroactively rewrite existing projects' profiles.
+Coverage is configured **once** when integrating `go-testing` in a target project's `AGENT_PROJECT.md`, not inferred anew on every task. New projects should configure a **minimum 85% statement coverage** for the declared production package scope. A higher limit is allowed; a lower limit or disabled gate requires an explicit owner-approved exception documented in that project profile. Do not retroactively rewrite existing projects' profiles.
 
 If coverage is enabled, run the project-authorized complete suite and evaluate the **current successful run**, not an old or filtered profile. Use `go tool cover -func=<profile>` for per-function and displayed total results; enforcement at the threshold must use the **Go-normalized, deduplicated** statement counts rather than a raw profile-line sum or rounded display. Confirm that the profile belongs to the successful current run. Do not claim the gate passed when tests failed, the profile is missing/empty, relevant packages are silently excluded, or the configured verification command was not executed.
 

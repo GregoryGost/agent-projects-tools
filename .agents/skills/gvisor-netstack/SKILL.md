@@ -7,14 +7,14 @@ description: "Use for gVisor standalone netstack, NIC/link/transport endpoints, 
 
 Own the Go userspace stack integration and exact gVisor netstack contracts, not the whole gVisor sandbox/runsc runtime, generic VPN routing or a new transport protocol.
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply gvisor_netstack.md only when independently active. File presence, installation or task mention is not activation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply gvisor_netstack.md only when independently active. File presence, installation or task mention is not activation.
 
 ## Required Dependencies
 
 - network-core
-- .codex/rules/network_core.md
+- .agents/rules/network_core.md
 - go-core
-- .codex/rules/go_core.md
+- .agents/rules/go_core.md
 
 Validate the complete transitive closure before use; each artifact must be independently active.
 

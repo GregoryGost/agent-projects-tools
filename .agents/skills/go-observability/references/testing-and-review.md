@@ -14,7 +14,7 @@
 
 ## Review process
 
-1. Compare current implementation with the already selected `CODEX_PROJECT.md` fields; do not impose an alternative risk classification.
+1. Compare current implementation with the already selected `AGENT_PROJECT.md` fields; do not impose an alternative risk classification.
 2. Trace the source of each attribute, cardinality and recipient across handlers, interceptors and exporters.
 3. Try to falsify "observed exactly once" by identifying retries, concurrent workers or dual middleware.
 4. Run only project-declared and authorized checks; in-memory tests are preferred when no external telemetry service is declared.

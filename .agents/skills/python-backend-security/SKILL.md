@@ -21,11 +21,11 @@ Apply additional active skills only when the task touches their area:
 - `python-cashews-cache` for `cashews` setup, cache key construction, TTL, tags, invalidation, backend/lifecycle configuration, test isolation, and FastAPI cache integration.
 - `python-nats-kv-cache` for NATS connection and bucket credentials, key scope, typed codecs, revisions, CAS, batch boundaries, invalidation, degraded mode, and distributed cache tests.
 - `python-sqlalchemy-core` for common SQLAlchemy models, repositories, raw SQL, sessions, transactions, and DB integration tests.
-- The active database-specific skill from `CODEX_PROJECT.md` for database-specific behavior, migrations, locking, connection configuration, and backend-specific tests.
+- The active database-specific skill from `AGENT_PROJECT.md` for database-specific behavior, migrations, locking, connection configuration, and backend-specific tests.
 - `python-httpx-client` for outbound HTTP clients, callbacks, webhooks, previews, proxy-like fetches, redirects, and SSRF risk.
 - `python-testing` when tests, fixtures, mocks/fakes, coverage, or security regression tests are in scope.
 
-Read `CODEX_PROJECT.md` and repository metadata before changing security behavior. Confirm security-sensitive libraries, password hashing or key-derivation choices, dependency source of truth, and dependency approval policy before adding, removing, or replacing security dependencies.
+Read `AGENT_PROJECT.md` and repository metadata before changing security behavior. Confirm security-sensitive libraries, password hashing or key-derivation choices, dependency source of truth, and dependency approval policy before adding, removing, or replacing security dependencies.
 
 Do not replace specialist skills. Use this skill to identify and preserve security boundaries, then defer framework-specific mechanics to the matching active specialist skill.
 
@@ -79,7 +79,7 @@ Load `references/security-negative-examples.md` when implementing or reviewing o
 - Services, routers, and API layers must not import or catch raw SQLAlchemy or driver exceptions. They translate only typed repository/domain errors to client-safe API contracts.
 - Do not expose raw DB errors, SQL, constraint names, schema names, stack traces, connection details, internal file paths, or SQL fragments to clients.
 
-For common SQLAlchemy mechanics and the canonical persistence error-mapping policy, apply `python-sqlalchemy-core`. For migration and backend-specific mechanics, apply the active database-specific skill declared by `CODEX_PROJECT.md`.
+For common SQLAlchemy mechanics and the canonical persistence error-mapping policy, apply `python-sqlalchemy-core`. For migration and backend-specific mechanics, apply the active database-specific skill declared by `AGENT_PROJECT.md`.
 
 ## SQLite-Specific Safety
 
@@ -139,7 +139,7 @@ For lifecycle, retry, streaming, timeout, and HTTPX test details, apply `python-
 - Include tenant, user, role, permission scope, and visibility-affecting filters in cache keys whenever response visibility depends on them.
 - Do not cache authenticated or permission-filtered responses unless scope, invalidation, and TTL are explicit.
 - Do not put raw tokens, passwords, emails, or long sensitive values into cache keys.
-- Reference the active cache policy declared by `CODEX_PROJECT.md`. Use the selected active cache skill for TTL, keys, backend/lifecycle, invalidation, concurrency, and cache-test mechanics: `python-cashews-cache` for `cashews`, or `python-nats-kv-cache` for direct NATS JetStream KV caching. Use `python-fastapi-expert` only for FastAPI-specific lifespan, dependency, middleware, routing, and API contract concerns.
+- Reference the active cache policy declared by `AGENT_PROJECT.md`. Use the selected active cache skill for TTL, keys, backend/lifecycle, invalidation, concurrency, and cache-test mechanics: `python-cashews-cache` for `cashews`, or `python-nats-kv-cache` for direct NATS JetStream KV caching. Use `python-fastapi-expert` only for FastAPI-specific lifespan, dependency, middleware, routing, and API contract concerns.
 
 ## Rate Limiting And Abuse Controls
 

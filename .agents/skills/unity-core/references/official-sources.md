@@ -45,7 +45,7 @@ Use project evidence first, then documentation for the exact Unity line.
 
 ## Source precedence
 
-1. `CODEX_PROJECT.md` and project files/settings.
+1. `AGENT_PROJECT.md` and project files/settings.
 2. Exact Unity 6000.3 patch/package/runtime evidence.
 3. Unity 6000.3 Manual/Scripting API.
 4. Exact patch release notes and Issue Tracker for patch-specific behavior.

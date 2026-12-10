@@ -11,11 +11,11 @@ This skill applies to cache behavior implemented **directly** with `github.com/n
 
 - `go-core`
 
-Apply `.codex/rules/go_nats_kv_cache.md` only when independently active. Hard dependency validation is controlled by `material_dependencies.md`. `go-local-cache` is an independent optional skill, not a prerequisite.
+Apply `.agents/rules/go_nats_kv_cache.md` only when independently active. Hard dependency validation is controlled by `material_dependencies.md`. `go-local-cache` is an independent optional skill, not a prerequisite.
 
 ## Source-of-truth and permission workflow
 
-1. Read `CODEX_PROJECT.md`, `go.mod`/`go.sum`, versions of `nats.go` and nats-server, actual connected JetStream/account/domain, app initialization and existing data-store/cache behavior.
+1. Read `AGENT_PROJECT.md`, `go.mod`/`go.sum`, versions of `nats.go` and nats-server, actual connected JetStream/account/domain, app initialization and existing data-store/cache behavior.
 2. Verify cache bucket name, ownership (`infrastructure-managed`/`application-managed`/`test-managed`), deployed configuration, identity/TLS/permissions, codec, key scope, history, TTL, max bytes, max value bytes, replica/storage policy and outage/fallback policy.
 3. Distinguish read-only binding to an existing `js.KeyValue(ctx, bucket)` from **mutating** `CreateKeyValue` / `CreateOrUpdateKeyValue`, delete/purge and backing stream operations. A request to edit repository files never approves live bucket mutation.
 4. Trace read and write paths: cache-aside, source-of-truth operations and post-commit invalidation. Identify expected not-found behavior separately from transient network failures.

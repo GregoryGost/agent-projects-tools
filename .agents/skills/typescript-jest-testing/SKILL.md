@@ -7,7 +7,7 @@ description: "Use for framework-neutral TypeScript unit and integration testing 
 
 Use this skill when framework-neutral TypeScript unit or integration testing through Jest is active, or when the task directly adds, changes, or reviews Jest tests for TypeScript code.
 
-Apply `.codex/rules/typescript_jest_testing.md` and `typescript-core` together with this skill.
+Apply `.agents/rules/typescript_jest_testing.md` and `typescript-core` together with this skill.
 
 Load references when needed:
 
@@ -17,7 +17,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm Jest version, config path, test command, coverage policy, dependency policy, test environment, and test file patterns.
 3. Inspect `package.json`, lockfile, `jest.config.*`, `tsconfig*`, setup files, and existing Jest tests.
 4. Identify TypeScript handling: `ts-jest`, Babel TypeScript transform, SWC transform, or another project-declared transformer.

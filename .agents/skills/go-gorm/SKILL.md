@@ -13,7 +13,7 @@ Backend-independent GORM expertise. Apply a matching active backend overlay when
 
 ## Discovery
 
-Read `CODEX_PROJECT.md`, `go.mod`, existing GORM models and methods, DB backend/driver, migrations, service contracts, tests, logging/privacy conventions and project test commands.
+Read `AGENT_PROJECT.md`, `go.mod`, existing GORM models and methods, DB backend/driver, migrations, service contracts, tests, logging/privacy conventions and project test commands.
 
 GORM Traditional API and Generics API differ: `gorm.G[T]` is available in GORM 1.30.0+; do not mechanically refactor API style without a project decision. Read the exact installed GORM API documentation before new queries.
 

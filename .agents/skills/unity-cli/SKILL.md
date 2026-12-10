@@ -13,7 +13,7 @@ It is an automation/validation overlay. It is not a hard dependency of Unity run
 
 Required rules:
 
-- `.codex/rules/unity_cli.md`.
+- `.agents/rules/unity_cli.md`.
 
 The mutual `unity_cli.md ↔ unity-cli` pair is intentional; both artifacts must be active independently through the project profile.
 

@@ -15,7 +15,7 @@ Do not use this skill for SQLite, PostgreSQL, another MySQL driver, direct `aiom
 
 Do not use this skill for generic FastAPI routing unless database lifecycle, dependency wiring, transaction boundaries, repository calls, or SQL behavior are involved.
 
-Read the database profile in `CODEX_PROJECT.md` before changing persistence behavior. Confirm the active server family and version, SQLAlchemy and `aiomysql` version sources, connection-settings source, pool policy, isolation level, SQL mode, character set and collation policy, migration tool, runtime write policy, deployment worker count, and integration-test boundary.
+Read the database profile in `AGENT_PROJECT.md` before changing persistence behavior. Confirm the active server family and version, SQLAlchemy and `aiomysql` version sources, connection-settings source, pool policy, isolation level, SQL mode, character set and collation policy, migration tool, runtime write policy, deployment worker count, and integration-test boundary.
 
 For concrete bad/good examples and the final review checklist, read `references/patterns-and-review.md` when implementing or reviewing MySQL engines, pools, repositories, locking, retries, migrations, or tests.
 
@@ -94,7 +94,7 @@ Apply additional active skills only when the task touches their area:
 ## 8. InnoDB, Isolation, And Locking
 
 - Require InnoDB for tables that depend on transactions, row locks, or foreign keys. Verify existing table engines instead of assuming them. For a stored-procedure step that relies on rollback/atomic outbox changes, trace mutated tables through the procedure, invoked routines and affected triggers: writes to a nontransactional engine cannot be undone by ROLLBACK, even if CALL runs inside a SQLAlchemy transaction.
-- Declare the transaction isolation policy in `CODEX_PROJECT.md`, engine settings, or approved runtime configuration. Do not rely on an unknown server default.
+- Declare the transaction isolation policy in `AGENT_PROJECT.md`, engine settings, or approved runtime configuration. Do not rely on an unknown server default.
 - Use SQLAlchemy-supported isolation names and verify the effective runtime value through a real connection.
 - Put correctness-critical read-modify-write behavior inside one transaction and protect it with an atomic DML statement, a database constraint, optimistic locking, or an explicit locking read.
 - Prefer atomic `UPDATE ... WHERE ...` when the operation can be expressed without a separate read.
@@ -149,7 +149,7 @@ Apply additional active skills only when the task touches their area:
 
 ## 12. Migrations And DDL
 
-- Use the migration tool and policy declared in `CODEX_PROJECT.md`. Do not introduce Alembic, raw SQL migrations, or replacement tooling without explicit approval.
+- Use the migration tool and policy declared in `AGENT_PROJECT.md`. Do not introduce Alembic, raw SQL migrations, or replacement tooling without explicit approval.
 - Treat MySQL DDL as capable of implicit commit. Do not describe schema changes as ordinary rollback-able application transactions.
 - Separate schema changes from long data backfills.
 - Prefer expand, migrate/backfill, and contract phases for production compatibility.

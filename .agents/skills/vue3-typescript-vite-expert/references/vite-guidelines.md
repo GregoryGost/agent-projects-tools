@@ -17,7 +17,7 @@ Load this file before changing:
 
 ## Source Of Truth
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Check package manager and project scripts.
 3. Inspect `vite.config.*` and related config files.
 4. Inspect `tsconfig*` path aliases if Vite aliases are involved.

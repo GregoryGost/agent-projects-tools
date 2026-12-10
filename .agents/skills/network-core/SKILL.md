@@ -7,7 +7,7 @@ description: "Use for IPv4/IPv6, TCP/UDP/ICMP, socket I/O, NAT, routing, MTU/MSS
 
 Language- and platform-neutral network fundamentals. Own protocol semantics and basic I/O/packet contracts, not an application's entire forwarding pipeline, VPN protocol implementation, DNS resolver or network test environment.
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply network_core.md only when independently active. File presence, library installation or task mention is not activation. Preserve request routing, project ownership and validation gates.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply network_core.md only when independently active. File presence, library installation or task mention is not activation. Preserve request routing, project ownership and validation gates.
 
 ## Workflow and engineering invariants
 

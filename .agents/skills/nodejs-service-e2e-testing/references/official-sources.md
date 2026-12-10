@@ -33,4 +33,4 @@ Use these sources for non-browser TypeScript Node.js E2E testing.
 - Testcontainers Compose: https://node.testcontainers.org/features/compose/
 - Testcontainers Wait Strategies: https://node.testcontainers.org/features/wait-strategies/
 
-Project runtime, entrypoints, E2E command, dependency policy, migrations, seed data, container policy, environment policy, and artifact policy come from `CODEX_PROJECT.md` and the target repository.
+Project runtime, entrypoints, E2E command, dependency policy, migrations, seed data, container policy, environment policy, and artifact policy come from `AGENT_PROJECT.md` and the target repository.

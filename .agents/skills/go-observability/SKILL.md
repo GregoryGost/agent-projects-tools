@@ -11,11 +11,11 @@ Own the application's telemetry behavior, not generic Go language rules, Huma ro
 
 - `go-core`
 
-Use `.codex/rules/go_observability.md` only when independently active. The rule and skill pair is selected explicitly in `CODEX_PROJECT.md`; this skill does not activate other overlays.
+Use `.agents/rules/go_observability.md` only when independently active. The rule and skill pair is selected explicitly in `AGENT_PROJECT.md`; this skill does not activate other overlays.
 
 ## Fixed project policy
 
-1. Read the **already selected** Go Application Context And Data Disclosure Policy and Go Observability Profile from `CODEX_PROJECT.md`. These are configured once when the skill is integrated into the target project; do not recompute the application's exposure classification on each task.
+1. Read the **already selected** Go Application Context And Data Disclosure Policy and Go Observability Profile from `AGENT_PROJECT.md`. These are configured once when the skill is integrated into the target project; do not recompute the application's exposure classification on each task.
 2. If the selected profile is incomplete, materially contradictory to observed deployment or names an unavailable runtime/tool, report the exact mismatch; do not silently revise it, change redaction mode or invent an exporter.
 3. Obey the owner's category-level `full`, `masked` or `selective` application-log capture. Complete tokens, headers or payloads are permitted when explicitly selected for that category. Their visibility in application-owned logs does **not** expand authorization to echo them into agent chat, PRs, telemetry exporters or external tools.
 4. Read `go.mod`, Go language/toolchain, current logging implementation, request/message boundaries, output destinations, operational permissions and project validation commands.

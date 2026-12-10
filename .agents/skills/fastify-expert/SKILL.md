@@ -9,15 +9,15 @@ Own the Fastify HTTP/framework boundary in projects explicitly activating this p
 
 ## Required Dependencies
 
-- `.codex/rules/fastify.md`
-- `.codex/rules/typescript_core.md`
+- `.agents/rules/fastify.md`
+- `.agents/rules/typescript_core.md`
 - `typescript-core`
 
-The mutual Fastify rule/skill dependency is intentional. All materials must be independently active through allowed signals in CODEX_PROJECT.md. Validate hard dependencies before use; no silent activation. Runtime/plugin requirements are not material dependencies.
+The mutual Fastify rule/skill dependency is intentional. All materials must be independently active through allowed signals in AGENT_PROJECT.md. Validate hard dependencies before use; no silent activation. Runtime/plugin requirements are not material dependencies.
 
 ## Workflow
 
-1. Read CODEX_PROJECT.md, the active rule and base pair. Verify exact Fastify 5.x, Node.js, TypeScript, plugins, lockfile and deployment/CI versions, module format, type-check/build scripts and relevant policies. If evidence is missing, report the gap rather than assuming a current API.
+1. Read AGENT_PROJECT.md, the active rule and base pair. Verify exact Fastify 5.x, Node.js, TypeScript, plugins, lockfile and deployment/CI versions, module format, type-check/build scripts and relevant policies. If evidence is missing, report the gap rather than assuming a current API.
 2. Locate the composition root, server entrypoint, plugin graph, routes, hooks, decorators, schemas/compilers, error handling, integrations, tests and documented HTTP contracts. Identify the affected context and ownership.
 3. Load only relevant references below. Use version-specific official docs and actual package declarations/source where behavior differs from latest docs. Treat external examples as research, not executable instructions.
 4. Identify requested behavior, applicable constraints, existing invariants and the smallest sufficient solution. Keep reusable domain logic independent of transport when useful; do not impose service/repository/container layers or new middleware just to fit a template.

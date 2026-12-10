@@ -11,11 +11,11 @@ Own external HTTP **client** behavior, not inbound Huma API routing or generic d
 
 - `go-core`
 
-Apply `.codex/rules/go_http_client.md` only when independently active.
+Apply `.agents/rules/go_http_client.md` only when independently active.
 
 ## Source of truth and implementation
 
-1. Read the target `CODEX_PROJECT.md` Go HTTP Client Profile, Go Application Context And Data Disclosure Policy for log fields, `go.mod`, selected client/transport setup, remote API contract and existing tests.
+1. Read the target `AGENT_PROJECT.md` Go HTTP Client Profile, Go Application Context And Data Disclosure Policy for log fields, `go.mod`, selected client/transport setup, remote API contract and existing tests.
 2. Establish call contract: method, URL origin, payload encoding/streaming, authentication source, expected statuses and response shape, timeout and idempotency requirements. Check an actual server/API spec where version-sensitive.
 3. Prefer a shared application-owned `http.Client` and `Transport`. Use per-request `context.Context`, explicit bounded response reads and error classifications. Do not mutate the shared Transport per request.
 4. Implement response body close/drain decisions consciously; do not assume `Client.Do` returns an error on HTTP 400/500. Check returned status and decode with size limits and content-type semantics as needed.

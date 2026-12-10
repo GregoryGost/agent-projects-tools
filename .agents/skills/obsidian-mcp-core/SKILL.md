@@ -53,7 +53,7 @@ Do not update existing notes from memory or stale snippets.
 
 ## Templater And PlantUML Preservation
 
-- Use Templater-aware behavior only when enabled in `CODEX_PROJECT.md`, explicitly requested, or already present in the target note/template.
+- Use Templater-aware behavior only when enabled in `AGENT_PROJECT.md`, explicitly requested, or already present in the target note/template.
 - Do not assume MCP create/update operations execute Templater expressions.
 - Write resolved Markdown for ordinary notes unless an MCP tool explicitly applies a template.
 - Preserve `<% ... %>`, `<%* ... %>`, `tp.*`, frontmatter expressions, PlantUML fences, and plugin-specific syntax.
@@ -79,7 +79,7 @@ Use fallback files only when the Obsidian MCP is unavailable and the active proj
 ## Review Checklist
 
 - [ ] Obsidian access used MCP only.
-- [ ] The project logical root came from `CODEX_PROJECT.md`.
+- [ ] The project logical root came from `AGENT_PROJECT.md`.
 - [ ] Existing notes were read before editing.
 - [ ] Partial updates used bounded edit operations.
 - [ ] Whole-note replacement was explicit and verified.

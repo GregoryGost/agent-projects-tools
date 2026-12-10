@@ -8,7 +8,7 @@ description: "Use for Kotlin behavioral tests, kotlin.test and selected runners,
 ## Required Dependencies
 
 - kotlin-core
-- .codex/rules/kotlin_core.md
+- .agents/rules/kotlin_core.md
 
 Apply kotlin_testing.md only when independently active. This skill supports synchronous Kotlin without kotlinx.coroutines. Async and Flow-specific testing guidance must be coordinated with their independently active, dependency-valid materials; do not silently activate them or add libraries.
 

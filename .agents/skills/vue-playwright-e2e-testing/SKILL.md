@@ -7,7 +7,7 @@ description: "Use for Vue browser E2E testing with Playwright, including user fl
 
 Use this skill for Vue frontend browser E2E tests. It covers Playwright Test suites that exercise the Vue application as a user through real browser pages.
 
-Apply `CODEX_PROJECT.md`, `.codex/rules/vue_playwright_e2e_testing.md`, `typescript-core`, and `vue3-typescript-vite-expert` together with this skill.
+Apply `AGENT_PROJECT.md`, `.agents/rules/vue_playwright_e2e_testing.md`, `typescript-core`, and `vue3-typescript-vite-expert` together with this skill.
 
 Load references when needed:
 
@@ -16,7 +16,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm Vue frontend and Vue Playwright E2E are active.
 3. Check Playwright version, config path, E2E command, app start/preview command, base URL, browser matrix, auth policy, backend requirements, and artifact policy.
 4. Inspect `package.json`, lockfile, `playwright.config.*`, `vite.config.*`, `tsconfig*`, route definitions, public env usage, and existing E2E tests.

@@ -11,14 +11,14 @@ This is an **optional** Qt 6 outgoing HTTP profile layered on the generic C++ HT
 
 - `cpp-http-client`
 - `qt-core`
-- `.codex/rules/cpp_http_client.md`
-- `.codex/rules/qt_core.md`
+- `.agents/rules/cpp_http_client.md`
+- `.agents/rules/qt_core.md`
 
-Apply `.codex/rules/qt_http_client.md` only when independently active; selecting this skill does not activate a new library, tests or QML.
+Apply `.agents/rules/qt_http_client.md` only when independently active; selecting this skill does not activate a new library, tests or QML.
 
 ## Workflow
 
-1. Verify `CODEX_PROJECT.md`, actual Qt 6 minor, Network module, CMake target, selected Qt network manager/thread, event loop, reply ownership and API endpoint contract. Inspect source, callers, tests and shutdown.
+1. Verify `AGENT_PROJECT.md`, actual Qt 6 minor, Network module, CMake target, selected Qt network manager/thread, event loop, reply ownership and API endpoint contract. Inspect source, callers, tests and shutdown.
 2. Use `QNetworkAccessManager` asynchronously, with a long-lived owner appropriate to the application. Distinguish reply `errorOccurred`, HTTP response status, final `finished` and the presence of partial body data.
 3. Use `QNetworkRequest` for headers, TLS/proxy/redirect and timeout policy; `QNetworkReply` for incremental reads and status. Release at an appropriate time through `deleteLater` or already selected auto-delete; track cancellation and callback safety.
 4. Confirm the **actually negotiated** HTTP/2 on the reply only when required; Qt 6 enables HTTP/2 by default but may fall back to HTTP/1.1. Avoid h2c/direct mode unless the endpoint explicitly requires it.

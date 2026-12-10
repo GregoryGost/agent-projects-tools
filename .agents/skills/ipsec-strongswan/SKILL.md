@@ -7,14 +7,14 @@ description: "Use for IPsec, IKEv1/v2, strongSwan libcharon/libipsec, SA/policy 
 
 Own strongSwan C integration and IPsec/IKE protocol correctness. Not a generic system administration profile or authorization to change live VPN peers. IKEv1 is a legacy compatibility exception, not the new-system default.
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply ipsec_strongswan.md only when independently active. File presence, installation or task mention is not activation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply ipsec_strongswan.md only when independently active. File presence, installation or task mention is not activation.
 
 ## Required Dependencies
 
 - network-core
-- .codex/rules/network_core.md
+- .agents/rules/network_core.md
 - c-core
-- .codex/rules/c_core.md
+- .agents/rules/c_core.md
 
 Validate the complete transitive closure before use; each artifact must be independently active.
 

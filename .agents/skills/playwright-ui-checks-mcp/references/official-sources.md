@@ -6,4 +6,4 @@
 - Playwright Trace Viewer: https://playwright.dev/docs/trace-viewer
 - Model Context Protocol: https://modelcontextprotocol.io/
 
-Concrete MCP tool names, dev server URL, routes, and artifact paths come from `CODEX_PROJECT.md` and the connected MCP environment.
+Concrete MCP tool names, dev server URL, routes, and artifact paths come from `AGENT_PROJECT.md` and the connected MCP environment.

@@ -7,11 +7,11 @@ description: "Use for idiomatic C naming, headers, formatting, style review and 
 
 ## Activation
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/config. Use c_style.md only when independently active. File presence or mentioning C is not activation; this skill does not activate rules or other overlays. Respect request routing and declared dependency validation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/config. Use c_style.md only when independently active. File presence or mentioning C is not activation; this skill does not activate rules or other overlays. Respect request routing and declared dependency validation.
 ## Required Dependencies
 
 - c-core
-- .codex/rules/c_core.md
+- .agents/rules/c_core.md
 
 ## Workflow
 

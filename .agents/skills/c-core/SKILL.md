@@ -7,7 +7,7 @@ description: "Use for ISO C language correctness, pointers, ownership, memory, U
 
 ## Activation
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/config. Use c_core.md only when independently active. File presence or mentioning C is not activation; this skill does not activate rules or other overlays. Respect request routing and declared dependency validation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/config. Use c_core.md only when independently active. File presence or mentioning C is not activation; this skill does not activate rules or other overlays. Respect request routing and declared dependency validation.
 ## Workflow
 
 1. Establish effective dialect, compiler/libc, target, hosted/freestanding context, ABI and per-TU build settings. Read affected headers, implementations, callers, tests and actual build/CI.

@@ -9,8 +9,8 @@ description: "Use for C++-specific CMake engineering: language standards, toolch
 
 - cmake-core
 - cpp-core
-- .codex/rules/cmake_core.md
-- .codex/rules/cpp_core.md
+- .agents/rules/cmake_core.md
+- .agents/rules/cpp_core.md
 
 Validate all required materials independently through AGENTS.md and material_dependencies.md before applying this skill. Apply cpp_cmake.md only when independently active. General CMake mechanics, command authorization and validation belong to cmake-core. Do not require CMake for non-CMake C++ projects.
 

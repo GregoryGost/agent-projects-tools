@@ -4,13 +4,13 @@ Use this reference only with the `obsidian-taskbook` profile. All vault access a
 
 ## Activation
 
-Use the taskbook workflow only when taskbook changes are explicitly requested or implementation tracking is enabled by `CODEX_PROJECT.md` and allowed by the selected request mode.
+Use the taskbook workflow only when taskbook changes are explicitly requested or implementation tracking is enabled by `AGENT_PROJECT.md` and allowed by the selected request mode.
 
 Do not create or update tasks for analysis, research, review, explanation, status-only, commit-text-only, wiki-only, documentation-only, or other modes that do not authorize taskbook writes.
 
 ## Project Paths
 
-Resolve all paths from `CODEX_PROJECT.md`:
+Resolve all paths from `AGENT_PROJECT.md`:
 
 - task notes: `tasks/{project_key}/` or the project-specific equivalent;
 - project overview: `tasks/all-tasks-{project_key}`;
@@ -25,7 +25,7 @@ These are logical MCP paths, not filesystem paths.
 - Use Jira-style keys based on the project key, for example `NRS-25`.
 - Place the key and concise summary in the task title.
 - Store the task note under the configured project task folder.
-- Use the task language declared in `CODEX_PROJECT.md`.
+- Use the task language declared in `AGENT_PROJECT.md`.
 - Keep identifiers, variables, paths, package names, protocols, libraries, and proper names in their original form.
 
 ## Required Task Structure

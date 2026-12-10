@@ -18,4 +18,4 @@ Use project-approved source documentation before changing `cashews` cache behavi
 - Python asyncio: https://docs.python.org/3/library/asyncio.html
 - Python contextlib: https://docs.python.org/3/library/contextlib.html
 
-Project cache library, backend, settings, lifecycle ownership, test commands, and dependency policy come from `CODEX_PROJECT.md` and the target repository.
+Project cache library, backend, settings, lifecycle ownership, test commands, and dependency policy come from `AGENT_PROJECT.md` and the target repository.

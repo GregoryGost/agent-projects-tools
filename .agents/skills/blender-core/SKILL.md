@@ -13,13 +13,13 @@ Priority verified target: Blender `5.2.2 LTS`. The portable profile covers Blend
 
 Required rules:
 
-- `.codex/rules/blender_core.md`.
+- `.agents/rules/blender_core.md`.
 
 The mutual `blender_core.md ↔ blender-core` pair is intentional; both artifacts must be active independently through the project profile.
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md` and confirm the Blender 5.2 patch.
+1. Read `AGENT_PROJECT.md` and confirm the Blender 5.2 patch.
 2. Inspect the affected file/scene/collection/object/data-block relationships and save state.
 3. Identify context/mode/selection/active-object requirements before operators.
 4. Identify shared data-blocks, linked libraries, topology-dependent data, parenting, constraints, modifiers, and animation dependencies before mutation.

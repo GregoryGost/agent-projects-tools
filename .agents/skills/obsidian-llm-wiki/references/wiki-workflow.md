@@ -26,7 +26,7 @@ Task notes and task logs are not part of this workflow.
 
 When the user asks a project knowledge question:
 
-1. Read `CODEX_PROJECT.md` and resolve the project logical root.
+1. Read `AGENT_PROJECT.md` and resolve the project logical root.
 2. Search `wiki/index.md` and relevant wiki pages through MCP first.
 3. Consult `raw/` through MCP only when the wiki lacks the answer or a claim requires source verification.
 4. Follow wikilinks and graph relations when neighboring concepts or projects are relevant.

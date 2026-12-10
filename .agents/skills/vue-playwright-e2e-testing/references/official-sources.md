@@ -29,4 +29,4 @@ Use these sources for Vue browser E2E testing with Playwright.
 - MDN Accessibility: https://developer.mozilla.org/en-US/docs/Web/Accessibility
 - MDN CSS Media Queries: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries
 
-Project E2E command, browser matrix, app start/preview command, backend readiness, auth policy, artifact policy, test data policy, styling overlays, and UI validation policy come from `CODEX_PROJECT.md` and the target repository.
+Project E2E command, browser matrix, app start/preview command, backend readiness, auth policy, artifact policy, test data policy, styling overlays, and UI validation policy come from `AGENT_PROJECT.md` and the target repository.

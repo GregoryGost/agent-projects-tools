@@ -10,13 +10,13 @@ This is a **transport-neutral C++ HTTP client** skill. The C++ standard library 
 ## Required Dependencies
 
 - `cpp-core`
-- `.codex/rules/cpp_core.md`
+- `.agents/rules/cpp_core.md`
 
-Apply `.codex/rules/cpp_http_client.md` only when independently active. This skill never automatically activates Qt, testing, an SSE library or a replacement HTTP transport.
+Apply `.agents/rules/cpp_http_client.md` only when independently active. This skill never automatically activates Qt, testing, an SSE library or a replacement HTTP transport.
 
 ## Investigation and implementation workflow
 
-1. Read `CODEX_PROJECT.md`, the actual selected transport/library and versions, effective C++/compiler constraints, build/CI setup, authentication and external API contracts. Inspect the full affected HTTP client, lifecycle owner, callers and tests.
+1. Read `AGENT_PROJECT.md`, the actual selected transport/library and versions, effective C++/compiler constraints, build/CI setup, authentication and external API contracts. Inspect the full affected HTTP client, lifecycle owner, callers and tests.
 2. Separate individual operation contracts: method, host/origin, request body/stream ownership, expected HTTP statuses, content type, auth, idempotency/replay, size limits, timeout/cancellation, redirect/TLS/proxy policy and logging sinks.
 3. Reuse the project's connection/session pool and RAII ownership; avoid constructing a new expensive transport per request or leaking native handles. Check callbacks/response buffers remain valid until completion or cancellation.
 4. Treat HTTP/1.1 and HTTP/2 as versioned transport capabilities, not a guaranteed result of setting a flag. Check configured dependency/build/runtime support and negotiated protocol when the contract depends on it.

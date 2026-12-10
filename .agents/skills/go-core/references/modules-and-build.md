@@ -4,7 +4,7 @@ This reference describes version-aware module maintenance and binary build pract
 
 ## Module/workspace source of truth
 
-- Read `CODEX_PROJECT.md`, `go.mod` and `go.work` when present, `go.sum`, CI configuration, active build tags, OS/architecture targets, CGO and existing vendor policy.
+- Read `AGENT_PROJECT.md`, `go.mod` and `go.work` when present, `go.sum`, CI configuration, active build tags, OS/architecture targets, CGO and existing vendor policy.
 - `go` directive specifies minimum module language/runtime requirements; `toolchain` is a toolchain selection hint. The executing Go command can select/download toolchains depending on `GOTOOLCHAIN` and runtime config; verify actual `go version` and local policy before commands.
 - `go.work` is an explicit workspace that can change module resolution and which modules are considered main; inspect `GOWORK` and `go env GOWORK`. Do not automatically commit, modify or remove an existing workspace file.
 - Understand Minimal Version Selection and selected dependency graph. `go mod why` and `go list -m` answer different questions and can have cache/network effects.

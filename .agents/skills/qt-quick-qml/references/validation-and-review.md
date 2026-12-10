@@ -2,7 +2,7 @@
 
 ## Operational validation
 
-Use only declared commands and already configured tools from CODEX_PROJECT.md. No initial scanning or installation process is prescribed here.
+Use only declared commands and already configured tools from AGENT_PROJECT.md. No initial scanning or installation process is prescribed here.
 
 - qmllint: static QML syntax/type/binding checks; ensure configured import paths, generated qmldir, .qmltypes files and exact Qt version. A missing import because build outputs are absent is a tooling/configuration issue until verified otherwise.
 - qmlls: language server diagnostics/navigation; VS Code may have unsaved buffers and state an agent CLI invocation cannot see. Do not claim parity with Problems without verified access.

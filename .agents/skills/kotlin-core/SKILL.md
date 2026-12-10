@@ -9,7 +9,7 @@ Platform-neutral Kotlin guidance. JVM, Android, Native, JS and Wasm are differen
 
 ## Activation and investigation
 
-1. Read AGENTS.md, CODEX_PROJECT.md and the actual source, callers, tests, manifests, build/CI settings and relevant source sets. Apply kotlin_core.md only when independently active; this skill alone does not activate the rule or other materials.
+1. Read AGENTS.md, AGENT_PROJECT.md and the actual source, callers, tests, manifests, build/CI settings and relevant source sets. Apply kotlin_core.md only when independently active; this skill alone does not activate the rule or other materials.
 2. Establish compiler, languageVersion, apiVersion, stdlib, target and effective compilation settings; for JVM distinguish tool JDK, runtime JDK and bytecode target. Resolve actual dependency versions and opt-in requirements, not latest web examples.
 3. Reconstruct invariants, absence/error semantics, API compatibility, mutability, dependency direction, resource owners, cleanup and concurrent access. Compare the smallest adequate design with alternatives.
 4. Load focused references below; verify disputed or version-sensitive claims using official sources and the selected version.

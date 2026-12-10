@@ -5,11 +5,11 @@ description: "Use for Sass/SCSS modules, design tokens, mixins, component styles
 
 # SCSS Expert
 
-Use this skill when Sass/SCSS is active in `CODEX_PROJECT.md` or when the task directly touches SCSS.
+Use this skill when Sass/SCSS is active in `AGENT_PROJECT.md` or when the task directly touches SCSS.
 
 This skill is standalone and does not require another styling overlay to be present.
 
-Apply `.codex/rules/scss_styling.md` together with this skill.
+Apply `.agents/rules/scss_styling.md` together with this skill.
 
 Load references when needed:
 
@@ -18,7 +18,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm Sass implementation, style entry points, component policy, design token source, formatter, linter, and validation commands.
 3. Inspect existing SCSS structure before editing.
 4. Identify the smallest styling layer that solves the task: token, variable, map, mixin, function, shared partial, component scoped style, or local CSS.

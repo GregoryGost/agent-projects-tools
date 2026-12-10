@@ -61,4 +61,4 @@
 - SVGO Configuration: https://svgo.dev/docs/configuration/
 - SVGO Built-in Plugins: https://svgo.dev/docs/plugins/
 
-Project Vue, Vite, Tailwind, TypeScript, SSR, browser target, asset handling, SVG optimization, design token, accessibility, motion, and validation policies come from `CODEX_PROJECT.md` and the target repository. Prefer the exact active-version documentation when behavior differs by version.
+Project Vue, Vite, Tailwind, TypeScript, SSR, browser target, asset handling, SVG optimization, design token, accessibility, motion, and validation policies come from `AGENT_PROJECT.md` and the target repository. Prefer the exact active-version documentation when behavior differs by version.

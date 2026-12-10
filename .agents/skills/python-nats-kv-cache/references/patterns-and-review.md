@@ -141,7 +141,7 @@ class NatsKvCacheSettings:
     batch_concurrency: int
 ```
 
-Connection URLs, authentication, TLS, domain, and timeouts may live in shared NATS client settings rather than the cache-specific model, but their source must remain explicit in `CODEX_PROJECT.md`.
+Connection URLs, authentication, TLS, domain, and timeouts may live in shared NATS client settings rather than the cache-specific model, but their source must remain explicit in `AGENT_PROJECT.md`.
 
 ## Key construction
 

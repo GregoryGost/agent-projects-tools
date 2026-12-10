@@ -15,7 +15,7 @@ Specialized overlay for the exact stack `GORM + SQLite + pressly/goose/v3`. It n
 
 Before modifying data access or migrations, verify:
 
-1. `CODEX_PROJECT.md` explicitly enables SQLite + GORM + Goose with the matching rule/skill pair, not just an isolated dependency.
+1. `AGENT_PROJECT.md` explicitly enables SQLite + GORM + Goose with the matching rule/skill pair, not just an isolated dependency.
 2. `go.mod` pins compatible Go, GORM, SQLite dialect/driver and Goose v3 versions; inspect selected drivers, build tags and CGO deployment support.
 3. Actual SQLite engine versions and options for app/runtime and migration tool. GORM's common `gorm.io/driver/sqlite` uses a CGO driver, while Goose CLI's documented `sqlite3` driver uses `modernc.org/sqlite`; do not infer identical engines, compile flags or feature availability.
 4. How Goose runs: approved CLI/deployment job versus in-process library, migration directory, database path/DSN, ordering/version convention, owner and rollback policy.
