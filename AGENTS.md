@@ -1,6 +1,6 @@
 # Agent Bootstrap
 
-Determine the repository mode before doing work.
+Determine the repository mode and intended project root from verified workspace evidence before doing work. Resolve the mandatory routing rule and subsequent profile/material paths against that root, not an arbitrary nested working directory or a same-named file in another workspace.
 
 ## Mandatory Request Routing
 
@@ -13,7 +13,7 @@ Before any task-specific tool call, file edit, MCP operation, external-system ca
 3. Resolve the allowed and forbidden surfaces and side effects.
 4. Continue only within the selected mode and surface gate.
 
-The initial read of `.agents/rules/request_routing.md` is the only bootstrap file operation allowed before its gate is resolved. This rule does not depend on `AGENT_PROJECT.md` activation and must not be omitted, set to `none`, disabled, or replaced by another routing rule.
+The initial non-mutating read of `.agents/rules/request_routing.md` is the only bootstrap file operation allowed before its gate is resolved. If the client cannot identify the intended root or safely read without automatic saves or other unauthorized side effects, report the blocker; do not start affected work or change client settings as a workaround. This rule does not depend on `AGENT_PROJECT.md` activation and must not be omitted, set to `none`, disabled, or replaced by another routing rule.
 
 ## Target Project Mode
 
@@ -39,7 +39,7 @@ Use this mode in a project that consumes rules, skills, and the project profile 
 ## Active Material Execution Invariants
 
 - Resolve applicable rules and skills only from activation signals allowed by this bootstrap and `AGENT_PROJECT.md`.
-- Read every applicable rule or skill entrypoint before relying on it. A remembered workflow, previous tool result, prior conversation, or generic capability is not a substitute for the current active entrypoint.
+- Read every applicable rule or skill entrypoint from the verified project root before relying on it. If a client resolves a same-named skill from another scope, use the exact active project entrypoint instead; do not substitute another package or infer activation from the client catalog. A remembered workflow, previous tool result, prior conversation, or generic capability is not a substitute for the current active entrypoint.
 - Validate declared hard dependencies before applying the dependent artifact.
 - An active rule or skill may narrow the selected request mode, allowed surfaces, side effects, or output format, but cannot broaden authorization from the current user message.
 - Before a mutation, the candidate action must satisfy both request routing and every applicable active material. A prohibition from either boundary wins.
