@@ -108,7 +108,11 @@ class MaterialTests(unittest.TestCase):
                                       "Read CODEX_PROJECT.md."))
         self.assertTrue(legacy_issues(Path(".agents/rules/foo.md"),
                                       "Use .codex/rules/bar.md."))
-        self.assertTrue(legacy_issues(Path(".agents/rules/foo.md"), "Use .codex/rules."))
+        for text in ("Use .codex/rules.", "Use .codex/rules", "Use `.codex/rules`.",
+                     "Use .codex/rules/bar.md", "Use (.codex/rules)."):
+            with self.subTest(text=text):
+                self.assertTrue(legacy_issues(Path(".agents/rules/foo.md"), text))
+        self.assertEqual(legacy_issues(Path(".agents/rules/foo.md"), "Use .codex/ruleset."), [])
         self.assertEqual(legacy_issues(Path("README.md"),
                          "## Миграция с прежнего Codex-only формата (major)\n"
                          "Replace CODEX_PROJECT.md and .codex/rules/.\n"), [])

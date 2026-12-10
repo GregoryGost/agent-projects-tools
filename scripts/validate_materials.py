@@ -11,7 +11,7 @@ from sync_roles import ROOT, synchronize
 
 RULE_ROOT = Path(".agents/rules")
 SKILL_ROOT = Path(".agents/skills")
-LEGACY = re.compile(r"CODEX_PROJECT\.md|\.codex/rules(?=/|[^\w.-]|$)|\.codex/project\.template\.md")
+LEGACY = re.compile(r"CODEX_PROJECT\.md|\.codex/rules(?![\w-])|\.codex/project\.template\.md")
 RULE_REF = re.compile(r"\.agents/rules/[a-zA-Z0-9_-]+\.md")
 SKILL_REF = re.compile(r"\.agents/skills/[a-zA-Z0-9_-]+/SKILL\.md")
 REQUIRED_SECTION = re.compile(
