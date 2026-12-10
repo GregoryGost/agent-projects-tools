@@ -2,7 +2,7 @@
   "mcpServers": {
     "context7": {
       "url": "https://mcp.context7.com/mcp",
-      "bearerTokenEnvVar": "CONTEXT7_BEARER_TOKEN",
+      "bearerTokenEnvVar": "CONTEXT7_API_KEY",
       "enabled": false
     }
   }

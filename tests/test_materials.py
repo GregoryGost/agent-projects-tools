@@ -8,7 +8,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from sync_roles import ROOT, render, synchronize  # noqa: E402
-from validate_materials import explicit_dependencies, graph_issues, legacy_issues  # noqa: E402
+from validate_materials import (explicit_dependencies, graph_issues, legacy_issues,
+                                role_table_issues, config_example_issues)  # noqa: E402
 
 
 class RoleTests(unittest.TestCase):
@@ -54,6 +55,22 @@ class RoleTests(unittest.TestCase):
             self.assertEqual(synchronize(root, check=False), [])
             self.assertEqual(synchronize(root, check=True), [])
 
+    def test_unlisted_native_role_blocks_generation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            canonical = root / ".agents/roles"
+            canonical.mkdir(parents=True)
+            (canonical / "test_role.md").write_text("Body\n", encoding="utf-8")
+            (canonical / "manifest.json").write_text(json.dumps({
+                "schema_version": 1, "roles": [self.role],
+            }), encoding="utf-8")
+            extra = root / ".kimi-code/agents/unlisted.md"
+            extra.parent.mkdir(parents=True)
+            extra.write_text("custom\n", encoding="utf-8")
+            self.assertTrue(synchronize(root, check=False))
+            self.assertFalse((root / ".codex/agents/test_role.toml").exists())
+            self.assertEqual(extra.read_text(encoding="utf-8"), "custom\n")
+
     def test_repository_role_consistency(self):
         self.assertEqual(synchronize(ROOT, check=True), [])
 
@@ -68,6 +85,11 @@ class MaterialTests(unittest.TestCase):
         errors = graph_issues({"skill-one": "## Required Dependencies\n- skill-two\n- skill-one\n"})
         self.assertTrue(any("missing" in x for x in errors))
         self.assertTrue(any("self-dependency" in x for x in errors))
+
+    def test_bare_rule_dependency_is_checked(self):
+        text = "## Required Dependencies\n- foo_bar.md\n"
+        self.assertEqual(explicit_dependencies(text), {".agents/rules/foo_bar.md"})
+        self.assertTrue(graph_issues({"skill-one": text}))
 
     def test_mutual_rule_skill_allowed(self):
         self.assertEqual(graph_issues({
@@ -86,12 +108,36 @@ class MaterialTests(unittest.TestCase):
                                       "Read CODEX_PROJECT.md."))
         self.assertTrue(legacy_issues(Path(".agents/rules/foo.md"),
                                       "Use .codex/rules/bar.md."))
+        self.assertTrue(legacy_issues(Path(".agents/rules/foo.md"), "Use .codex/rules."))
         self.assertEqual(legacy_issues(Path("README.md"),
                          "## Миграция с прежнего Codex-only формата (major)\n"
                          "Replace CODEX_PROJECT.md and .codex/rules/.\n"), [])
         self.assertTrue(legacy_issues(Path("README.md"),
                         "## Миграция с прежнего Codex-only формата (major)\n"
                         "Replace CODEX_PROJECT.md.\n## New setup\nRead CODEX_PROJECT.md."))
+
+    def test_role_table_mapping_and_drift(self):
+        manifest = {"roles": [{"id": "test_role", "kimi": {"name": "test-role"},
+                               "codex": {"model": "verified-model", "effort": "high"}}]}
+        profile = (
+            "| Stable role ID | Codex definition | Codex model / effort | Kimi Code definition | Kimi Code model binding / thinking |\n"
+            "| --- | --- | --- | --- | --- |\n"
+            "| test_role | .codex/agents/test_role.toml | verified-model / high | .kimi-code/agents/test-role.md | <binding> |\n"
+        )
+        self.assertEqual(role_table_issues(manifest, profile, "profile"), [])
+        self.assertTrue(role_table_issues(manifest, profile.replace("/ high", "/ low"), "profile"))
+        self.assertTrue(role_table_issues(manifest, profile.replace("test-role.md", "wrong.md"), "profile"))
+        self.assertTrue(role_table_issues(manifest, profile + profile.splitlines()[-1], "profile"))
+
+    def test_repository_config_examples_inert(self):
+        self.assertEqual(config_example_issues(ROOT), [])
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            config = root / ".kimi-code/mcp.json"
+            config.parent.mkdir(parents=True)
+            config.write_text("{}", encoding="utf-8")
+            self.assertTrue(any("active client config" in issue
+                                for issue in config_example_issues(root)))
 
 
 if __name__ == "__main__":

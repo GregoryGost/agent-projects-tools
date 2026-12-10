@@ -2,14 +2,16 @@
 """Static checks for source materials; not a target-project activation validator."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import re
 import sys
+import tomllib
 from sync_roles import ROOT, synchronize
 
 RULE_ROOT = Path(".agents/rules")
 SKILL_ROOT = Path(".agents/skills")
-LEGACY = re.compile(r"CODEX_PROJECT\.md|\.codex/rules/|\.codex/project\.template\.md")
+LEGACY = re.compile(r"CODEX_PROJECT\.md|\.codex/rules(?=/|[^\w.-]|$)|\.codex/project\.template\.md")
 RULE_REF = re.compile(r"\.agents/rules/[a-zA-Z0-9_-]+\.md")
 SKILL_REF = re.compile(r"\.agents/skills/[a-zA-Z0-9_-]+/SKILL\.md")
 REQUIRED_SECTION = re.compile(
@@ -17,7 +19,7 @@ REQUIRED_SECTION = re.compile(
 )
 EXACT_BULLET = re.compile(
     r"^\s*[-*]\s+"  # only exact artifact identifiers, not prose
-    r"\x60?(\.agents/rules/[a-zA-Z0-9_-]+\.md|[a-z][a-z0-9-]+(?:\.md)?)\x60?\.?\s*$"
+    r"\x60?(\.agents/rules/[a-zA-Z0-9_-]+\.md|[a-z][a-z0-9_-]+\.md|[a-z][a-z0-9-]+)\x60?\.?\s*$"
 )
 SKILL_NAME = re.compile(r"(?m)^name:\s*['\"]?([a-z][a-z0-9-]*)['\"]?\s*$")
 DESCRIPTION = re.compile(r"(?m)^description:\s*\S.*$")
@@ -116,6 +118,91 @@ def graph_issues(materials: dict[str, str]) -> list[str]:
     return errors
 
 
+
+def role_table_issues(manifest: dict, text: str, kind: str) -> list[str]:
+    """Verify the published role mappings/model defaults against the manifest."""
+    if kind == "profile":
+        header = "| Stable role ID | Codex definition | Codex model / effort | Kimi Code definition | Kimi Code model binding / thinking |"
+        columns = 5
+    elif kind == "readme":
+        header = "| Стабильная роль | Kimi Code subagent_type | Codex модель / effort | Задача |"
+        columns = 4
+    else:
+        raise ValueError(f"Unknown role table kind: {kind}")
+    lines = text.splitlines()
+    if lines.count(header) != 1:
+        return [f"{kind}: missing or duplicate role table"]
+    start = lines.index(header)
+    if start + 1 >= len(lines) or not re.fullmatch(r"\|(?:\s*:?-+:?\s*\|)+", lines[start + 1]):
+        return [f"{kind}: invalid role table separator"]
+    expected = {}
+    for role in manifest["roles"]:
+        name = role["id"]
+        kimi = role["kimi"]["name"]
+        binding = role["codex"]["model"] + " / " + role["codex"]["effort"]
+        expected[name] = (
+            [name, f".codex/agents/{name}.toml", binding, f".kimi-code/agents/{kimi}.md"]
+            if kind == "profile" else [name, kimi, binding]
+        )
+    seen = set()
+    errors = []
+    for line in lines[start + 2:]:
+        if not line.startswith("|"):
+            break
+        cells = [x.strip().strip("\x60") for x in line.strip("|").split("|")]
+        name = cells[0] if cells else ""
+        if name in seen or name not in expected:
+            errors.append(f"{kind}: duplicate or unknown role row {name!r}")
+            continue
+        seen.add(name)
+        if len(cells) != columns or cells[:-1] != expected[name] or not cells[-1]:
+            errors.append(f"{kind}: stale role binding for {name}")
+    for missing in sorted(expected.keys() - seen):
+        errors.append(f"{kind}: missing role row {missing}")
+    return errors
+
+
+def config_example_issues(root: Path) -> list[str]:
+    """Ensure template examples are parseable and no live client config is shipped."""
+    errors = []
+    for path in (".codex/config.toml", ".codex/hooks.json",
+                 ".kimi-code/config.toml", ".kimi-code/mcp.json"):
+        if (root / path).exists():
+            errors.append(f"Unexpected active client config: {path}")
+    try:
+        config = tomllib.loads((root / ".kimi-code/config.example.toml").read_text(encoding="utf-8"))
+        hooks = config["hooks"]
+        if not isinstance(hooks, list) or len(hooks) != 1:
+            errors.append("Kimi example: expected one optional hook")
+        else:
+            hook = hooks[0]
+            if (set(hook) != {"event", "matcher", "command", "timeout"}
+                    or hook["event"] != "PreToolUse"
+                    or hook["matcher"] != "^(Agent|AgentSwarm)$"
+                    or "/ABSOLUTE/TRUSTED/LOCAL/PATH/" not in hook["command"]
+                    or type(hook["timeout"]) is not int
+                    or not 1 <= hook["timeout"] <= 600):
+                errors.append("Kimi example: invalid fresh dispatch hook")
+        mcp = json.loads((root / ".kimi-code/mcp.example.json").read_text(encoding="utf-8"))
+        servers = mcp["mcpServers"]
+        if not servers:
+            errors.append("Kimi example: no MCP server example")
+        for name, server in servers.items():
+            if server.get("enabled") is not False:
+                errors.append(f"Kimi example: server {name} must remain disabled")
+            if "headers" in server or "env" in server or "command" in server:
+                errors.append(f"Kimi example: server {name} must not ship credentials or executable commands")
+            if "bearerTokenEnvVar" in server and not re.fullmatch(
+                    r"[A-Z_][A-Z0-9_]*", server["bearerTokenEnvVar"]):
+                errors.append(f"Kimi example: server {name} has invalid environment variable name")
+        codex = json.loads((root / ".codex/hooks.example.json").read_text(encoding="utf-8"))
+        if "PreToolUse" not in codex["hooks"]:
+            errors.append("Codex example: missing PreToolUse hook")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        errors.append(f"Client configuration example validation: {error}")
+    return errors
+
+
 def validate(root: Path) -> list[str]:
     errors = []
     mandatory = (
@@ -169,8 +256,12 @@ def validate(root: Path) -> list[str]:
                 errors.append(f"{rel}: missing material reference {ref}")
     try:
         errors.extend(synchronize(root, check=True))
+        manifest = json.loads((root / ".agents/roles/manifest.json").read_text(encoding="utf-8"))
+        errors.extend(role_table_issues(manifest, (root / ".agents/project.template.md").read_text(encoding="utf-8"), "profile"))
+        errors.extend(role_table_issues(manifest, (root / "README.md").read_text(encoding="utf-8"), "readme"))
     except (OSError, ValueError, KeyError, TypeError) as error:
         errors.append(f"Role validation: {error}")
+    errors.extend(config_example_issues(root))
     return errors
 
 

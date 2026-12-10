@@ -119,11 +119,16 @@ def synchronize(root: Path, check: bool) -> list[str]:
               for p in (root / directory).glob(pattern)}
     for extra in sorted(actual - expected.keys()):
         errors.append(f"Unlisted native role: {extra}")
-    for path, content in expected.items():
+    for path in expected:
         dest = root / path
         if dest.is_symlink() or dest.parent.is_symlink() or dest.parent.parent.is_symlink():
             errors.append(f"Unexpected symlink: {path}")
-            continue
+        elif dest.exists() and not dest.is_file():
+            errors.append(f"Generated destination is not a file: {path}")
+    if errors:
+        return errors
+    for path, content in expected.items():
+        dest = root / path
         if dest.is_file() and dest.read_text(encoding="utf-8") == content:
             continue
         if check:
