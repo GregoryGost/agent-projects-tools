@@ -114,11 +114,24 @@ def synchronize(root: Path, check: bool) -> list[str]:
     """Check or update only known generated files, never remove unlisted files."""
     expected = expected_files(root)
     errors = []
+    # Kimi discovers Markdown agents recursively in both native project directories.
+    # Reject alternate role sources even when they do not have a matching filename.
     actual = {p.relative_to(root) for directory, pattern in
-              ((CODEX_ROOT, "*.toml"), (KIMI_ROOT, "*.md"))
-              for p in (root / directory).glob(pattern)}
+              ((CODEX_ROOT, "*.toml"), (KIMI_ROOT, "*.md"),
+               (Path(".agents/agents"), "*.md"))
+              for p in (root / directory).rglob(pattern)}
     for extra in sorted(actual - expected.keys()):
         errors.append(f"Unlisted native role: {extra}")
+    # Do not let symlinked discovery directories or their children evade the scan.
+    for directory in (CODEX_ROOT, KIMI_ROOT, Path(".agents/agents")):
+        scan = root / directory
+        for candidate in (scan.parent, scan):
+            if candidate.is_symlink():
+                errors.append(f"Unexpected symlink: {candidate.relative_to(root)}")
+        if scan.is_dir() and not scan.is_symlink():
+            for candidate in scan.rglob("*"):
+                if candidate.is_symlink():
+                    errors.append(f"Unexpected symlink: {candidate.relative_to(root)}")
     for path in expected:
         dest = root / path
         if dest.is_symlink() or dest.parent.is_symlink() or dest.parent.parent.is_symlink():

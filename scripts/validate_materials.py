@@ -203,6 +203,33 @@ def config_example_issues(root: Path) -> list[str]:
     return errors
 
 
+def skill_layout_issues(root: Path) -> list[str]:
+    """Enforce the template's one canonical directory-form skill catalog."""
+    errors = []
+    shared = root / SKILL_ROOT
+    alternate = root / ".kimi-code/skills"
+    if alternate.is_symlink() or alternate.exists():
+        errors.append("Unexpected alternate project skill catalog: .kimi-code/skills")
+    if shared.is_symlink() or shared.parent.is_symlink():
+        errors.append(f"Unexpected symlink in canonical skill catalog: {SKILL_ROOT}")
+        return errors
+    if not shared.is_dir():
+        errors.append(f"Missing canonical skill catalog: {SKILL_ROOT}")
+        return errors
+    # Kimi supports flat Markdown skills as well as directories with SKILL.md.
+    for path in shared.iterdir():
+        if path.is_symlink():
+            errors.append(f"Unexpected symlink in skill catalog: {path.relative_to(root)}")
+        elif path.is_file() and path.suffix.lower() == ".md":
+            errors.append(f"Unexpected flat skill: {path.relative_to(root)}")
+    for path in shared.rglob("SKILL.md"):
+        if path.parent.parent != shared:
+            errors.append(f"Unexpected nested skill entrypoint: {path.relative_to(root)}")
+        elif path.is_symlink():
+            errors.append(f"Unexpected symlink in skill catalog: {path.relative_to(root)}")
+    return errors
+
+
 def validate(root: Path) -> list[str]:
     errors = []
     mandatory = (
@@ -217,15 +244,19 @@ def validate(root: Path) -> list[str]:
         if (root / old).exists():
             errors.append(f"Unexpected legacy or target-only artifact in template: {old}")
 
+    errors.extend(skill_layout_issues(root))
+
     materials = {}
     for path in sorted((root / RULE_ROOT).glob("*.md")):
         materials[path.relative_to(root).as_posix()] = path.read_text(encoding="utf-8")
-    for package in sorted((root / SKILL_ROOT).iterdir()):
-        if not package.is_dir():
+    shared = root / SKILL_ROOT
+    packages = sorted(shared.iterdir()) if shared.is_dir() and not shared.is_symlink() and not shared.parent.is_symlink() else []
+    for package in packages:
+        if package.is_symlink() or not package.is_dir():
             continue
         entry = package / "SKILL.md"
-        if not entry.is_file():
-            errors.append(f"Missing skill entrypoint: {package.relative_to(root)}")
+        if entry.is_symlink() or not entry.is_file():
+            errors.append(f"Missing or noncanonical skill entrypoint: {package.relative_to(root)}")
             continue
         text = entry.read_text(encoding="utf-8")
         parts = text.split("\n---", 1) if text.startswith("---\n") else []

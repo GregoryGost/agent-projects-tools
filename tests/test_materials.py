@@ -9,7 +9,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from sync_roles import ROOT, render, synchronize  # noqa: E402
 from validate_materials import (explicit_dependencies, graph_issues, legacy_issues,
-                                role_table_issues, config_example_issues)  # noqa: E402
+                                role_table_issues, config_example_issues, skill_layout_issues)  # noqa: E402
 
 
 class RoleTests(unittest.TestCase):
@@ -70,6 +70,29 @@ class RoleTests(unittest.TestCase):
             self.assertTrue(synchronize(root, check=False))
             self.assertFalse((root / ".codex/agents/test_role.toml").exists())
             self.assertEqual(extra.read_text(encoding="utf-8"), "custom\n")
+
+    def test_recursive_and_alternate_native_roles_are_rejected(self):
+        for relative in (".kimi-code/agents/nested/duplicate.md",
+                         ".agents/agents/another-name.md",
+                         ".agents/agents/nested/duplicate.md"):
+            with self.subTest(relative=relative), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                canonical = root / ".agents/roles"
+                canonical.mkdir(parents=True)
+                (canonical / "test_role.md").write_text("Body\n", encoding="utf-8")
+                (canonical / "manifest.json").write_text(json.dumps({
+                    "schema_version": 1, "roles": [self.role],
+                }), encoding="utf-8")
+                self.assertEqual(synchronize(root, check=False), [])
+                extra = root / relative
+                extra.parent.mkdir(parents=True, exist_ok=True)
+                extra.write_text("---\nname: test-role\ndescription: Duplicate\n---\n", encoding="utf-8")
+                target = root / ".codex/agents/test_role.toml"
+                target.write_text("stale\n", encoding="utf-8")
+                for check in (True, False):
+                    self.assertTrue(any("Unlisted native role" in issue
+                                        for issue in synchronize(root, check=check)))
+                self.assertEqual(target.read_text(encoding="utf-8"), "stale\n")
 
     def test_repository_role_consistency(self):
         self.assertEqual(synchronize(ROOT, check=True), [])
@@ -132,6 +155,24 @@ class MaterialTests(unittest.TestCase):
         self.assertTrue(role_table_issues(manifest, profile.replace("/ high", "/ low"), "profile"))
         self.assertTrue(role_table_issues(manifest, profile.replace("test-role.md", "wrong.md"), "profile"))
         self.assertTrue(role_table_issues(manifest, profile + profile.splitlines()[-1], "profile"))
+
+    def test_repository_skill_layout(self):
+        self.assertEqual(skill_layout_issues(ROOT), [])
+
+    def test_alternate_flat_and_nested_skill_catalogs(self):
+        for relative in (".kimi-code/skills/duplicate/SKILL.md",
+                         ".agents/skills/flat.md",
+                         ".agents/skills/test-skill/nested/SKILL.md"):
+            with self.subTest(relative=relative), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                entry = root / ".agents/skills/test-skill/SKILL.md"
+                entry.parent.mkdir(parents=True)
+                entry.write_text("Canonical skill", encoding="utf-8")
+                self.assertEqual(skill_layout_issues(root), [])
+                extra = root / relative
+                extra.parent.mkdir(parents=True, exist_ok=True)
+                extra.write_text("Duplicate skill", encoding="utf-8")
+                self.assertTrue(skill_layout_issues(root))
 
     def test_repository_config_examples_inert(self):
         self.assertEqual(config_example_issues(ROOT), [])
