@@ -5,9 +5,9 @@ description: "Use for VueUse composables, browser utilities, lifecycle cleanup, 
 
 # VueUse Expert
 
-Use this skill only when VueUse is active in `CODEX_PROJECT.md` or the task directly touches existing VueUse usage.
+Use this skill only when VueUse is active in `AGENT_PROJECT.md` or the task directly touches existing VueUse usage.
 
-Apply `.codex/rules/vueuse.md`, `vue3-typescript-vite-expert`, and `typescript-core` together with this skill.
+Apply `.agents/rules/vueuse.md`, `vue3-typescript-vite-expert`, and `typescript-core` together with this skill.
 
 Load references when needed:
 
@@ -16,7 +16,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm VueUse is active or existing VueUse usage is directly in scope.
 3. Check the installed VueUse version and import conventions.
 4. Verify the specific utility in official docs when behavior, options, SSR behavior, or version support matters.

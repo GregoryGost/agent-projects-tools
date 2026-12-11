@@ -1,0 +1,189 @@
+"""Static contract tests for the shared layout and role generation."""
+import json
+from pathlib import Path
+import sys
+import tempfile
+import tomllib
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from sync_roles import ROOT, render, synchronize  # noqa: E402
+from validate_materials import (explicit_dependencies, graph_issues, legacy_issues,
+                                role_table_issues, config_example_issues, skill_layout_issues)  # noqa: E402
+
+
+class RoleTests(unittest.TestCase):
+    def setUp(self):
+        self.role = {
+            "id": "test_role", "description": 'Review a "quoted" change',
+            "codex": {"model": "verified-model", "effort": "high",
+                      "disable_request_permissions_tool": True},
+            "kimi": {"name": "test-role"},
+        }
+
+    def test_native_round_trip(self):
+        body = 'Read AGENTS.md.\nPreserve "quotes" and C:\\path.\nThree quotes: """\n'
+        definitions = render(self.role, body)
+        codex = tomllib.loads(definitions[Path(".codex/agents/test_role.toml")])
+        self.assertEqual(codex["developer_instructions"], body)
+        self.assertFalse(codex["features"]["request_permissions_tool"])
+        kimi = definitions[Path(".kimi-code/agents/test-role.md")]
+        self.assertTrue(kimi.startswith("---\nname: test-role\n"))
+        self.assertIn("$" + "{base_prompt}", kimi)
+        self.assertIn("subagents: []", kimi)
+        self.assertTrue(kimi.endswith(body))
+
+    def test_bad_mapping(self):
+        self.role["kimi"]["name"] = "test_role"
+        with self.assertRaises(ValueError):
+            render(self.role, "Body\n")
+
+    def test_drift_detected_without_writes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            canonical = root / ".agents/roles"
+            canonical.mkdir(parents=True)
+            (canonical / "test_role.md").write_text("Body\n", encoding="utf-8")
+            (canonical / "manifest.json").write_text(json.dumps({
+                "schema_version": 1, "roles": [self.role],
+            }), encoding="utf-8")
+            self.assertEqual(synchronize(root, check=False), [])
+            target = root / ".kimi-code/agents/test-role.md"
+            target.write_text("changed\n", encoding="utf-8")
+            self.assertTrue(synchronize(root, check=True))
+            self.assertEqual(target.read_text(encoding="utf-8"), "changed\n")
+            self.assertEqual(synchronize(root, check=False), [])
+            self.assertEqual(synchronize(root, check=True), [])
+
+    def test_unlisted_native_role_blocks_generation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            canonical = root / ".agents/roles"
+            canonical.mkdir(parents=True)
+            (canonical / "test_role.md").write_text("Body\n", encoding="utf-8")
+            (canonical / "manifest.json").write_text(json.dumps({
+                "schema_version": 1, "roles": [self.role],
+            }), encoding="utf-8")
+            extra = root / ".kimi-code/agents/unlisted.md"
+            extra.parent.mkdir(parents=True)
+            extra.write_text("custom\n", encoding="utf-8")
+            self.assertTrue(synchronize(root, check=False))
+            self.assertFalse((root / ".codex/agents/test_role.toml").exists())
+            self.assertEqual(extra.read_text(encoding="utf-8"), "custom\n")
+
+    def test_recursive_and_alternate_native_roles_are_rejected(self):
+        for relative in (".kimi-code/agents/nested/duplicate.md",
+                         ".agents/agents/another-name.md",
+                         ".agents/agents/nested/duplicate.md"):
+            with self.subTest(relative=relative), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                canonical = root / ".agents/roles"
+                canonical.mkdir(parents=True)
+                (canonical / "test_role.md").write_text("Body\n", encoding="utf-8")
+                (canonical / "manifest.json").write_text(json.dumps({
+                    "schema_version": 1, "roles": [self.role],
+                }), encoding="utf-8")
+                self.assertEqual(synchronize(root, check=False), [])
+                extra = root / relative
+                extra.parent.mkdir(parents=True, exist_ok=True)
+                extra.write_text("---\nname: test-role\ndescription: Duplicate\n---\n", encoding="utf-8")
+                target = root / ".codex/agents/test_role.toml"
+                target.write_text("stale\n", encoding="utf-8")
+                for check in (True, False):
+                    self.assertTrue(any("Unlisted native role" in issue
+                                        for issue in synchronize(root, check=check)))
+                self.assertEqual(target.read_text(encoding="utf-8"), "stale\n")
+
+    def test_repository_role_consistency(self):
+        self.assertEqual(synchronize(ROOT, check=True), [])
+
+
+class MaterialTests(unittest.TestCase):
+    def test_exact_dependencies_and_optional_coordination(self):
+        self.assertEqual(explicit_dependencies(
+            "## Required Dependencies\n\n- skill-one\n- \x60.agents/rules/foo.md\x60\n"
+            "## Optional\n- skill-two\n"), {"skill-one", ".agents/rules/foo.md"})
+
+    def test_missing_and_self_dependencies(self):
+        errors = graph_issues({"skill-one": "## Required Dependencies\n- skill-two\n- skill-one\n"})
+        self.assertTrue(any("missing" in x for x in errors))
+        self.assertTrue(any("self-dependency" in x for x in errors))
+
+    def test_bare_rule_dependency_is_checked(self):
+        text = "## Required Dependencies\n- foo_bar.md\n"
+        self.assertEqual(explicit_dependencies(text), {".agents/rules/foo_bar.md"})
+        self.assertTrue(graph_issues({"skill-one": text}))
+
+    def test_mutual_rule_skill_allowed(self):
+        self.assertEqual(graph_issues({
+            "skill-one": "## Required Dependencies\n- .agents/rules/foo.md\n",
+            ".agents/rules/foo.md": "## Required skills\n- skill-one\n",
+        }), [])
+
+    def test_undocumented_cycle_rejected(self):
+        self.assertTrue(graph_issues({
+            "skill-one": "## Required Dependencies\n- skill-two\n",
+            "skill-two": "## Required Dependencies\n- skill-one\n",
+        }))
+
+    def test_migration_legacy_reference_detection(self):
+        self.assertTrue(legacy_issues(Path(".agents/skills/foo/SKILL.md"),
+                                      "Read CODEX_PROJECT.md."))
+        self.assertTrue(legacy_issues(Path(".agents/rules/foo.md"),
+                                      "Use .codex/rules/bar.md."))
+        for text in ("Use .codex/rules.", "Use .codex/rules", "Use `.codex/rules`.",
+                     "Use .codex/rules/bar.md", "Use (.codex/rules)."):
+            with self.subTest(text=text):
+                self.assertTrue(legacy_issues(Path(".agents/rules/foo.md"), text))
+        self.assertEqual(legacy_issues(Path(".agents/rules/foo.md"), "Use .codex/ruleset."), [])
+        self.assertEqual(legacy_issues(Path("README.md"),
+                         "## Миграция с прежнего Codex-only формата (major)\n"
+                         "Replace CODEX_PROJECT.md and .codex/rules/.\n"), [])
+        self.assertTrue(legacy_issues(Path("README.md"),
+                        "## Миграция с прежнего Codex-only формата (major)\n"
+                        "Replace CODEX_PROJECT.md.\n## New setup\nRead CODEX_PROJECT.md."))
+
+    def test_role_table_mapping_and_drift(self):
+        manifest = {"roles": [{"id": "test_role", "kimi": {"name": "test-role"},
+                               "codex": {"model": "verified-model", "effort": "high"}}]}
+        profile = (
+            "| Stable role ID | Codex definition | Codex model / effort | Kimi Code definition | Kimi Code model binding / thinking |\n"
+            "| --- | --- | --- | --- | --- |\n"
+            "| test_role | .codex/agents/test_role.toml | verified-model / high | .kimi-code/agents/test-role.md | <binding> |\n"
+        )
+        self.assertEqual(role_table_issues(manifest, profile, "profile"), [])
+        self.assertTrue(role_table_issues(manifest, profile.replace("/ high", "/ low"), "profile"))
+        self.assertTrue(role_table_issues(manifest, profile.replace("test-role.md", "wrong.md"), "profile"))
+        self.assertTrue(role_table_issues(manifest, profile + profile.splitlines()[-1], "profile"))
+
+    def test_repository_skill_layout(self):
+        self.assertEqual(skill_layout_issues(ROOT), [])
+
+    def test_alternate_flat_and_nested_skill_catalogs(self):
+        for relative in (".kimi-code/skills/duplicate/SKILL.md",
+                         ".agents/skills/flat.md",
+                         ".agents/skills/test-skill/nested/SKILL.md"):
+            with self.subTest(relative=relative), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                entry = root / ".agents/skills/test-skill/SKILL.md"
+                entry.parent.mkdir(parents=True)
+                entry.write_text("Canonical skill", encoding="utf-8")
+                self.assertEqual(skill_layout_issues(root), [])
+                extra = root / relative
+                extra.parent.mkdir(parents=True, exist_ok=True)
+                extra.write_text("Duplicate skill", encoding="utf-8")
+                self.assertTrue(skill_layout_issues(root))
+
+    def test_repository_config_examples_inert(self):
+        self.assertEqual(config_example_issues(ROOT), [])
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            config = root / ".kimi-code/mcp.json"
+            config.parent.mkdir(parents=True)
+            config.write_text("{}", encoding="utf-8")
+            self.assertTrue(any("active client config" in issue
+                                for issue in config_example_issues(root)))
+
+
+if __name__ == "__main__":
+    unittest.main()

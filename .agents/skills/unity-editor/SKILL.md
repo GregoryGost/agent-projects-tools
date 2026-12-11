@@ -15,8 +15,8 @@ Required skills:
 
 Required rules:
 
-- `.codex/rules/unity_core.md`;
-- `.codex/rules/unity_editor.md`.
+- `.agents/rules/unity_core.md`;
+- `.agents/rules/unity_editor.md`.
 
 The mutual `unity_editor.md ↔ unity-editor` pair is intentional.
 

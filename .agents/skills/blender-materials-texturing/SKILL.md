@@ -15,8 +15,8 @@ Required skills:
 
 Required rules:
 
-- `.codex/rules/blender_core.md`;
-- `.codex/rules/blender_materials_texturing.md`.
+- `.agents/rules/blender_core.md`;
+- `.agents/rules/blender_materials_texturing.md`.
 
 The mutual `blender_materials_texturing.md ↔ blender-materials-texturing` pair is intentional.
 

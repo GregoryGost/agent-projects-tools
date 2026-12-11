@@ -7,7 +7,7 @@ description: "Use for testing Vue Router behavior with Vitest and Vue Test Utils
 
 Use this skill when testing Vue Router behavior in a Vue project.
 
-Apply `.codex/rules/vue_router_testing.md`, `vitest-vue-testing`, and `vue-router-expert` together with this skill.
+Apply `.agents/rules/vue_router_testing.md`, `vitest-vue-testing`, and `vue-router-expert` together with this skill.
 
 Load references when needed:
 
@@ -17,7 +17,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm Vue Router and Vue testing are active.
 3. Inspect route records, router setup, route contracts, test setup, and existing router test helpers.
 4. Compare the tested behavior with `vue-router-expert/references/patterns-and-review.md`.

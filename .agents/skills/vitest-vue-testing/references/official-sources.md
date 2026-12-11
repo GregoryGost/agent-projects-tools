@@ -7,4 +7,4 @@
 - Vitest Test Environment: https://vitest.dev/guide/environment.html
 - Vitest Coverage: https://vitest.dev/guide/coverage.html
 
-Project commands, dependency policy, test environment, and coverage policy come from `CODEX_PROJECT.md` and the target repository.
+Project commands, dependency policy, test environment, and coverage policy come from `AGENT_PROJECT.md` and the target repository.

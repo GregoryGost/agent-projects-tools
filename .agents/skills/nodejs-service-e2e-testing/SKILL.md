@@ -7,7 +7,7 @@ description: "Use for E2E testing of non-browser TypeScript Node.js APIs, CLIs, 
 
 Use this skill for TypeScript Node.js projects that do not expose a browser UI: APIs, CLIs, workers, queue consumers, scheduled jobs, or mixed services.
 
-Apply `CODEX_PROJECT.md`, `.codex/rules/nodejs_service_e2e_testing.md`, `typescript-core`, and `typescript-jest-testing` together with this skill.
+Apply `AGENT_PROJECT.md`, `.agents/rules/nodejs_service_e2e_testing.md`, `typescript-core`, and `typescript-jest-testing` together with this skill.
 
 Load references when needed:
 
@@ -16,7 +16,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm that the target is a non-browser TypeScript Node.js project.
 3. Identify the public E2E boundary: HTTP API, CLI command, worker, queue, scheduled job, filesystem flow, or database-backed service flow.
 4. Inspect `package.json`, lockfile, `tsconfig*`, Jest config, service entrypoint, composition root, migrations, seeds, env loading, and existing E2E tests.

@@ -9,17 +9,17 @@ Use pytest as the only test framework unless the project already requires someth
 
 Load references when needed:
 
-- `references/pytest-xdist.md` when `pytest-xdist` is declared in dependencies, `CODEX_PROJECT.md` declares parallel pytest execution active, or the task touches parallel test execution.
+- `references/pytest-xdist.md` when `pytest-xdist` is declared in dependencies, `AGENT_PROJECT.md` declares parallel pytest execution active, or the task touches parallel test execution.
 
 ## Baseline
 
 - Add or update tests for every functional change.
-- Document the purpose and expected behavior of tests in natural language. When `code_comment_quality.md` + `code-comment-quality` is validly active, **every affected test function/fixture needs its own docstring, and every local or fixture variable needs individual or explicitly mapped group documentation**; the name or brevity of a test does not waive coverage. Follow the test/comment language policy in `CODEX_PROJECT.md`; preserve exact code identifiers and proper names. This test skill does not activate the pair.
+- Document the purpose and expected behavior of tests in natural language. When `code_comment_quality.md` + `code-comment-quality` is validly active, **every affected test function/fixture needs its own docstring, and every local or fixture variable needs individual or explicitly mapped group documentation**; the name or brevity of a test does not waive coverage. Follow the test/comment language policy in `AGENT_PROJECT.md`; preserve exact code identifiers and proper names. This test skill does not activate the pair.
 - Test behavior and externally observable results, not private implementation details.
 - Keep business logic testable separately from handlers, repositories, ORM/SQL, framework wiring, HTTP clients, workers, CLI wrappers, and serializers.
 - Use `pytest`, `pytest-asyncio`, and `coverage.py` for Python 3.14+ projects.
-- Use `pytest-xdist` only when it is declared in project dependencies or `CODEX_PROJECT.md`; do not add it without explicit user approval.
-- Treat repository metadata and `CODEX_PROJECT.md` as the source of truth for pytest paths, file/class/function patterns, import mode, asyncio mode, loop scopes, coverage branch tracking, fail-under thresholds, and parallel-test commands.
+- Use `pytest-xdist` only when it is declared in project dependencies or `AGENT_PROJECT.md`; do not add it without explicit user approval.
+- Treat repository metadata and `AGENT_PROJECT.md` as the source of truth for pytest paths, file/class/function patterns, import mode, asyncio mode, loop scopes, coverage branch tracking, fail-under thresholds, and parallel-test commands.
 - Do not introduce `unittest`, `src/` layout, mixed production/test files, or manual `sys.path` hacks unless the repository already requires them.
 - Do not add dependencies such as `pytest-mock` or property-based testing tools without explicit user approval.
 - It is necessary to check not only the test coverage to close the coverage percentage, but also the possible verification of any parameters and other functions, even if they are not yet used in other files or business logic.
@@ -68,11 +68,11 @@ Do not assume a `src/` layout. If production packages live at the repository roo
 
 ## Repository Configuration Discovery
 
-- Before changing test layout, marks, commands, import behavior, asyncio behavior, coverage, or parallel execution, read `CODEX_PROJECT.md` and repository test configuration first.
+- Before changing test layout, marks, commands, import behavior, asyncio behavior, coverage, or parallel execution, read `AGENT_PROJECT.md` and repository test configuration first.
 - For pytest, prefer `[tool.pytest.ini_options]` in `pyproject.toml` when present. Check `testpaths`, `python_files`, `python_classes`, `python_functions`, `addopts`, `markers`, `asyncio_mode`, and pytest-asyncio loop-scope settings.
 - For coverage, prefer `[tool.coverage.run]` and `[tool.coverage.report]` when present. Check branch tracking, source/omit rules, excluded lines, and `fail_under` before adding or changing tests.
 - Do not rewrite pytest or coverage configuration just to match examples in this skill. Examples are defaults for new or unconfigured projects only.
-- When config and `CODEX_PROJECT.md` disagree, report the conflict and avoid changing test behavior until the source of truth is clear.
+- When config and `AGENT_PROJECT.md` disagree, report the conflict and avoid changing test behavior until the source of truth is clear.
 
 ## pytest Configuration
 
@@ -106,11 +106,11 @@ asyncio_default_fixture_loop_scope = "function"
 
 ## pytest-xdist / Parallel Execution
 
-Use this section only when `pytest-xdist` is declared in project dependencies or `CODEX_PROJECT.md` explicitly declares parallel pytest execution active.
+Use this section only when `pytest-xdist` is declared in project dependencies or `AGENT_PROJECT.md` explicitly declares parallel pytest execution active.
 
 - Run focused tests serially first, especially while developing or debugging failures.
 - Use xdist for broad validation when the suite is parallel-safe.
-- Use the project-declared xdist command and distribution mode when `CODEX_PROJECT.md` defines them; otherwise use `python -m pytest -n auto` for broad local validation.
+- Use the project-declared xdist command and distribution mode when `AGENT_PROJECT.md` defines them; otherwise use `python -m pytest -n auto` for broad local validation.
 - Use `python -m pytest -n 0` to disable xdist and rerun failures in the main process.
 - Use `--dist loadscope` when module-level or class-level fixtures should stay in the same worker.
 - Use `--dist loadfile` when tests in the same file share expensive or coupled setup.

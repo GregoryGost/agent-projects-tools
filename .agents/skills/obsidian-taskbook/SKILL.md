@@ -5,9 +5,9 @@ description: "Use for Obsidian taskbook planning, task lifecycle, status, checks
 
 # Obsidian Taskbook
 
-Use this skill only when `CODEX_PROJECT.md` declares the `obsidian-taskbook` profile active, or when the user directly requests taskbook creation, updates, status changes, planning, checks, or archive work.
+Use this skill only when `AGENT_PROJECT.md` declares the `obsidian-taskbook` profile active, or when the user directly requests taskbook creation, updates, status changes, planning, checks, or archive work.
 
-Apply `.codex/rules/request_routing.md`, `.codex/rules/obsidian_taskbook.md`, and `obsidian-mcp-core` together with this skill.
+Apply `.agents/rules/request_routing.md`, `.agents/rules/obsidian_taskbook.md`, and `obsidian-mcp-core` together with this skill.
 
 The `obsidian-mcp-core` profile and skill are required. This overlay does not authorize wiki ingest or wiki edits.
 
@@ -39,10 +39,10 @@ It does not own:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md` and confirm the profile, project key, task language, logical root, and fallback paths.
+1. Read `AGENT_PROJECT.md` and confirm the profile, project key, task language, logical root, and fallback paths.
 2. Resolve the allowed request mode and surfaces.
 3. Apply `obsidian-mcp-core` for all vault access and safe edits.
-4. Apply `.codex/rules/obsidian_taskbook.md` and `references/taskbook-workflow.md` for task structure, lifecycle, overview pages, checks, and archive.
+4. Apply `.agents/rules/obsidian_taskbook.md` and `references/taskbook-workflow.md` for task structure, lifecycle, overview pages, checks, and archive.
 5. Store checks only under the nested `Checks` subsection inside `Notes on working on the task`; do not add a top-level `Checks` section.
 6. Do not edit wiki pages during taskbook-only work.
 7. Re-read and verify every taskbook mutation through MCP.

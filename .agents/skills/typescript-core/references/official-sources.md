@@ -19,4 +19,4 @@ Use these sources when TypeScript language behavior, compiler options, class beh
 - typescript-eslint `no-extraneous-class`: https://typescript-eslint.io/rules/no-extraneous-class/
 - typescript-eslint `prefer-readonly`: https://typescript-eslint.io/rules/prefer-readonly/
 
-Project code style, formatting, linting, module format, and validation commands come from `CODEX_PROJECT.md` and the target repository.
+Project code style, formatting, linting, module format, and validation commands come from `AGENT_PROJECT.md` and the target repository.

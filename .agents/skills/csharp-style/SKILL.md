@@ -7,7 +7,7 @@ description: "Use for C# .editorconfig policy, naming, formatting, IDE code-styl
 
 Use this skill when C# formatting, naming, `.editorconfig`, IDE style diagnostics, style review, or a style-sensitive C# change is in scope.
 
-Apply `csharp-core`, `.codex/rules/csharp_core.md`, `.codex/rules/csharp_style.md`, and `CODEX_PROJECT.md` together.
+Apply `csharp-core`, `.agents/rules/csharp_core.md`, `.agents/rules/csharp_style.md`, and `AGENT_PROJECT.md` together.
 
 ## Required Dependencies
 
@@ -17,8 +17,8 @@ Required skills:
 
 Required rules:
 
-- `.codex/rules/csharp_core.md`;
-- `.codex/rules/csharp_style.md`.
+- `.agents/rules/csharp_core.md`;
+- `.agents/rules/csharp_style.md`.
 
 The mutual `csharp_style.md ↔ csharp-style` pair is intentional; both artifacts must be active independently through the project profile.
 
@@ -32,7 +32,7 @@ Load references when needed:
 ## Workflow
 
 1. Inspect all applicable `.editorconfig` files from repository root to the changed file.
-2. Read style policy in `CODEX_PROJECT.md`.
+2. Read style policy in `AGENT_PROJECT.md`.
 3. Inspect established source conventions where configuration is silent.
 4. If Unity is active, identify serialized/reflected/framework-discovered members before renaming anything.
 5. Apply the smallest formatting/naming change required.

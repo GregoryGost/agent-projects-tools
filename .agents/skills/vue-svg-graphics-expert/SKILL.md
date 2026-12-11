@@ -11,7 +11,7 @@ Use this skill for reusable SVG graphics rendered by Vue 3: parameterized icons,
 
 Do not use this skill for generic Vue components that merely display an unchanged image, for standalone SVG files that have no Vue-rendered behavior, or for Canvas/WebGL rendering that does not use SVG as its primary output.
 
-Read `CODEX_PROJECT.md` before implementation. Confirm the active `vue-svg-graphics` profile, Vue version, Vite build and asset policy, browser targets, SSR policy, SVG usage, rendering mode, ID strategy, geometry source, color-token source, accessibility policy, animation mechanisms, reduced-motion policy, optimization policy, validation matrix, and project commands.
+Read `AGENT_PROJECT.md` before implementation. Confirm the active `vue-svg-graphics` profile, Vue version, Vite build and asset policy, browser targets, SSR policy, SVG usage, rendering mode, ID strategy, geometry source, color-token source, accessibility policy, animation mechanisms, reduced-motion policy, optimization policy, validation matrix, and project commands.
 
 Load references as needed:
 
@@ -23,8 +23,8 @@ Load references as needed:
 
 ## 2. Required Dependencies
 
-- `.codex/rules/vue3_typescript_vite.md`
-- `.codex/rules/vue_svg_graphics.md`
+- `.agents/rules/vue3_typescript_vite.md`
+- `.agents/rules/vue_svg_graphics.md`
 - `vue3-typescript-vite-expert`
 
 The mutual `vue_svg_graphics.md` and `vue-svg-graphics-expert` dependency is intentional: the rule defines mandatory constraints and this skill defines the implementation and review workflow.
@@ -33,10 +33,10 @@ The mutual `vue_svg_graphics.md` and `vue-svg-graphics-expert` dependency is int
 
 Apply additional active materials only when the task touches their area:
 
-- `.codex/rules/css.md` and `css-expert` for shared CSS tokens, SFC styles, cascade, selectors, and runtime custom properties.
-- `.codex/rules/css_animation.md` and `css-animation-expert` for transitions, keyframes, reduced motion, timing tokens, and modern motion features.
-- `.codex/rules/tailwind_css.md` and `tailwind-expert` for Tailwind v4 theme variables, utilities, variants, source detection, and Vue class bindings.
-- `.codex/rules/ui_ux_validation.md` and `ui-ux-review` for visible hierarchy, contrast, responsive behavior, interaction states, and browser evidence.
+- `.agents/rules/css.md` and `css-expert` for shared CSS tokens, SFC styles, cascade, selectors, and runtime custom properties.
+- `.agents/rules/css_animation.md` and `css-animation-expert` for transitions, keyframes, reduced motion, timing tokens, and modern motion features.
+- `.agents/rules/tailwind_css.md` and `tailwind-expert` for Tailwind v4 theme variables, utilities, variants, source detection, and Vue class bindings.
+- `.agents/rules/ui_ux_validation.md` and `ui-ux-review` for visible hierarchy, contrast, responsive behavior, interaction states, and browser evidence.
 - `vitest-vue-testing` for Vue component tests when that testing profile is active.
 - `vue-playwright-e2e-testing` or `playwright-ui-checks-mcp` for browser and visual validation when those profiles are active.
 

@@ -5,9 +5,9 @@ description: "Use for Prettier configuration, formatting commands, ignore rules,
 
 # Prettier Formatting
 
-Use this skill when Prettier is active in `CODEX_PROJECT.md` or when the task directly changes formatting config, formatting scripts, formatter dependencies, formatter plugin setup, class ordering policy, or formatter output.
+Use this skill when Prettier is active in `AGENT_PROJECT.md` or when the task directly changes formatting config, formatting scripts, formatter dependencies, formatter plugin setup, class ordering policy, or formatter output.
 
-Apply `.codex/rules/prettier_formatting.md` together with this skill.
+Apply `.agents/rules/prettier_formatting.md` together with this skill.
 
 Load references when needed:
 
@@ -16,7 +16,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm Prettier is active and identify config path, ignore file, package manager, formatter command, and format-check command.
 3. Inspect `package.json`, lockfile, Prettier config, `.prettierignore`, ESLint config, and active overlays when relevant.
 4. Check whether ESLint is active and conflict-resolution config is present.

@@ -30,7 +30,7 @@ A guideline from the Google Go Style Guide is useful evidence for idiomatic styl
 
 ## Review workflow
 
-1. **Context:** read `CODEX_PROJECT.md`, `go.mod`/`go.work`, relevant packages, tests, generated-code ownership, lint/test commands, Go minimum and CGO/build matrix.
+1. **Context:** read `AGENT_PROJECT.md`, `go.mod`/`go.work`, relevant packages, tests, generated-code ownership, lint/test commands, Go minimum and CGO/build matrix.
 2. **Contracts:** reconstruct public APIs and actual consumers, data ownership, error identities, context propagation, goroutine lifecycle and module boundaries.
 3. **Alternatives:** seek the smallest correct design; compare a concrete type against an interface, value receiver against pointer, channels against mutex, direct code against a generic abstraction.
 4. **Refutation:** try to disprove each potential finding via callers, compatibility tests and real configuration. Distinguish proven defects from hypotheses and preferences.

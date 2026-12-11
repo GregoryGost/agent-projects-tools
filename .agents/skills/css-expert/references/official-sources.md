@@ -53,4 +53,4 @@ Use these sources when CSS syntax, browser support, progressive enhancement, acc
 - Vue Single-File Components: https://vuejs.org/guide/scaling-up/sfc.html
 - Vue SFC CSS Features: https://vuejs.org/api/sfc-css-features.html
 
-Project CSS entry points, browser support policy, CSS build-pipeline behavior, dependency policy, formatter/linter policy, and validation commands come from `CODEX_PROJECT.md` and the target repository.
+Project CSS entry points, browser support policy, CSS build-pipeline behavior, dependency policy, formatter/linter policy, and validation commands come from `AGENT_PROJECT.md` and the target repository.

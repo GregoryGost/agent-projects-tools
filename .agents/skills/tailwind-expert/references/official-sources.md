@@ -14,4 +14,4 @@
 - Vue Template Syntax: https://vuejs.org/guide/essentials/template-syntax.html
 - Vue Class And Style Bindings: https://vuejs.org/guide/essentials/class-and-style.html
 
-Project Tailwind version, stylesheet/config path, source detection policy, stylesheet entry point policy, Vue class binding policy, and validation commands come from `CODEX_PROJECT.md` and the target repository.
+Project Tailwind version, stylesheet/config path, source detection policy, stylesheet entry point policy, Vue class binding policy, and validation commands come from `AGENT_PROJECT.md` and the target repository.

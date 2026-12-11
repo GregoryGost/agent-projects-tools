@@ -18,11 +18,11 @@ Apply additional active skills only when the task touches their area:
 - `python-testing` for pytest, pytest-asyncio, fixtures, mocks/fakes, coverage, and integration-test review.
 - `python-fastapi-expert` when SQLAlchemy code is used by FastAPI routes, dependencies, services, or OpenAPI-facing models.
 - `python-backend-security` when SQL construction, authorization predicates, tenant isolation, secrets, logging, or user-controlled input are involved.
-- The active database-specific skill from `CODEX_PROJECT.md` for drivers, pooling, migrations, locking, isolation, backend-specific SQL, and integration-test setup.
+- The active database-specific skill from `AGENT_PROJECT.md` for drivers, pooling, migrations, locking, isolation, backend-specific SQL, and integration-test setup.
 
-Read the database profile declared in `CODEX_PROJECT.md` for active database, driver, pooling layer, migration tool, runtime write policy, dependency versions, and source of truth before changing persistence behavior.
+Read the database profile declared in `AGENT_PROJECT.md` for active database, driver, pooling layer, migration tool, runtime write policy, dependency versions, and source of truth before changing persistence behavior.
 
-Follow the migration policy declared in `CODEX_PROJECT.md`. Do not introduce or replace migration tooling without explicit user approval.
+Follow the migration policy declared in `AGENT_PROJECT.md`. Do not introduce or replace migration tooling without explicit user approval.
 
 For concrete bad/good examples and a compact review checklist, load `references/patterns-and-review.md` when implementing or reviewing SQLAlchemy models, repositories, session lifecycle, transaction boundaries, query behavior, or DB tests.
 
@@ -115,7 +115,7 @@ Backend-specific guarantees require evidence from the selected engine, version, 
 
 ## Migration Policy Coordination
 
-- Follow the migration policy declared in `CODEX_PROJECT.md`.
+- Follow the migration policy declared in `AGENT_PROJECT.md`.
 - Do not introduce Alembic, raw SQL migrations, migration runners, or replacement tooling unless the user explicitly approves or the repository already standardizes on it.
 - Migration changes must be deterministic, reviewable, and covered by tests appropriate to the active database backend.
 - For database-specific migration syntax, locking, online/offline execution and rollback, use the matching active skill when available. Otherwise verify the actual database version and migration runner against version-matched documentation and authorized isolated tests.

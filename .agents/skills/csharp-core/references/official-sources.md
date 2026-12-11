@@ -20,7 +20,7 @@ For Unity work, use the active Unity profile and matching Unity version document
 
 ## Source precedence
 
-1. `CODEX_PROJECT.md` and repository/runtime evidence.
+1. `AGENT_PROJECT.md` and repository/runtime evidence.
 2. Active framework/engine profile and version-specific official docs.
 3. Microsoft C#/.NET documentation for language/runtime semantics within that boundary.
 4. Curated patterns in this skill.

@@ -5,12 +5,12 @@ description: "Use for Android threat modeling, Keystore and secrets, permissions
 
 # Android Security
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply android_security.md only when independently active. File presence, SDK/library presence or mention in a task is not activation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply android_security.md only when independently active. File presence, SDK/library presence or mention in a task is not activation.
 
 ## Required Dependencies
 
 - android-core
-- .codex/rules/android_core.md
+- .agents/rules/android_core.md
 
 Validate the complete transitive closure before use; each artifact must be independently active.
 

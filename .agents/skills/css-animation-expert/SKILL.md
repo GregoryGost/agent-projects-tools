@@ -5,9 +5,9 @@ description: "Use for CSS transitions, keyframes, modern motion features, reduce
 
 # CSS Animation Expert
 
-Use this skill when `CODEX_PROJECT.md` declares CSS animation/motion active, or when the task directly touches CSS transitions, keyframes, animation timing, motion accessibility, scroll-driven animations, view transitions, entry/exit transitions, or Vue transition CSS.
+Use this skill when `AGENT_PROJECT.md` declares CSS animation/motion active, or when the task directly touches CSS transitions, keyframes, animation timing, motion accessibility, scroll-driven animations, view transitions, entry/exit transitions, or Vue transition CSS.
 
-This skill is an overlay for `css-expert`. Apply `.codex/rules/css.md`, `.codex/rules/css_animation.md`, `css-expert`, and this skill together.
+This skill is an overlay for `css-expert`. Apply `.agents/rules/css.md`, `.agents/rules/css_animation.md`, `css-expert`, and this skill together.
 
 Load references when needed:
 
@@ -16,7 +16,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm CSS browser support policy, CSS build pipeline, animation/motion policy, reduced-motion policy, and validation commands.
 3. Inspect existing animation architecture: transitions, keyframes, custom properties, Vue transition classes, scroll-driven animations, and view transition rules.
 4. Choose the smallest motion mechanism that fits the behavior:

@@ -5,9 +5,9 @@ description: "Use for Pinia store design, state, getters, actions, persistence a
 
 # Pinia Expert
 
-Use this skill only when Pinia is active in `CODEX_PROJECT.md` or the task directly touches Pinia stores.
+Use this skill only when Pinia is active in `AGENT_PROJECT.md` or the task directly touches Pinia stores.
 
-Apply `.codex/rules/pinia.md`, `vue3-typescript-vite-expert`, and `typescript-core` together with this skill.
+Apply `.agents/rules/pinia.md`, `vue3-typescript-vite-expert`, and `typescript-core` together with this skill.
 
 Load references when needed:
 
@@ -16,7 +16,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm Pinia is active or store behavior is directly in scope.
 3. Inspect existing store definitions, plugins, persistence, naming, call sites, and tests.
 4. Identify affected state contracts, getters, actions, setup-store returns, lifecycle assumptions, and side effects.

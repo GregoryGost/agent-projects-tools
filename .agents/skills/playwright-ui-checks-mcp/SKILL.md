@@ -5,15 +5,15 @@ description: "Use for local UI validation through Playwright MCP with navigation
 
 # Playwright UI Checks MCP
 
-Use this skill when `CODEX_PROJECT.md` declares Playwright MCP or browser UI validation active, or when the user explicitly asks for Playwright-based UI checks.
+Use this skill when `AGENT_PROJECT.md` declares Playwright MCP or browser UI validation active, or when the user explicitly asks for Playwright-based UI checks.
 
 This skill is for local UI validation and evidence gathering. It is not a persistent Playwright Test E2E suite.
 
-Apply `.codex/rules/playwright_ui_validation.md` together with this skill.
+Apply `.agents/rules/playwright_ui_validation.md` together with this skill.
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm MCP server name, dev server URL, target routes, wait targets, and artifact path.
 3. Confirm the web app and required backend/MCP services are available, or report what is unavailable.
 4. Navigate only to routes relevant to the changed behavior.

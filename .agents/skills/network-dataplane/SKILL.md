@@ -7,7 +7,7 @@ description: "Use for packet-flow architecture, kernel/userspace forwarding, tun
 
 Own the end-to-end Packet Flow / Packet Processing Pipeline contract of nontrivial data planes. Applicable to host, router, VPN, kernel, userspace or hybrid designs. Do not require a fixed RouterOS/Linux chain order, BGP, TUN, NAT, conntrack, relay, custom network stack or a new architecture document when an adequate contract exists. Do not implement protocol engines or project-specific policy on this skill's authority.
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply network_dataplane.md only when independently active. File presence, library installation or task mention is not activation. Preserve request routing, project ownership and validation gates.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply network_dataplane.md only when independently active. File presence, library installation or task mention is not activation. Preserve request routing, project ownership and validation gates.
 
 ## Required Dependencies
 

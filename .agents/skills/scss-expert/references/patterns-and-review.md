@@ -6,7 +6,7 @@ This reference complements Vue, Prettier, and TypeScript skills. It focuses only
 
 ## Core Principles
 
-- Treat SCSS as an optional standalone styling overlay activated by `CODEX_PROJECT.md`.
+- Treat SCSS as an optional standalone styling overlay activated by `AGENT_PROJECT.md`.
 - Use the Sass module system with `@use` and `@forward` for new shared SCSS.
 - Do not add new Sass `@import` unless the project is intentionally pinned to a legacy Sass implementation that cannot use modules.
 - Prefer existing variables, maps, mixins, functions, and CSS custom properties before adding new design tokens.

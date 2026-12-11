@@ -7,14 +7,14 @@ description: "Use for lwIP TCP/IP stack integration, NO_SYS/tcpip_thread, raw/ne
 
 Own lwIP C integration, port/config, PPP/L2TP and exact stack resource/thread contracts. Not a general kernel routing, IPsec or VPN policy engine.
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply lwip_expert.md only when independently active. File presence, installation or task mention is not activation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply lwip_expert.md only when independently active. File presence, installation or task mention is not activation.
 
 ## Required Dependencies
 
 - network-core
-- .codex/rules/network_core.md
+- .agents/rules/network_core.md
 - c-core
-- .codex/rules/c_core.md
+- .agents/rules/c_core.md
 
 Validate the complete transitive closure before use; each artifact must be independently active.
 

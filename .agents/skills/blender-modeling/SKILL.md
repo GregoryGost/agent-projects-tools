@@ -15,8 +15,8 @@ Required skills:
 
 Required rules:
 
-- `.codex/rules/blender_core.md`;
-- `.codex/rules/blender_modeling.md`.
+- `.agents/rules/blender_core.md`;
+- `.agents/rules/blender_modeling.md`.
 
 The mutual `blender_modeling.md ↔ blender-modeling` pair is intentional.
 

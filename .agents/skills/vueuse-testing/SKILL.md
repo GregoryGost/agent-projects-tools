@@ -7,7 +7,7 @@ description: "Use for testing VueUse composables with lifecycle checks, browser/
 
 Use this skill when testing VueUse-based composables or integrations.
 
-Apply `.codex/rules/vueuse_testing.md`, `vitest-vue-testing`, and `vueuse-expert` together with this skill.
+Apply `.agents/rules/vueuse_testing.md`, `vitest-vue-testing`, and `vueuse-expert` together with this skill.
 
 Load references when needed:
 
@@ -17,7 +17,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm VueUse and Vue testing are active.
 3. Inspect VueUse utility usage, utility version support, browser assumptions, test environment, and existing helpers.
 4. Compare tested behavior with `vueuse-expert/references/patterns-and-review.md`.

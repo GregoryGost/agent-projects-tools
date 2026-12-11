@@ -7,7 +7,7 @@ description: "Use for Vue 3 frontend work with TypeScript and Vite, including SF
 
 Use this skill for Vue 3 frontend implementation, review, refactoring, and diagnosis in projects that declare the `vue3-typescript-vite` profile.
 
-Apply `.codex/rules/vue3_typescript_vite.md`, `typescript-core`, and `CODEX_PROJECT.md` together with this skill.
+Apply `.agents/rules/vue3_typescript_vite.md`, `typescript-core`, and `AGENT_PROJECT.md` together with this skill.
 
 Load references when needed:
 
@@ -23,7 +23,7 @@ Router, Pinia, VueUse, Tailwind, SCSS, testing, and UI validation are separate o
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm the active Vue profile, package manager, validation commands, active overlays, and natural-language policy.
 3. Inspect relevant files before editing: component, composable, `vite.config.*`, `tsconfig*`, and `package.json` as needed.
 4. Identify the intended behavior and the smallest component/composable boundary for the change.

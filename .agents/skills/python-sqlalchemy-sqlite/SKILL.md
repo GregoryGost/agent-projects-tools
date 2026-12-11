@@ -13,7 +13,7 @@ Do not use this skill for generic FastAPI routing unless database behavior, tran
 
 Align with `python-fastapi-expert`: keep SQL and ORM query details in repositories; services coordinate business rules, transaction boundaries, and post-commit side effects.
 
-Follow the database, migration, and runtime write policy declared in `CODEX_PROJECT.md`. Confirm the active SQLite driver, pooling library, raw SQL migration policy, single-writer queue policy, and dependency source of truth before changing persistence behavior.
+Follow the database, migration, and runtime write policy declared in `AGENT_PROJECT.md`. Confirm the active SQLite driver, pooling library, raw SQL migration policy, single-writer queue policy, and dependency source of truth before changing persistence behavior.
 
 For concrete bad/good examples and a compact review checklist, read `references/patterns-and-review.md` when implementing or reviewing SQLite engines, repositories, migrations, single-writer queues, transaction boundaries, or tests.
 
@@ -41,9 +41,9 @@ For concrete bad/good examples and a compact review checklist, read `references/
 
 ## 4. Single Writer Queue Pattern
 
-When `CODEX_PROJECT.md` declares the SQLite single-writer queue pattern, one background writer task is the only normal runtime write path for SQLite. Producers enqueue explicit write commands or events into a bounded `asyncio.Queue`, and one writer loop flushes them to SQLite by batch size or timeout.
+When `AGENT_PROJECT.md` declares the SQLite single-writer queue pattern, one background writer task is the only normal runtime write path for SQLite. Producers enqueue explicit write commands or events into a bounded `asyncio.Queue`, and one writer loop flushes them to SQLite by batch size or timeout.
 
-- Treat the single writer queue as the mandatory runtime write architecture only when `CODEX_PROJECT.md` declares that SQLite runtime writes use this pattern; otherwise follow the project-specific persistence policy declared there.
+- Treat the single writer queue as the mandatory runtime write architecture only when `AGENT_PROJECT.md` declares that SQLite runtime writes use this pattern; otherwise follow the project-specific persistence policy declared there.
 - Normal application code must not write to SQLite directly from routers, request dependencies, ordinary services, read repositories, or arbitrary background tasks.
 - Runtime mutations must be represented as explicit write commands/events and enqueued into the writer queue.
 - The writer loop is the only normal runtime owner of the write session factory.
@@ -95,7 +95,7 @@ When `CODEX_PROJECT.md` declares the SQLite single-writer queue pattern, one bac
 
 ## 7. Raw SQL Migrations
 
-- Use the migration tool declared in `CODEX_PROJECT.md`. When the active project declares raw SQL migrations, use the project migration runner and do not introduce or replace migration tooling without explicit user approval.
+- Use the migration tool declared in `AGENT_PROJECT.md`. When the active project declares raw SQL migrations, use the project migration runner and do not introduce or replace migration tooling without explicit user approval.
 - Keep migration scripts ordered, deterministic, idempotency-aware, and manually reviewed. Do not edit already-applied migration files without an explicit checksum/history decision.
 - Migration functions receive the caller-owned connection declared by the project migration runner. They must not call `commit()`, `rollback()`, or `close()` unless that runner explicitly requires it.
 - Use `sqlalchemy.text()` with bound parameters for raw SQL that includes values.
@@ -124,7 +124,7 @@ When `CODEX_PROJECT.md` declares the SQLite single-writer queue pattern, one bac
 - SQLite does not implement server-side SQL stored procedures. Compare bounded SQL statements, constraints, application-owned units of work, triggers and application-registered functions according to actual needs; their semantics differ, so assess the guarantees each can provide. A Saga alone is insufficient evidence that procedure-like infrastructure is needed.
 - If the approved architecture uses Saga across independent transactional boundaries, each SQLite participant handles only its own committed local step and authorized local compensation. Verify replay/idempotency and event-publication coupling (such as a project-approved outbox when necessary); a process-local writer queue or SQLite transaction cannot guarantee distributed rollback or exactly-once delivery.
 - Perform cache invalidation only after a successful commit. If the transaction rolls back, cache state must remain unchanged.
-- Reference the active cache policy declared by `CODEX_PROJECT.md`; use the active cache and FastAPI skills for cache keys, TTLs, tags, and invalidation. Do not duplicate or fork those rules here.
+- Reference the active cache policy declared by `AGENT_PROJECT.md`; use the active cache and FastAPI skills for cache keys, TTLs, tags, and invalidation. Do not duplicate or fork those rules here.
 
 ## 10. Testing Requirements
 
@@ -144,14 +144,14 @@ When reviewing SQLAlchemy + SQLite code:
 
 - Load `references/patterns-and-review.md` for concrete anti-patterns and the final review checklist.
 - Apply `python-core`, `python-testing`, and `python-sqlalchemy-core` together with this skill.
-- Inspect models, repositories, session/engine setup, raw SQL migrations, settings, tests, existing DB conventions, and the runtime write policy declared in `CODEX_PROJECT.md`. Inspect writer queue code only when that policy enables the single-writer queue pattern or the task directly touches it.
+- Inspect models, repositories, session/engine setup, raw SQL migrations, settings, tests, existing DB conventions, and the runtime write policy declared in `AGENT_PROJECT.md`. Inspect writer queue code only when that policy enables the single-writer queue pattern or the task directly touches it.
 - Verify that SQL/ORM details stay inside repositories and do not leak into routers or unrelated services.
 - Verify that repositories flush and translate expected SQLAlchemy/SQLite exceptions to typed repository/domain errors.
 - Verify that services, writer loops, routers, and API layers do not catch SQLAlchemy or SQLite driver exceptions.
 - Verify that sessions are scoped to one unit of work, request, task, or writer batch and are not shared across concurrent tasks.
 - Verify that transaction boundaries are explicit and write transactions are short.
-- Verify that the implementation follows the runtime write policy declared in `CODEX_PROJECT.md`. Direct sessions, unit-of-work writes, and single-writer queues are separate supported policies; do not require queue architecture when another policy is active.
-- When `CODEX_PROJECT.md` declares `Runtime write policy: single writer queue`, also verify that:
+- Verify that the implementation follows the runtime write policy declared in `AGENT_PROJECT.md`. Direct sessions, unit-of-work writes, and single-writer queues are separate supported policies; do not require queue architecture when another policy is active.
+- When `AGENT_PROJECT.md` declares `Runtime write policy: single writer queue`, also verify that:
   - all normal runtime SQLite mutations go through the single writer queue;
   - routers, request dependencies, ordinary services, read repositories, and arbitrary background tasks do not open write sessions or call mutating repositories directly;
   - direct write access exists only for startup migrations, maintenance scripts, test setup, or explicitly documented emergency/admin paths;

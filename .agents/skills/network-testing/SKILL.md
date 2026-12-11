@@ -7,12 +7,12 @@ description: "Use for isolated network integration tests, namespaces/veth, netem
 
 Own network test design, isolated environments, evidence and resource cleanup. Language-specific testing, protocol engines and platform device policy belong to independently active specialists. No requirement for Linux, root, a VPN or all protocols.
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply network_testing.md only when independently active. File presence, installation or task mention is not activation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply network_testing.md only when independently active. File presence, installation or task mention is not activation.
 
 ## Required Dependencies
 
 - network-core
-- .codex/rules/network_core.md
+- .agents/rules/network_core.md
 
 Validate the complete transitive closure before use; each artifact must be independently active.
 

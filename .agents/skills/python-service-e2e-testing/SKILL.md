@@ -7,7 +7,7 @@ description: "Use for E2E testing of non-browser Python APIs, CLIs, workers, que
 
 Use this skill for Python projects that do not expose a browser UI: APIs, CLIs, workers, queue consumers, scheduled jobs, filesystem flows, database-backed flows, or mixed services.
 
-Apply `CODEX_PROJECT.md`, `.codex/rules/python_service_e2e_testing.md`, `python-core`, and `python-testing` together with this skill.
+Apply `AGENT_PROJECT.md`, `.agents/rules/python_service_e2e_testing.md`, `python-core`, and `python-testing` together with this skill.
 
 Add active specialist skills only when the target project declares or touches those areas, such as `python-fastapi-expert`, `python-cashews-cache`, `python-nats-kv-cache`, database-specific skills, HTTP-client skills, or external-system skills.
 
@@ -18,7 +18,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm that the target is a non-browser Python project.
 3. Identify the public E2E boundary: HTTP API, CLI command, worker, queue consumer, scheduled job, filesystem flow, database-backed flow, or mixed service.
 4. Inspect `pyproject.toml`, lock files, pytest config, service entrypoint, composition root, config loader, migrations, seeds, env loading, CI, and existing E2E tests.
@@ -33,7 +33,7 @@ Load references when needed:
 - Use pytest as the runner/orchestrator unless the project already requires something else.
 - Use subprocess boundaries for CLI tests.
 - Use real HTTP against a running service for black-box API tests when the project declares an HTTP service boundary.
-- Use an in-process app boundary only when `CODEX_PROJECT.md` or existing tests explicitly accept it for Python service E2E.
+- Use an in-process app boundary only when `AGENT_PROJECT.md` or existing tests explicitly accept it for Python service E2E.
 - Use real message/job publication and public side effects for workers and queue consumers.
 - Use isolated temp directories for filesystem flows.
 - Use Testcontainers or project-declared Docker Compose for real disposable dependencies when allowed.

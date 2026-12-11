@@ -44,4 +44,4 @@ Use these sources when CSS animation syntax, browser support, motion accessibili
 - Vue TransitionGroup: https://vuejs.org/guide/built-ins/transition-group.html
 - Vue SFC CSS Features: https://vuejs.org/api/sfc-css-features.html
 
-Project browser support policy, CSS build-pipeline behavior, animation/motion policy, dependency policy, formatter/linter policy, and validation commands come from `CODEX_PROJECT.md` and the target repository.
+Project browser support policy, CSS build-pipeline behavior, animation/motion policy, dependency policy, formatter/linter policy, and validation commands come from `AGENT_PROJECT.md` and the target repository.

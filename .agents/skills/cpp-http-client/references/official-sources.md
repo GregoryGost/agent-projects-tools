@@ -2,7 +2,7 @@
 
 ## Precedence
 
-1. `CODEX_PROJECT.md`, chosen transport's actual version/build features, target API documentation and client code/tests.
+1. `AGENT_PROJECT.md`, chosen transport's actual version/build features, target API documentation and client code/tests.
 2. Standards for HTTP, SSE and TLS semantics.
 3. Versioned official documentation for the selected library.
 4. Examples and community snippets only as leads; never assume options exist across library versions.

@@ -11,5 +11,5 @@
 - Network client/redirects: https://pkg.go.dev/net/http
 - Cryptographic randomness: https://pkg.go.dev/crypto/rand
 
-Check the actual Go/module/tool versions and the target's fixed `CODEX_PROJECT.md` scope before applying generic recommendations.
+Check the actual Go/module/tool versions and the target's fixed `AGENT_PROJECT.md` scope before applying generic recommendations.
 

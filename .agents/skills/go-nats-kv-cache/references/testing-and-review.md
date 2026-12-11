@@ -4,7 +4,7 @@
 
 - Unit tests: use a narrow fake `jetstream.KeyValue` only for request logic, key construction, serialization and error classification. Do not call a fake proof of server TTL, CAS, watch or consistency behavior.
 - Integration tests: use the project-approved disposable local/isolated nats-server with JetStream enabled and a **test-managed unique bucket**, not a production account, shared bucket or arbitrary development server.
-- Use the exact server/client version matrix from `CODEX_PROJECT.md`; feature-gate `KeyTTL` and watcher options rather than assuming newest behavior.
+- Use the exact server/client version matrix from `AGENT_PROJECT.md`; feature-gate `KeyTTL` and watcher options rather than assuming newest behavior.
 - Do not install/start NATS, run migrations or mutate existing remote buckets from a documentation-only task or a read-only review.
 
 ## Essential tests (only for affected features)

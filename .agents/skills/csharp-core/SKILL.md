@@ -7,13 +7,13 @@ description: "Use for framework-neutral C# implementation, language/version comp
 
 Use this skill for C# implementation, refactoring, API/contract changes, async and concurrency review, collection choices, resource ownership, exception handling, and framework-specific work that depends on C# correctness.
 
-Apply `CODEX_PROJECT.md` and `.codex/rules/csharp_core.md` together with this skill.
+Apply `AGENT_PROJECT.md` and `.agents/rules/csharp_core.md` together with this skill.
 
 ## Required Dependencies
 
 Required rules:
 
-- `.codex/rules/csharp_core.md`.
+- `.agents/rules/csharp_core.md`.
 
 The mutual `csharp_core.md ↔ csharp-core` pair is intentional; both artifacts must be active independently through the project profile.
 
@@ -25,7 +25,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md` when present.
+1. Read `AGENT_PROJECT.md` when present.
 2. Establish the effective C# language version and runtime/API surface from project evidence.
 3. Inspect build/project metadata, nullable configuration, analyzer settings, source layout, public contracts, and project validation commands.
 4. When a framework or engine is active, load its overlay before selecting syntax or runtime behavior.

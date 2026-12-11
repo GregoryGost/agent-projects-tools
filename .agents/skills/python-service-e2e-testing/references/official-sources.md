@@ -40,4 +40,4 @@ Use these sources for non-browser Python service E2E testing.
 - Docker Compose: https://docs.docker.com/compose/
 - Docker Compose file reference: https://docs.docker.com/reference/compose-file/
 
-Project runtime, entrypoints, E2E command, dependency policy, migrations, seed data, container policy, environment policy, and artifact policy come from `CODEX_PROJECT.md` and the target repository.
+Project runtime, entrypoints, E2E command, dependency policy, migrations, seed data, container policy, environment policy, and artifact policy come from `AGENT_PROJECT.md` and the target repository.

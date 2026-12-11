@@ -2,7 +2,7 @@
 
 ## Source of truth: select once, apply consistently
 
-The target project owns **one** Go Application Context And Data Disclosure Policy in `CODEX_PROJECT.md`. `go-security` and `go-observability` refer to that policy; neither may independently invent a contradictory default. Record application role/exposure, log ownership and recipients, category-level value treatment, retention and explicit consent for any export when selecting the profiles. On subsequent tasks read and apply this policy instead of reassessing the entire threat model.
+The target project owns **one** Go Application Context And Data Disclosure Policy in `AGENT_PROJECT.md`. `go-security` and `go-observability` refer to that policy; neither may independently invent a contradictory default. Record application role/exposure, log ownership and recipients, category-level value treatment, retention and explicit consent for any export when selecting the profiles. On subsequent tasks read and apply this policy instead of reassessing the entire threat model.
 
 | Mode | Application-owned logger behavior |
 | --- | --- |

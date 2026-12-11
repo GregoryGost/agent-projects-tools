@@ -8,7 +8,7 @@ description: "Use for kotlinx.coroutines Flow, StateFlow, SharedFlow, state mode
 ## Required Dependencies
 
 - kotlin-coroutines
-- .codex/rules/kotlin_coroutines.md
+- .agents/rules/kotlin_coroutines.md
 
 The transitive Kotlin core rule/skill pair must also be active. Apply kotlin_flow.md only when independently active.
 

@@ -5,11 +5,11 @@ description: "Use for Tailwind CSS utilities, variants, themes, source detection
 
 # Tailwind Expert
 
-Use this skill when Tailwind CSS is active in `CODEX_PROJECT.md` or when the task directly touches Tailwind utilities, configuration, theme variables, source detection, or class usage.
+Use this skill when Tailwind CSS is active in `AGENT_PROJECT.md` or when the task directly touches Tailwind utilities, configuration, theme variables, source detection, or class usage.
 
 This skill is standalone by default. Tailwind and SCSS may coexist, but their stylesheet integration must follow the declared Tailwind version and the project's actual build pipeline.
 
-Apply `.codex/rules/tailwind_css.md` together with this skill.
+Apply `.agents/rules/tailwind_css.md` together with this skill.
 
 Load references when needed:
 
@@ -18,7 +18,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm Tailwind version, stylesheet/config path, build integration, source detection policy, and validation commands.
 3. If SCSS is active, inspect both Tailwind and SCSS entry points and the build steps that process them. Do not assume that Tailwind is imported through SCSS.
 4. Inspect existing class usage, theme variables, CSS variables, responsive variants, state variants, and utility patterns.

@@ -3,7 +3,7 @@
 ## Precedence
 
 1. Effective scoped repository .clang-format, .editorconfig and established formatting commands.
-2. Approved CODEX_PROJECT.md naming/style configuration.
+2. Approved AGENT_PROJECT.md naming/style configuration.
 3. Consistent nearby source conventions.
 4. Portable guidance only where the project is unconfigured.
 

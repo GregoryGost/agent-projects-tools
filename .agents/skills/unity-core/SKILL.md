@@ -17,14 +17,14 @@ Required skills:
 
 Required rules:
 
-- `.codex/rules/csharp_core.md`;
-- `.codex/rules/unity_core.md`.
+- `.agents/rules/csharp_core.md`;
+- `.agents/rules/unity_core.md`.
 
 The mutual `unity_core.md ↔ unity-core` pair is intentional; both artifacts must be active independently through the project profile.
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Read `ProjectSettings/ProjectVersion.txt` and confirm `6000.3.x`.
 3. Inspect relevant package versions, Player/runtime settings, target platforms/backends, Enter Play Mode settings, assemblies, source, and tests.
 4. Identify Unity-managed contracts: serialized fields, object references, callbacks, events, scenes/assets, async/thread boundaries, and runtime ownership.

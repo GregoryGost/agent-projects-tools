@@ -10,7 +10,7 @@ Independent Qt 6 UI overlay; do not activate for Qt Core or Qt Widgets projects 
 ## Required Dependencies
 
 - qt-core
-- .codex/rules/qt_core.md
+- .agents/rules/qt_core.md
 
 Use qt_quick_qml.md only if independently active. Qt Testing is optional coordination for QML tests, not an implicit requirement.
 

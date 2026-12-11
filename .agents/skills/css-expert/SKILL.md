@@ -5,11 +5,11 @@ description: "Use for CSS architecture, browser compatibility, responsive stylin
 
 # CSS Expert
 
-Use this skill when plain CSS is active in `CODEX_PROJECT.md` or when the task directly touches CSS files, CSS Modules, global styles, component styles, or Vue SFC style blocks.
+Use this skill when plain CSS is active in `AGENT_PROJECT.md` or when the task directly touches CSS files, CSS Modules, global styles, component styles, or Vue SFC style blocks.
 
 This skill is standalone and does not require another styling overlay to be present.
 
-Apply `.codex/rules/css.md` together with this skill.
+Apply `.agents/rules/css.md` together with this skill.
 
 Load references when needed:
 
@@ -19,7 +19,7 @@ Load references when needed:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md`.
+1. Read `AGENT_PROJECT.md`.
 2. Confirm CSS entry points, browser support policy, CSS build pipeline, PostCSS/autoprefixer policy, CSS Modules policy, formatter/linter policy, and validation commands.
 3. Inspect existing CSS structure before editing: tokens, base/reset, layout, components, utilities, overrides, CSS Modules, and Vue SFC style blocks when present.
 4. Identify the smallest styling layer that solves the task: token, base rule, layout rule, component rule, state rule, utility rule, or local SFC style.

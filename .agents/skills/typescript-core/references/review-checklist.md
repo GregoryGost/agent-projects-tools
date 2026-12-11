@@ -4,7 +4,7 @@ Load this file when changing or reviewing TypeScript code.
 
 ## Project Context
 
-- [ ] `CODEX_PROJECT.md` was read.
+- [ ] `AGENT_PROJECT.md` was read.
 - [ ] Active TypeScript profile is known.
 - [ ] Runtime, module format, and `tsconfig*` assumptions were checked when relevant.
 - [ ] Validation commands came from the project profile, not from guesswork.

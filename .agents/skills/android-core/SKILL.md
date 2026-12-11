@@ -5,12 +5,12 @@ description: "Use for Android SDK and app components, lifecycle, architecture, V
 
 # Android Core
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply android_core.md only when independently active. File presence, SDK/library presence or mention in a task is not activation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply android_core.md only when independently active. File presence, SDK/library presence or mention in a task is not activation.
 
 ## Required Dependencies
 
 - kotlin-core
-- .codex/rules/kotlin_core.md
+- .agents/rules/kotlin_core.md
 
 Validate the complete transitive closure before use; each artifact must be independently active.
 

@@ -7,12 +7,12 @@ description: "Use for DNS message and resolver semantics, miekg/dns, UDP/TCP, Do
 
 Own DNS protocol/resolver and DNS policy correctness, independent of language or platform. miekg/dns is an optional Go implementation path, not a required dependency. Not a generic forwarding or TLS implementation.
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply network_dns.md only when independently active. File presence, installation or task mention is not activation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply network_dns.md only when independently active. File presence, installation or task mention is not activation.
 
 ## Required Dependencies
 
 - network-core
-- .codex/rules/network_core.md
+- .agents/rules/network_core.md
 
 Validate the complete transitive closure before use; each artifact must be independently active.
 

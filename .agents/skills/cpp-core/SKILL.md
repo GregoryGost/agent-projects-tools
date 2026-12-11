@@ -9,7 +9,7 @@ Language-level guidance for standalone C++ libraries, applications and native pl
 
 ## Activation
 
-- Inspect CODEX_PROJECT.md and the relevant CMake/build/CI source; follow AGENTS.md and material_dependencies.md for activation and required rules.
+- Inspect AGENT_PROJECT.md and the relevant CMake/build/CI source; follow AGENTS.md and material_dependencies.md for activation and required rules.
 - Use cpp_core.md only when independently active. This skill alone does not activate rules or optional overlays.
 - Preserve the user's authorized scope; never install tools, change editor settings, run debugger attachments, migrate build systems or add diagnostic suppression solely on advice here.
 

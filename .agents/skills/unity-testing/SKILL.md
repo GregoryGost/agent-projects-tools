@@ -15,8 +15,8 @@ Required skills:
 
 Required rules:
 
-- `.codex/rules/unity_core.md`;
-- `.codex/rules/unity_testing.md`.
+- `.agents/rules/unity_core.md`;
+- `.agents/rules/unity_testing.md`.
 
 The mutual `unity_testing.md ↔ unity-testing` pair is intentional.
 

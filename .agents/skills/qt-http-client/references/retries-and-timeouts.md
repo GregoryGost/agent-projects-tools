@@ -1,6 +1,6 @@
 # Qt HTTP retries — QTimer scheduling without event-loop blocking
 
-Only apply retries when `CODEX_PROJECT.md` and the individual upstream operation explicitly select them. A normal HTTP retry and SSE subscription reconnect are different lifecycles.
+Only apply retries when `AGENT_PROJECT.md` and the individual upstream operation explicitly select them. A normal HTTP retry and SSE subscription reconnect are different lifecycles.
 
 ## Workflow
 

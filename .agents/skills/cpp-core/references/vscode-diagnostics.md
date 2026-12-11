@@ -1,11 +1,11 @@
 # VS Code C++ diagnostics — using the already selected integration
 
-This is an **operational** reference for prepared projects, not a first-time discovery or installation procedure. The universal environment-discovery process belongs ONLY in this repository's README and runs during preinitialization. CODEX_PROJECT.md supplies the confirmed active C++ diagnostic provider, executable/connection mode, build context, analyzer configuration, severities, workspace and validation commands.
+This is an **operational** reference for prepared projects, not a first-time discovery or installation procedure. The universal environment-discovery process belongs ONLY in this repository's README and runs during preinitialization. AGENT_PROJECT.md supplies the confirmed active C++ diagnostic provider, executable/connection mode, build context, analyzer configuration, severities, workspace and validation commands.
 
 ## Distinct diagnostic sources
 
 - Microsoft C/C++ (cpptools) IntelliSense diagnostics are IDE/LSP-client state; they are not identical to clangd and are not automatically exposed as a terminal command.
-- VS Code clangd extension uses LLVM clangd, with its own version, settings and compilation context. When an accessible LSP connection is approved and verified, prefer its semantic references and published diagnostics; do not assume Codex has the VS Code LSP socket or Problems API.
+- VS Code clangd extension uses LLVM clangd, with its own version, settings and compilation context. When an accessible LSP connection is approved and verified, prefer its semantic references and published diagnostics; do not assume the active agent client has the VS Code LSP socket or Problems API.
 - Headless clangd --check against a saved C++ translation unit can provide a useful fallback when the project config permits it, but cannot prove equality with open editor buffers, workspace diagnostics or other providers.
 - clang-tidy and compiler warnings are separate inputs. clangd may run selected clang-tidy checks; it does not guarantee the complete project .clang-tidy set, nor replace an explicit project gate.
 - Qt Clazy is a separate optional analyzer; not an inherent part of cpptools/clangd.

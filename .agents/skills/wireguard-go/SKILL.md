@@ -7,14 +7,14 @@ description: "Use for wireguard-go device/peer lifecycle, TUN, conn.Bind, UDP tr
 
 Own integration of the upstream Go WireGuard implementation and its adapters. Not a new crypto design, operating-system routing manager, TCP transport or generic VPN policy engine.
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply wireguard_go.md only when independently active. File presence, installation or task mention is not activation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply wireguard_go.md only when independently active. File presence, installation or task mention is not activation.
 
 ## Required Dependencies
 
 - network-core
-- .codex/rules/network_core.md
+- .agents/rules/network_core.md
 - go-core
-- .codex/rules/go_core.md
+- .agents/rules/go_core.md
 
 Validate the complete transitive closure before use; each artifact must be independently active.
 

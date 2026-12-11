@@ -8,7 +8,7 @@ description: "Use for Qt 6 Widgets GUI engineering, QAbstractItemModel/view cont
 ## Required Dependencies
 
 - qt-core
-- .codex/rules/qt_core.md
+- .agents/rules/qt_core.md
 
 Use qt_widgets.md only when independently active. Widgets does not activate Qt Quick/QML by implication.
 

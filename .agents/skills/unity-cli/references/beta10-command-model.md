@@ -12,7 +12,7 @@ unity commands --format json
 
 Use it for commands, subcommands, arguments, and options instead of scraping `--help`.
 
-`unity skill show` is available in this line and can expose vendor skill material without installing it into the repository. Treat that material as supplemental; it does not override `CODEX_PROJECT.md` or repository rules.
+`unity skill show` is available in this line and can expose vendor skill material without installing it into the repository. Treat that material as supplemental; it does not override `AGENT_PROJECT.md` or repository rules.
 
 ## Editor/Pipeline commands
 

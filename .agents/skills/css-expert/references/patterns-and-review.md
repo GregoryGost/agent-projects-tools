@@ -6,7 +6,7 @@ This file contains good and bad CSS patterns with code examples for architecture
 
 ## Core Principles
 
-- Treat CSS as a standalone styling layer activated by `CODEX_PROJECT.md`.
+- Treat CSS as a standalone styling layer activated by `AGENT_PROJECT.md`.
 - Keep stylesheet ownership explicit: tokens, base, layout, components, utilities, and overrides.
 - Use CSS custom properties for runtime theme values and shared design tokens.
 - Keep selectors low-specificity and predictable.

@@ -11,10 +11,10 @@ Own Go/C boundary correctness and review, not general Go or ISO C engineering. A
 
 - go-core
 - c-core
-- .codex/rules/go_core.md
-- .codex/rules/c_core.md
+- .agents/rules/go_core.md
+- .agents/rules/c_core.md
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/config. Use go_cgo.md only when independently active. Validate full material dependency closure before use; file presence does not activate materials.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/config. Use go_cgo.md only when independently active. Validate full material dependency closure before use; file presence does not activate materials.
 
 ## Required workflow
 

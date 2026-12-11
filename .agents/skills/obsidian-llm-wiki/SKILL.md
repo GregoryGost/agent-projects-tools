@@ -5,9 +5,9 @@ description: "Use for Obsidian LLM Wiki queries, explicit ingest, synthesis, wik
 
 # Obsidian LLM Wiki
 
-Use this skill only when `CODEX_PROJECT.md` declares the `obsidian-llm-wiki` profile active, or when the task directly queries, ingests, creates, changes, or reviews LLM Wiki content.
+Use this skill only when `AGENT_PROJECT.md` declares the `obsidian-llm-wiki` profile active, or when the task directly queries, ingests, creates, changes, or reviews LLM Wiki content.
 
-Apply `.codex/rules/obsidian_llm_wiki.md` and `obsidian-mcp-core` together with this skill.
+Apply `.agents/rules/obsidian_llm_wiki.md` and `obsidian-mcp-core` together with this skill.
 
 The `obsidian-mcp-core` profile and skill are required. This overlay does not authorize taskbook changes.
 
@@ -44,9 +44,9 @@ It does not own:
 
 ## Workflow
 
-1. Read `CODEX_PROJECT.md` and confirm `obsidian-llm-wiki` is active or wiki content is directly in scope.
+1. Read `AGENT_PROJECT.md` and confirm `obsidian-llm-wiki` is active or wiki content is directly in scope.
 2. Apply `obsidian-mcp-core` for all vault access and edits.
-3. Apply `.codex/rules/obsidian_llm_wiki.md` and `references/wiki-workflow.md` for Query/Ingest structure and source policy.
+3. Apply `.agents/rules/obsidian_llm_wiki.md` and `references/wiki-workflow.md` for Query/Ingest structure and source policy.
 4. Load `references/wiki-lifecycle.md` only when its lifecycle concerns are directly requested or already part of the project policy.
 5. Use the project logical root and declared wiki paths.
 6. Re-read and verify every changed wiki note through MCP.

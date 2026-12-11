@@ -5,7 +5,7 @@ description: "Use for Android Gradle Plugin, Gradle Kotlin DSL, built-in Kotlin,
 
 # Android Gradle
 
-Read AGENTS.md, CODEX_PROJECT.md and actual relevant source/configuration. Apply android_gradle.md only when independently active. File presence, SDK/library presence or mention in a task is not activation.
+Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply android_gradle.md only when independently active. File presence, SDK/library presence or mention in a task is not activation.
 
 This skill has no required material dependencies.
 

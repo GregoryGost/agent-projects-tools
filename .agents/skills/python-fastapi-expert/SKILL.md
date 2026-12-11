@@ -5,9 +5,9 @@ description: "Use for FastAPI routers, dependencies, schemas, OpenAPI contracts,
 
 # Python FastAPI Expert
 
-Use this skill when `CODEX_PROJECT.md` declares FastAPI active, or when a task changes FastAPI routers, dependencies, request/response models, OpenAPI metadata, lifespan, middleware, background work, or FastAPI tests.
+Use this skill when `AGENT_PROJECT.md` declares FastAPI active, or when a task changes FastAPI routers, dependencies, request/response models, OpenAPI metadata, lifespan, middleware, background work, or FastAPI tests.
 
-Apply `CODEX_PROJECT.md`, `python-core`, `.codex/rules/python_fastapi.md`, and this skill together.
+Apply `AGENT_PROJECT.md`, `python-core`, `.agents/rules/python_fastapi.md`, and this skill together.
 
 Before using this skill to modify code, inspect relevant Python source files, tests, settings, and project documentation. Do not act from assumptions about the codebase.
 
@@ -102,7 +102,7 @@ For concrete examples, review checklist, and anti-patterns, load `references/ope
 
 ## Review Checklist
 
-- [ ] FastAPI is active in `CODEX_PROJECT.md` or directly touched by the task.
+- [ ] FastAPI is active in `AGENT_PROJECT.md` or directly touched by the task.
 - [ ] Routers stay thin and delegate business behavior.
 - [ ] Dependencies are explicit and follow project conventions.
 - [ ] Request/response models are separated from persistence models and internal DTOs.

@@ -7,9 +7,9 @@ description: "Use for mandatory human-readable documentation of all authored fun
 
 ## Required Dependencies
 
-- `.codex/rules/code_comment_quality.md`
+- `.agents/rules/code_comment_quality.md`
 
-This is an intentional **mutual rule ↔ skill dependency**: the rule requires this skill, and the skill requires the rule. Both must be independently active through the target project's `CODEX_PROJECT.md`, with `material_dependencies.md` validation. Presence of this package or a comment-related request does not activate the pair.
+This is an intentional **mutual rule ↔ skill dependency**: the rule requires this skill, and the skill requires the rule. Both must be independently active through the target project's `AGENT_PROJECT.md`, with `material_dependencies.md` validation. Presence of this package or a comment-related request does not activate the pair.
 
 ## Purpose and boundaries
 

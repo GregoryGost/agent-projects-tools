@@ -8,7 +8,7 @@ description: "Use for kotlinx.coroutines, structured concurrency, Job and scope 
 ## Required Dependencies
 
 - kotlin-core
-- .codex/rules/kotlin_core.md
+- .agents/rules/kotlin_core.md
 
 Apply kotlin_coroutines.md only when independently active. Validate the complete material closure; kotlinx.coroutines is a separate runtime/library requirement, not an activation signal.
 

@@ -15,9 +15,9 @@ None.
 ## Authority and applicability
 
 - Follow repository bootstrap and request routing. In target projects use this skill only when
-  explicitly listed in `CODEX_PROJECT.md` under `Active Skills` and relevant to the task.
+  explicitly listed in `AGENT_PROJECT.md` under `Active Skills` and relevant to the task.
   A frontend stack, an Apple device, metadata, or a task mentioning HIG is not an activation signal.
-- Read `CODEX_PROJECT.md` and applicable approved product/design documents before making decisions.
+- Read `AGENT_PROJECT.md` and applicable approved product/design documents before making decisions.
   Preserve the current request, approved design system, product behavior, component library, and
   existing design tokens. HIG is a design reference, not a replacement for that contract.
   If applicable accessibility requirements conflict with the approved design, report the conflict

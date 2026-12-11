@@ -8,7 +8,7 @@ description: "Use for C++ unit/integration tests, CTest, existing test framework
 ## Required Dependencies
 
 - cpp-core
-- .codex/rules/cpp_core.md
+- .agents/rules/cpp_core.md
 
 Use cpp_testing.md only when independently active; tests and program launches must be permitted by the current request and safe target policy.
 

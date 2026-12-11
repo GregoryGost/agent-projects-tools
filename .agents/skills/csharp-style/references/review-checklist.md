@@ -3,7 +3,7 @@
 ## Configuration
 
 - [ ] Applicable `.editorconfig` hierarchy was identified.
-- [ ] `CODEX_PROJECT.md` style policy was checked.
+- [ ] `AGENT_PROJECT.md` style policy was checked.
 - [ ] Existing source convention was inspected where configuration is silent.
 - [ ] Portable defaults were not substituted for explicit project rules.
 

@@ -5,17 +5,17 @@ description: "Use for single-process Go caching with Otter v2: size/weight evict
 
 # Go Local Cache — Otter v2
 
-Use this skill when the target `CODEX_PROJECT.md` independently selects `go-local-cache` with Otter v2. This is an **in-process** cache: it is not shared between replicas, does not implement distributed locks and does not require NATS, Redis or another cache library. It can be discarded and rebuilt.
+Use this skill when the target `AGENT_PROJECT.md` independently selects `go-local-cache` with Otter v2. This is an **in-process** cache: it is not shared between replicas, does not implement distributed locks and does not require NATS, Redis or another cache library. It can be discarded and rebuilt.
 
 ## Required Dependencies
 
 - `go-core`
 
-Only material dependencies are listed above. Apply `.codex/rules/go_local_cache.md` when independently active, and use `material_dependencies.md` for active dependency validation. Do not activate `go-nats-kv-cache` implicitly.
+Only material dependencies are listed above. Apply `.agents/rules/go_local_cache.md` when independently active, and use `material_dependencies.md` for active dependency validation. Do not activate `go-nats-kv-cache` implicitly.
 
 ## Workflow
 
-1. Inspect `CODEX_PROJECT.md`, `go.mod`, `go.sum`, CI Go toolchain, pinned `github.com/maypok86/otter/v2`, call sites, cache owners, writes/commits and test commands.
+1. Inspect `AGENT_PROJECT.md`, `go.mod`, `go.sum`, CI Go toolchain, pinned `github.com/maypok86/otter/v2`, call sites, cache owners, writes/commits and test commands.
 2. Identify the cached query/contract: key scope, owner, value DTO, visibility/authorization inputs, acceptable staleness, and expected invalidation.
 3. Select finite `MaximumSize` **or** `MaximumWeight` with `Weigher`. Choose `ExpiryWriting`, `ExpiryAccessing` or a project-declared policy. Distinguish logical expiry from physically freed heap.
 4. Decide whether explicit `GetIfPresent` + service fetch or Otter `Get` with a loader is warranted; avoid duplicate cache-aside boilerplate if the verified loader already solves it.

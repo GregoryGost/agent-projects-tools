@@ -2,7 +2,7 @@
 
 Use this reference when a TypeScript task needs framework-neutral code structure, naming, and implementation guidance.
 
-These examples are best-practice examples for reusable TypeScript work. They are not a replacement for project-specific style in `CODEX_PROJECT.md`.
+These examples are best-practice examples for reusable TypeScript work. They are not a replacement for project-specific style in `AGENT_PROJECT.md`.
 
 ## Grounding
 

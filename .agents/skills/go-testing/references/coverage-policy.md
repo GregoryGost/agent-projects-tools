@@ -2,7 +2,7 @@
 
 ## Project policy is selected once
 
-When `go-testing` is integrated into a **new target Go project**, configure statement-coverage collection and a default minimum of **85%** in that project's `CODEX_PROJECT.md`. This default is a project-profile recommendation, **not** an unconditional rule that retroactively rewrites existing project settings or automatically authorizes test execution. A higher owner-selected threshold is valid. A lower threshold or disabled gate requires an explicit, documented owner-approved exception and rationale.
+When `go-testing` is integrated into a **new target Go project**, configure statement-coverage collection and a default minimum of **85%** in that project's `AGENT_PROJECT.md`. This default is a project-profile recommendation, **not** an unconditional rule that retroactively rewrites existing project settings or automatically authorizes test execution. A higher owner-selected threshold is valid. A lower threshold or disabled gate requires an explicit, documented owner-approved exception and rationale.
 
 The project profile is the source of truth for:
 - the intended production-package set, build tags, CGO/GOOS/GOARCH and unit/integration execution boundary;

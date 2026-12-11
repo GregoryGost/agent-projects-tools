@@ -10,7 +10,7 @@ Independent Qt 6 overlay on cpp-core. It is not an OBS-specific, Qt Creator or Q
 ## Required Dependencies
 
 - cpp-core
-- .codex/rules/cpp_core.md
+- .agents/rules/cpp_core.md
 
 Use qt_core.md only when independently active; the skill does not automatically activate Qt Widgets, QML or extra tooling.
 

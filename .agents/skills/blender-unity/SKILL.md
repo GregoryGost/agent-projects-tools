@@ -17,8 +17,8 @@ Required skills:
 
 Required rules:
 
-- `.codex/rules/blender_core.md`;
-- `.codex/rules/blender_unity.md`.
+- `.agents/rules/blender_core.md`;
+- `.agents/rules/blender_unity.md`.
 
 The mutual `blender_unity.md ↔ blender-unity` pair is intentional.
 

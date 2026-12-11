@@ -11,11 +11,11 @@ Use verified Go security engineering practices proportionately to the applicatio
 
 - `go-core`
 
-Apply `.codex/rules/go_security.md` only when independently active.
+Apply `.agents/rules/go_security.md` only when independently active.
 
 ## Workflow
 
-1. Read the Go Application Context And Data Disclosure Policy and Go Security Profile in `CODEX_PROJECT.md`. This configuration is selected once when the skill is integrated. If an applicable field is absent or demonstrably inconsistent with real deployment, report the exact gap and seek a profile decision rather than assuming a new default.
+1. Read the Go Application Context And Data Disclosure Policy and Go Security Profile in `AGENT_PROJECT.md`. This configuration is selected once when the skill is integrated. If an applicable field is absent or demonstrably inconsistent with real deployment, report the exact gap and seek a profile decision rather than assuming a new default.
 2. Examine the complete relevant code, tests, module and toolchain versions, trust boundaries and authorized operation.
 3. Identify actual input/authorization, SQL, filesystem, OS-command, TLS, crypto or dependency weaknesses only when relevant; separate proven defects, accepted risks and optional hardening.
 4. Respect the shared logging choice: `full`, `masked` or `selective` with per-category rules for application-owned sinks. A deliberate full-value local diagnostic policy is valid. Separate transfer to agent reports, PRs, CI and third-party services requires independent authorization.

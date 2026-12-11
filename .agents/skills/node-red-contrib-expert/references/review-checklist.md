@@ -3,7 +3,7 @@
 ## Activation and versions
 
 - [ ] `node-red-contrib` is active in the target project.
-- [ ] `typescript-core` and `.codex/rules/typescript_core.md` are active and dependency-valid.
+- [ ] `typescript-core` and `.agents/rules/typescript_core.md` are active and dependency-valid.
 - [ ] Runtime implementation source is TypeScript rather than handwritten JavaScript.
 - [ ] TypeScript version and config paths come from project evidence.
 - [ ] Node-RED declaration source/version is known and is not treated as runtime-version evidence.

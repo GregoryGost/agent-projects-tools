@@ -1,2 +1,5 @@
 # Task-scoped local handoffs must never be committed.
 .agent-handoffs/
+
+# Local Python maintenance/test bytecode.
+__pycache__/
