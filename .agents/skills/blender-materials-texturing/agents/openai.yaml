@@ -1,4 +1,4 @@
 interface:
   display_name: "Blender Materials & Texturing"
-  short_description: "Blender 5.2 lookdev, textures, baking and color-space guidance"
-  default_prompt: "Use $blender-materials-texturing for Blender 5.2 materials/lookdev, images, color spaces, texture painting, baking, normal maps, masks, and channel packing."
+  short_description: "Blender 5.2 LTS and 5.3 materials, textures and baking"
+  default_prompt: "Use $blender-materials-texturing for Blender 5.2 LTS and 5.3 materials/lookdev, images, color spaces, texture painting, baking, normal maps, masks, and channel packing."

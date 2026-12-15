@@ -2,7 +2,7 @@
 
 Apply this rule only when `AGENT_PROJECT.md` declares the `blender-mcp` profile active, or when this source artifact is maintained directly in the template repository.
 
-This profile is for the official Blender Lab MCP server and add-on. The priority verified MCP version is `1.0.3`, with Blender `5.2.2 LTS` as the priority live-Editor baseline. Third-party projects with similar names are outside this profile.
+This profile covers the official Blender Lab MCP server and add-on with Blender `5.2.x` LTS or `5.3.x`. Keep `1.0.3` as the reference MCP release. The existing `5.2.2 LTS` baseline applies only to that combination. Check each other combination in the intended environment. Third-party projects with similar names are outside this profile.
 
 The MCP server and Blender add-on are separate components. The MCP client normally talks stdio to `blender-mcp`; the server relays to the add-on over a local TCP socket.
 
@@ -20,7 +20,7 @@ Before using Blender MCP:
 
 1. Confirm the intended MCP implementation is Blender Lab's official `blender_mcp`, not a same-named third-party package.
 2. Confirm the configured server/add-on version or pinned source revision. Re-discover behavior for a version other than the priority `1.0.3`.
-3. Identify the intended Blender process/session, current `.blend` path/save state, active scene, and whether the add-on bridge is reachable.
+3. Identify the intended Blender process, actual Editor patch, `.blend` path/save state, active scene and bridge availability. Match the project version, including any active Blender Core pin. For independent inspection, establish the supported Editor version from the session or project evidence. Report conflicts before affected operations.
 4. Keep client configuration, MCP source installation, add-on installation/upgrade, ports, and machine-local paths under the local-environment/configuration gate. Do not change them as an incidental prerequisite.
 5. Keep the bridge loopback/local unless the user/project explicitly authorizes a different network boundary and its security implications.
 
@@ -43,7 +43,7 @@ Treat the current MCP tool catalog as authoritative. Version `1.0.3` exposes ded
 Before authoring:
 
 1. Use dedicated summary/inspection tools to understand scene/object/file state.
-2. Use bundled API/manual search tools for version-specific Blender questions instead of guessing `bpy` signatures.
+2. Verify Blender behavior against the intended process and matching official manual/API. Use bundled documentation for version-sensitive decisions only when its version matches. The MCP version alone cannot establish that match.
 3. Use screenshots/window-layout inspection when visible state matters.
 4. Use the narrowest tool that proves the required fact.
 
@@ -56,6 +56,7 @@ The official MCP does not expose a complete typed mutation API for modeling/mate
 Before each code execution:
 
 - apply `request_routing.md` to the actual data/UI/filesystem side effects;
+- respect the project's `execute_blender_code` policy, including for inspection. If forbidden, use permitted dedicated tools and report any remaining gap.
 - inspect enough state to address objects/data-blocks by verified identity;
 - keep the script focused on one logical change or tightly related batch;
 - prefer deterministic data/Blender APIs over UI automation;
@@ -88,12 +89,14 @@ The upstream `WeakSandboxForLLM` is explicitly not a security sandbox. It blocks
 
 ## Optional coordination
 
-- `blender-core` and the relevant authoring profiles when `execute_blender_code` changes Blender data.
+- For authoring, follow the independently active `blender-core` and relevant subject profiles. MCP selection alone grants no authoring scope.
 - `blender-unity` when the operation prepares/exports assets for Unity.
+- `blender-unreal` when preparing assets for Unreal Engine.
 
 ## Review checklist
 
 - [ ] Official Blender Lab MCP identity/version was confirmed.
+- [ ] Server, add-on, Editor and documentation versions were distinguished. Only matching API evidence informed version-sensitive calls.
 - [ ] Intended live Blender session/file is unambiguous.
 - [ ] Dedicated inspection/docs/screenshot tools were used where they fit.
 - [ ] Real side effects were classified rather than trusting annotations alone.

@@ -1,6 +1,6 @@
 # Blender → Unreal Engine rules
 
-Use only for Blender 5.2.x and Unreal Engine 5.9.x within the enabled **Blender → Unreal Engine Profile** in `AGENT_PROJECT.md`. Require the exact `blender_unreal.md + blender-unreal` pair and supported version in that section even with stack or list selection.
+Use only for export from Blender 5.2.x LTS or 5.3.x to Unreal Engine 5.9.x within the enabled **Blender → Unreal Engine Profile** in `AGENT_PROJECT.md`. Require the exact `blender_unreal.md + blender-unreal` pair and supported version in that section even with stack or list selection.
 
 ## Required skills
 
@@ -12,10 +12,11 @@ The mutual dependency between `blender_unreal.md` and `blender-unreal` is intent
 
 ## Constraints
 
-- Confirm Blender 5.2.x and target UE 5.9.x independently. Identify the actual exporter, format, Unreal importer and preset. Use Blender 5.2.2 LTS and UE 5.9.0 as reference versions only.
+- Match the exact Blender patch to Blender Core and confirm the target UE 5.9.x patch independently. Identify the actual exporter, format, Unreal importer and preset. Blender 5.2.2 LTS and UE 5.9.0 remain reference builds only.
 - Keep source geometry, authoring rigs and export choices in Blender. UE owns imported assets, skeleton assignment, collision, material instances and runtime settings. Do not rewrite binary packages or change destination settings as an export side effect.
 - Apply physical scale and axis conversion once. Check evaluated dimensions and pivots. Never prescribe blanket rotations, scale factors, modifier application or transform baking.
 - Preserve intended topology, UV channels, tangent convention, color spaces and material slots. Verify deformation, bone hierarchy, root motion and Shape Keys before destructive operations.
+- For animated USD, compare the scene rate, exported timing metadata and actual Unreal playback. For glTF, verify the required extensions and importer support against the chosen builds.
 - Limit export to intended objects and files. Protect existing source files and shared skeletons. Validate import and reimport only within authorized scope and distinguish export evidence from UE acceptance.
 
 ## Verification

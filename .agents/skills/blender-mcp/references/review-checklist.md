@@ -3,6 +3,8 @@
 - [ ] Official Blender Lab implementation was identified.
 - [ ] MCP/add-on version or pinned source is known.
 - [ ] Intended Blender process/file/scene is unambiguous.
+- [ ] The actual Editor patch matches project constraints. Bundled documentation matches the Editor or was excluded from version-sensitive decisions.
+- [ ] The execution policy permits every code call, including inspection.
 - [ ] Current tool catalog was used for the active version.
 - [ ] Dedicated summaries/docs/screenshots were preferred for inspection.
 - [ ] `execute_blender_code` is bounded and returns structured evidence.

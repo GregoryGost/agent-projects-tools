@@ -28,23 +28,18 @@ If the intended file is already open, keep using that live process unless the wo
 
 ## execute_blender_code
 
-The code runs in Blender's Python environment with full `bpy` access.
+The code runs in Blender's Python environment with `bpy` access. Respect the project's execution policy before sending code. Treat each request as self-contained. Scene changes can persist between calls even if Python names do not. If a call times out, inspect actual state before deciding whether a retry is safe.
 
-Good pattern:
+After identifying a unique local object in the intended scene, this example returns its name. Replace the illustrative name with the verified one.
 
 ```python
 import bpy
 
-obj = bpy.data.objects.get("VerifiedName")
-if obj is None:
-    raise RuntimeError("target not found")
-
-# one bounded logical change
-
-result = {
-    "object": obj.name,
-    "value": "...",
-}
+matches = [obj for obj in bpy.context.scene.objects
+           if obj.name == "VerifiedName" and obj.library is None]
+if len(matches) != 1:
+    raise RuntimeError("Expected one local object in the active scene")
+result = {"object": matches[0].name, "version": bpy.app.version_string}
 ```
 
 Return JSON-friendly structured evidence.

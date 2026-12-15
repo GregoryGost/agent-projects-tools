@@ -1,13 +1,13 @@
 ---
 name: blender-unity
-description: "Use for Blender 5.2 to Unity 6.3 asset preparation: FBX, scale/axes, meshes/UV/normals, textures/material data, rigs/animation, blend shapes, LOD, and import validation."
+description: "Use for asset preparation in Blender 5.2 LTS or 5.3 and Unity 6.3 import checks for FBX, meshes, materials, animation, blend shapes and LODs."
 ---
 
 # Blender To Unity
 
 Use this skill for the Blender-side asset contract targeting Unity 6.3 / `6000.3.x`.
 
-Priority verified baseline: Blender `5.2.2 LTS` → Unity `6000.3.24f1`.
+The reference combination of Blender `5.2.2 LTS` and Unity `6000.3.24f1` applies to that pairing only. Check the actual exporter and importer in each environment.
 
 ## Required Dependencies
 
@@ -17,14 +17,14 @@ Required skills:
 
 Required rules:
 
-- `.agents/rules/blender_core.md`;
+- `.agents/rules/blender_core.md`.
 - `.agents/rules/blender_unity.md`.
 
 The mutual `blender_unity.md ↔ blender-unity` pair is intentional.
 
 ## Workflow
 
-1. Confirm the exact Blender 5.2 and Unity 6000.3 patch.
+1. Confirm the exact Blender Core patch, exporter implementation and Unity 6000.3 patch.
 2. Inspect the target Unity project's render pipeline, importer conventions, target platforms, material/shader setup, rig/animation/LOD conventions, and existing comparable assets.
 3. Inspect Blender source asset state and choose the declared interchange/export preset.
 4. Prepare only the data the runtime asset needs.

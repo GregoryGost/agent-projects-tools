@@ -32,7 +32,7 @@ Do not compensate for a scale problem by arbitrarily scaling the mesh in multipl
 
 Blender and Unity use different coordinate-system conventions. Use exporter/importer conversion once.
 
-Blender 5.2 FBX API baseline includes axis controls such as:
+For the bundled `bpy.ops.export_scene.fbx` operator in Blender 5.2.2 and 5.3.0 the following defaults are shared. Check the actual exporter RNA and project preset before use.
 
 ```text
 axis_forward = '-Z'
@@ -41,7 +41,7 @@ apply_unit_scale = True
 use_space_transform = True
 ```
 
-Project presets remain authoritative.
+Project presets remain authoritative. The native FBX importer's options and a successful Blender reimport cannot establish exporter settings or Unity import behavior.
 
 Do not hard-code an extra object `-90° X` rotation as a general Unity fix.
 
