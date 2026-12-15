@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Rendering"
+  short_description: "RHI, RDG, materials, lighting and shader variants"
+  default_prompt: "Use $unreal-rendering for UE 5.9 renderer selection, RHI, RDG, shaders, Nanite, Lumen and platform visual validation. Compare visual output and frame cost on the affected target, including cooked shader and fallback paths when required."

@@ -254,12 +254,30 @@ Selection examples:
 - `unity-editor`
 - `unity-testing`
 - `unity-cli`
+- `unreal-core`
+- `unreal-build`
+- `unreal-cpp`
+- `unreal-gameplay`
+- `unreal-editor`
+- `unreal-blueprints`
+- `unreal-testing`
+- `unreal-mcp`
+- `unreal-networking`
+- `unreal-gas`
+- `unreal-ui`
+- `unreal-rendering`
+- `unreal-animation`
+- `unreal-physics`
+- `unreal-ai`
+- `unreal-world`
+- `unreal-performance`
 - `blender-core`
 - `blender-modeling`
 - `blender-materials-texturing`
 - `blender-rigging-animation`
 - `blender-mcp`
 - `blender-unity`
+- `blender-unreal`
 - `typescript-core`
 - `typescript-jest-testing`
 - `eslint-typescript`
@@ -318,7 +336,8 @@ List only additional rule files active in this project.
 - Network rules: `<network_core.md / network_dataplane.md / ipsec_strongswan.md / lwip_expert.md / wireguard_go.md / network_bgp.md / gvisor_netstack.md / network_dns.md / network_testing.md / none>`
 - Language rules: `<csharp_core.md / typescript_core.md / typescript_jest_testing.md / none / other>`
 - Game/engine rules: `<unity_core.md / unity_editor.md / unity_testing.md / unity_cli.md / none>`
-- DCC/asset rules: `<blender_core.md / blender_modeling.md / blender_materials_texturing.md / blender_rigging_animation.md / blender_mcp.md / blender_unity.md / none>`
+- Unreal Engine rules: `<unreal_core.md / unreal_build.md / unreal_cpp.md / unreal_gameplay.md / unreal_editor.md / unreal_blueprints.md / unreal_testing.md / unreal_mcp.md / unreal_networking.md / unreal_gas.md / unreal_ui.md / unreal_rendering.md / unreal_animation.md / unreal_physics.md / unreal_ai.md / unreal_world.md / unreal_performance.md / none>`
+- DCC/asset rules: `<blender_core.md / blender_modeling.md / blender_materials_texturing.md / blender_rigging_animation.md / blender_mcp.md / blender_unity.md / blender_unreal.md / none>`
 - Framework rules: `<fastify.md / vue3_typescript_vite.md / vue_svg_graphics.md / vue_router.md / pinia.md / vueuse.md / none / other>`
 - Node-RED rules: `<node_red_contrib.md / node_red_contrib_testing.md / none>`
 - Styling rules: `<css.md / css_animation.md / tailwind_css.md / scss_styling.md / none>`
@@ -346,7 +365,8 @@ List only reusable skills active in this project.
 - Language skills: `<csharp-core / typescript-core / typescript-jest-testing / none / other>`
 - Formatting/linting skills: `<csharp-style / prettier-formatting / eslint-typescript / none>`
 - Game/engine skills: `<unity-core / unity-editor / unity-testing / unity-cli / none>`
-- DCC/asset skills: `<blender-core / blender-modeling / blender-materials-texturing / blender-rigging-animation / blender-mcp / blender-unity / none>`
+- Unreal Engine skills: `<unreal-core / unreal-build / unreal-cpp / unreal-gameplay / unreal-editor / unreal-blueprints / unreal-testing / unreal-mcp / unreal-networking / unreal-gas / unreal-ui / unreal-rendering / unreal-animation / unreal-physics / unreal-ai / unreal-world / unreal-performance / none>`
+- DCC/asset skills: `<blender-core / blender-modeling / blender-materials-texturing / blender-rigging-animation / blender-mcp / blender-unity / blender-unreal / none>`
 - Framework skills: `<fastify-expert / vue3-typescript-vite-expert / vue-svg-graphics-expert / vue-router-expert / pinia-expert / vueuse-expert / none>`
 - Node-RED skills: `<node-red-contrib-expert / node-red-contrib-testing / none>`
 - Styling skills: `<css-expert / css-animation-expert / tailwind-expert / scss-expert / none>`
@@ -436,11 +456,20 @@ Use only project-declared commands.
 - Unity EditMode tests: `<command or none>`
 - Unity PlayMode tests: `<command or none>`
 - Unity build: `<command or none>`
+- UE native or plugin build: `<approved UBT/UHT route, target, configuration, SDK and diagnostics / none>`
+- UE cook, stage and package: `<UAT or BuildGraph command, map and platform scope, artifacts and allowed stages / none>`
+- UE asset and Blueprint checks: `<compile and dependency checks, validators, save and reload boundary / none>`
+- UE live Editor operations: `<approved session identification, tool discovery, checks and permitted effects / none>`
+- UE Low-Level Tests and Automation: `<command or Editor workflow, filter, expected scope, timeout and report / none>`
+- UE functional and multiplayer runs: `<PIE, standalone, packaged or Gauntlet, maps, devices, roles and cleanup / none>`
+- UE domain checks: `<input, visuals, simulation, animation, AI, generation or streaming scenarios and acceptance criteria / none>`
+- UE profiling: `<trace or benchmark workflow, baseline, target hardware, channel and storage limits / none>`
 - Blender version/status validation: `<command/workflow or none>`
 - Blender asset validation: `<command/workflow or none>`
 - Blender export validation: `<command/workflow or none>`
 - Blender MCP live validation: `<workflow or none>`
 - Blender → Unity import validation: `<workflow or none>`
+- Blender → Unreal Engine import validation: `<export preset and destination import or reimport checks / none>`
 - Other validation: `<command or none>`
 
 ## CMake Profile
@@ -1061,6 +1090,193 @@ Keep only when the official Unity CLI is active. This profile does not apply to 
 - Self-update/install/module/plugin/MCP mutation policy: `<explicit local-environment authorization only / project-specific>`
 - Active Unity CLI rule/skill: `<unity_cli.md + unity-cli / none>`
 
+## Unreal Engine Core Profile
+
+Keep only for `unreal-core`. Use the confirmed project or host build. UE 5.9.0 is the documentation baseline. Other minor lines need separate verification.
+
+- Unreal Engine version: `<5.9.x, exact target patch and source>`
+- Active rule/skill: `unreal_core.md + unreal-core`
+- Engine distribution and revision: `<Launcher / installed / source or fork, exact patch, build evidence and revision>`
+- Project or plugin scope: `<.uproject or .uplugin, optional host, modules, enabled plugins, effective config layers>`
+- Runtime contract: `<platforms, targets, worlds, session owners and asynchronous work>`
+- Content policy: `<mount roots, Asset Manager scan and cook rules, serialization and migration policy>`
+- Diagnostics: `<log categories, development versus shipping policy and approved checks>`
+
+## Unreal Build and Plugins Profile
+
+Keep only for `unreal-build`. Requires independently active `unreal_core.md + unreal-core`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_build.md + unreal-build`
+- Build matrix: `<host and engine distribution, toolchain, SDK, target names and types, configurations, platform and architecture>`
+- Modules and plugins: `<descriptors, Build.cs and Target.cs, loading phases, public exports, third-party binaries, PCH and unity policy>`
+- Automation: `<UBT, UAT or BuildGraph entrypoints, node scope, output roots and approved CI stages>`
+- Packaging: `<maps, cook and staging rules, packaging format, launch device and deploy permissions>`
+
+## Unreal C++ Profile
+
+Keep only for `unreal-cpp`. Requires independently active `unreal_build.md + unreal-build`, `cpp_20.md + cpp-20`. Keep the C++20 and C++ Core profiles for the affected native targets.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_cpp.md + unreal-cpp`
+- Native scope: `<C++20 targets and consumers, effective UBT module flags, compiler and standard library, RTTI, exceptions and ABI>`
+- Reflection and API: `<UHT modules, Blueprint consumers, exports, naming and compatibility policy>`
+- Runtime ownership: `<GC roots and references, native resources, thread handoff, delegate and timer cleanup>`
+- Validation: `<IDE diagnostics provider, generated include context, native builds and Live Coding policy>`
+
+## Unreal Gameplay Profile
+
+Keep only for `unreal-gameplay`. Requires independently active `unreal_core.md + unreal-core`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_gameplay.md + unreal-gameplay`
+- Lifetime policy: `<game instance, worlds, local players, players and pawns, travel and persistence boundaries>`
+- Gameplay ownership: `<mode, rules, authority, controllers, components, subsystem and event owners>`
+- Input: `<devices, local player mapping contexts, priorities and UI handoff>`
+- Save and validation: `<slots, schema and migration, maps, possession and restart scenarios>`
+
+## Unreal Editor Profile
+
+Keep only for `unreal-editor`. Requires independently active `unreal_core.md + unreal-core`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_editor.md + unreal-editor`
+- Editor context: `<intended session, project, map, PIE or simulation state, allowed live or commandlet operations>`
+- Package policy: `<mount roots, existing dirty packages, version control and lock policy, allowed writes and migration scope>`
+- Authoring: `<Editor subsystems and utilities, importer or reimport pipeline, Python plugin and execution boundary>`
+- Validation: `<Undo and redo, targeted saves, reload, dependency and visual checks>`
+
+## Unreal Blueprints Profile
+
+Keep only for `unreal-blueprints`. Requires independently active `unreal_editor.md + unreal-editor`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_blueprints.md + unreal-blueprints`
+- Graph policy: `<asset and graph scope, parent classes, interfaces, dispatchers, defaults and native API ownership>`
+- Authoring route: `<Editor, supported graph toolset and revision policy, permitted structural changes>`
+- Verification: `<dependent Blueprints, compile diagnostics, diff, persistence and play scenarios>`
+
+## Unreal Testing Profile
+
+Keep only for `unreal-testing`. Requires independently active `unreal_core.md + unreal-core`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_testing.md + unreal-testing`
+- Test selection: `<enabled test plugins, LLT and Automation targets, filters, required suites and expected matches>`
+- Asset checks: `<Data Validation registrations, fixture packages, maps, supported Editor and commandlet workflows>`
+- Session matrix: `<PIE, standalone, packaged, platforms, server and client roles, Gauntlet configuration>`
+- Acceptance: `<reports, allowed diagnostics, deadlines, isolated output roots and resource cleanup>`
+
+## Official Unreal MCP Profile
+
+Keep only for `unreal-mcp`. Requires independently active `unreal_core.md + unreal-core`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_mcp.md + unreal-mcp`
+- Server identity: `<official Unreal MCP, engine/plugin build, approved loopback endpoint and expected project and instance>`
+- Client: `<actual Codex or Kimi Code host, connection scope, exposed capabilities and constraints>`
+- Tool policy: `<allowed toolsets and effects, Python policy, save boundaries, live or isolated session and writer coordination>`
+- Completion: `<progress, deadline, cancellation, recovery checks and task-owned process policy>`
+
+## Unreal Networking Profile
+
+Keep only for `unreal-networking`. Requires independently active `unreal_gameplay.md + unreal-gameplay`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_networking.md + unreal-networking`
+- Network topology: `<standalone, listen or dedicated server, local players, client roles, join and reconnect policy>`
+- Replication: `<generic, Replication Graph or explicitly selected Iris, relevancy, ownership, dormancy and update budgets>`
+- Movement: `<authority, prediction and reconciliation contract, smoothing and replay>`
+- Verification: `<server and client matrix, late join, network emulation settings and restoration>`
+
+## Unreal Gameplay Ability System Profile
+
+Keep only for `unreal-gas`. Requires independently active `unreal_gameplay.md + unreal-gameplay`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_gas.md + unreal-gas`
+- Component ownership: `<Ability System Component location, owner and avatar actors, initialization and respawn>`
+- Ability policy: `<grant and removal, instancing, execution, cancellation, costs, cooldowns and tags>`
+- State and feedback: `<Attribute Sets, effect durations and stacking, cues, replication and prediction where used>`
+- Scenarios: `<activation, rejection, interruption, possession change and cleanup>`
+
+## Unreal UI Profile
+
+Keep only for `unreal-ui`. Requires independently active `unreal_core.md + unreal-core`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_ui.md + unreal-ui`
+- UI stack: `<UMG, Slate, CommonUI, MVVM and actual enabled plugins per surface>`
+- Data and ownership: `<local player, model or ViewModel, lifetime, update strategy and subscriptions>`
+- Input: `<devices, action routing, focus restoration, navigation, modal and gameplay handoff>`
+- Presentation checks: `<resolution and DPI matrix, safe areas, localization, accessibility and performance targets>`
+
+## Unreal Rendering Profile
+
+Keep only for `unreal-rendering`. Requires independently active `unreal_core.md + unreal-core`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_rendering.md + unreal-rendering`
+- Rendering matrix: `<platform, RHI, feature and shader levels, forward or deferred path, resolution, scalability and device profiles>`
+- Feature selection: `<Nanite, Lumen, shadow method, software or hardware ray tracing, post processing and fallback policy>`
+- Content and code: `<materials, texture semantics, streaming, shader permutations, PSO handling and render extension scope>`
+- Evidence: `<reference camera, lighting and output settings, capture method, GPU budgets and packaged verification>`
+
+## Unreal Animation Profile
+
+Keep only for `unreal-animation`. Requires independently active `unreal_core.md + unreal-core`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_animation.md + unreal-animation`
+- Animation stack: `<Skeletal Mesh, skeleton, Animation Blueprint or selected UAF setup, plugins, graph and rig boundaries>`
+- Motion policy: `<pose sources, montage slots, retarget chains, root motion, curves, events and network ownership>`
+- Evaluation: `<worker access, update rate, compression, LODs, bounds and platform budget>`
+- Validation: `<representative clips, transitions, source and target rigs, game and debug captures>`
+
+## Unreal Physics Profile
+
+Keep only for `unreal-physics`. Requires independently active `unreal_core.md + unreal-core`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_physics.md + unreal-physics`
+- Simulation: `<Chaos settings, tick groups, synchronous or asynchronous path, sub-stepping and network policy>`
+- Collision: `<object and trace channels, presets, query filters, simple and complex geometry, CCD and events>`
+- Bodies and assets: `<Physics Assets, constraints, physical materials, cloth and Geometry Collections>`
+- Reproduction: `<frame-rate range, fixtures, initial conditions, acceptable tolerance and debugger policy>`
+
+## Unreal AI Profile
+
+Keep only for `unreal-ai`. Requires independently active `unreal_gameplay.md + unreal-gameplay`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_ai.md + unreal-ai`
+- Decision model: `<AIController and possession, Blackboard and Behavior Tree, StateTree schema or Mass processors>`
+- Sensing and selection: `<perception settings, stimulus aging, EQS contexts, target selection and update budgets>`
+- Movement: `<NavMesh and agent settings, path policy, avoidance, Smart Object reservations>`
+- Verification: `<scenarios, seeds where available, diagnostics, population and decision latency budgets>`
+
+## Unreal World Building Profile
+
+Keep only for `unreal-world`. Requires independently active `unreal_core.md + unreal-core`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_world.md + unreal-world`
+- World structure: `<maps, Level Instances, partition or level streaming, external actor storage and ownership>`
+- Runtime loading: `<grids, streaming sources, spatial flags, Data Layer instances and activation policy>`
+- Generation: `<HLOD layers, terrain and foliage policy, PCG graph, seeds, generation mode and output roots>`
+- Verification: `<approved builder scope, map traversal, platform, cook and visual checks>`
+
+## Unreal Performance Profile
+
+Keep only for `unreal-performance`. Requires independently active `unreal_core.md + unreal-core`.
+
+- Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
+- Active rule/skill: `unreal_performance.md + unreal-performance`
+- Measurement matrix: `<target hardware, build, map and route, scenario, device profile, quality, resolution, sync and thermal state>`
+- Metrics: `<project frame budget, percentile and hitch definition, CPU, GPU, memory, streaming or bandwidth goals>`
+- Capture policy: `<approved tools and channels, trace ownership, duration, storage, privacy and optional Insights MCP>`
+- Comparison: `<baseline, warmup and cache policy, repeat strategy, tolerated variability and correctness checks>`
+
 ## Blender 5.2 Core Profile
 
 Keep only when Blender is active. The portable profile is version-bounded to Blender 5.2.x; verify another major/minor line separately.
@@ -1194,6 +1410,18 @@ Keep only when `blender-unity` is active. This profile covers Blender-side asset
 - Optional active Blender authoring overlays: `<blender-modeling / blender-materials-texturing / blender-rigging-animation / blender-mcp / none>`
 - Optional active Unity overlays: `<unity-editor / unity-cli / none>`
 
+
+## Blender → Unreal Engine Profile
+
+Keep only for `blender-unreal`. Requires independently active `blender_core.md + blender-core`. Blender owns export preparation. Select UE materials separately for destination work.
+
+- Unreal Engine version: `<5.9.x, exact target patch and source>`
+- Active rule/skill: `blender_unreal.md + blender-unreal`
+- Blender release: `<5.2.x, exact patch and exporter implementation from Blender Core>`
+- Destination: `<UE project or documented delivery contract, target build, importer, owning team and platforms>`
+- Interchange: `<source .blend and selected objects, FBX / glTF / USD, preset, units, axes, pivots and transform ownership>`
+- Mesh and surface: `<normals, UVs, textures, channels, collision, LODs, Nanite and material mapping>`
+- Rig and validation: `<skeleton, bind pose, influence policy, morph targets, root motion, clip ranges and import or reimport evidence>`
 
 ## Go Profile
 

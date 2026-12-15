@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Animation"
+  short_description: "Animation graphs, rigs, retargeting and motion"
+  default_prompt: "Use $unreal-animation for UE 5.9 Animation Blueprints, Control Rig, IK, root motion, Motion Matching and experimental UAF. Compare representative transitions, interruptions and contacts in motion on the target rig and relevant LODs."

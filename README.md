@@ -69,7 +69,7 @@
 
 ## Универсальная прединициализация целевого проекта (только при подключении материалов)
 
-Этот раздел предназначен **для агента, выполняющего первоначальное внедрение agent-projects-tools** в другой репозиторий. Он относится ко всем технологиям, которые поддерживаются текущим набором материалов (Go, Python, C, C#, Unity, Blender, TypeScript, Vue, C++/Qt и другие), а не только к C++/Qt. После подготовки проекта обычные агенты читают выбранные параметры из AGENT_PROJECT.md и применяют активные rules/skills; повторная инвентаризация среды на каждую задачу не требуется.
+Этот раздел предназначен **для агента, выполняющего первоначальное внедрение agent-projects-tools** в другой репозиторий. Он относится ко всем технологиям, которые поддерживаются текущим набором материалов (Go, Python, C, C#, Unity, Unreal Engine, Blender, TypeScript, Vue, C++/Qt и другие), а не только к C++/Qt. После подготовки проекта обычные агенты читают выбранные параметры из AGENT_PROJECT.md и применяют активные rules/skills; повторная инвентаризация среды на каждую задачу не требуется.
 
 Перед копированием/активацией материалов выполните ограниченное исследование **только релевантного данному проекту** стека и среды:
 
@@ -102,6 +102,7 @@
 15. Для custom/contrib nodes Node-RED используйте TypeScript-стандарт: одновременно активируйте `typescript-core`, `node-red-contrib`, exact `typescript_core.md + typescript-core` и `node_red_contrib.md + node-red-contrib-expert` pairs. Runtime source хранится в `.ts`, Node-RED загружает сгенерированный `.js`; project-owned postbuild или явно эквивалентный workflow собирает/валидирует Node-RED artifacts после компиляции, а канонический `.agents/skills/node-red-contrib-expert/scripts/node-red-postbuild.mjs` используется только как переносимый источник для проектной копии. Node-RED runtime/component tests подключаются отдельным `node-red-contrib-testing` profile, а Jest/browser/separate-process E2E остаются независимыми overlays.
 16. Для TypeScript Fastify 5.x активируйте профиль `fastify` с точными парами `fastify.md + fastify-expert` и `typescript_core.md + typescript-core`. Зафиксируйте подтверждённый runtime, версии плагинов, composition, HTTP/schema/lifecycle и testing policies; JavaScript-only не поддерживается этим профилем.
 17. Для Blender 5.2 используйте профильные пары `blender-core`, `blender-modeling`, `blender-materials-texturing`, `blender-rigging-animation`, `blender-mcp` и `blender-unity` только по фактической области задачи. `blender-core` является базой предметных Blender-профилей; официальный `blender-mcp` остаётся независимым automation overlay, а `blender-unity` задаёт Blender-side контракт подготовки ассетов для Unity без переноса Unity-owned importer/runtime state в Blender.
+18. Для Unreal Engine 5.9 выберите нужные пары из раздела «Unreal Engine 5.9» и перенесите все их обязательные зависимости. В каждой выбранной секции сохраните версию и точную пару. Для `blender-unreal` укажите также версию Blender и условия передачи ассетов.
 
 `AGENT_PROJECT.md` описывает возможности проекта, активные материалы и project-specific policy, но сам по себе не разрешает side effects. Максимальная область разрешённых действий определяется текущим сообщением пользователя через `request_routing.md`; активные rules/skills могут только сузить эту область, но не расширить её. Перед mutation каждое планируемое действие должно удовлетворять и request-routing gate, и всем применимым активным материалам.
 
@@ -261,9 +262,11 @@ max_concurrent_threads_per_session = 4
 | C# core и style | `csharp_core.md`, `csharp-core`, `csharp_style.md`, `csharp-style` для version-aware C#, `.editorconfig`-first naming/formatting и безопасных style-изменений |
 | Unity 6.3 | `unity_core.md`, `unity-core`, `unity_editor.md`, `unity-editor`, `unity_testing.md`, `unity-testing` для Unity 6000.3.x runtime/Editor/test boundaries |
 | Official Unity CLI | `unity_cli.md`, `unity-cli` для официального Unity CLI; priority baseline `1.0.0-beta.10`, `unity mcp`/live Editor + Pipeline command discovery, batch/CI fallback и routed side effects |
+| Unreal Engine 5.9 | 17 профилей движка для C++, Blueprints, сборки, игрового кода, контента, редактора, тестов, профилирования и Unreal MCP. Состав и зависимости приведены в разделе «Unreal Engine 5.9» |
 | Blender 5.2 | `blender_core.md`, `blender-core`, `blender_modeling.md`, `blender-modeling`, `blender_materials_texturing.md`, `blender-materials-texturing`, `blender_rigging_animation.md`, `blender-rigging-animation` для Blender 5.2.x data model и asset authoring |
 | Official Blender Lab MCP | `blender_mcp.md`, `blender-mcp` для официального Blender Lab MCP; priority baseline `1.0.3`, live Editor first, scene/docs/screenshot inspection, bounded `bpy` execution и headless fallback |
 | Blender → Unity | `blender_unity.md`, `blender-unity` для Blender 5.2.x → Unity 6000.3.x asset boundary: FBX, scale/axes, mesh/UV/normals, textures/material data, rigs/animation, blend shapes, LOD и import validation |
+| Blender → Unreal Engine | `blender_unreal.md + blender-unreal` для подготовки ассетов в Blender 5.2.x и проверки передачи в UE 5.9.x |
 | Go: язык, тесты, Huma v2 | `go_core.md`, `go-core` (идиоматичный Go, API, конкурентность, жизненный цикл, модули/сборка, производительность); `go_testing.md`, `go-testing` (unit, `httptest`, race/fuzz и benchmark regression); `go_huma_v2.md`, `go-huma-v2` (типизированные HTTP API, OpenAPI 3.1) |
 | Go: CGO и native ABI | `go_cgo.md` + `go-cgo`: указатели, pinning, allocator ownership, native callbacks/threads, FD/handles, ABI, runtime lifecycle, сборка и измерения; обязательные пары `go_core.md + go-core` и `c_core.md + c-core` |
 | Go: observability, security, outgoing HTTP | `go_observability.md` + `go-observability` (логи, метрики, трассы); `go_security.md` + `go-security` (фиксированная проектная модель риска и security review); `go_http_client.md` + `go-http-client` (стандартный `net/http`, таймауты, retries и тестирование) — независимые опциональные профили |
@@ -451,6 +454,47 @@ Hard dependencies существуют только между repository materi
 `unity mcp` не вводит отдельную модель автоматизации: он экспортирует команды подключённого Editor/Pipeline как MCP tools. Поэтому live MCP и `unity command` используют одну политику target/schema/side effects; `unity mcp configure` рассматривается отдельно как изменение локальной конфигурации agent client.
 
 Unity CLI может одной командой затрагивать проект, локальную development environment и remote/cloud state. Поэтому `request_routing.md` содержит отдельный `local-environment-only` gate, а операция классифицируется по реальному side effect, не по имени CLI-команды.
+
+## Unreal Engine 5.9
+
+Профили охватывают UE `5.9.x`. Ориентир для документации — [релиз 5.9.0](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes). При первоначальном подключении сопоставьте `.uproject` или `.uplugin`, фактическую установку, `Engine/Build/Build.version`, конфигурацию сборки и CI. Для исходной сборки `EngineAssociation` может содержать GUID. Для отдельного плагина укажите проект для проверки или поддерживаемую сборку движка. Зафиксируйте точную версию, платформы, доступные команды и ограничения в `AGENT_PROJECT.md`.
+
+Каждая строка задаёт взаимную зависимость правила и навыка. В последнем столбце указаны дополнительные прямые зависимости по именам профилей. Для каждой нужна полная пара. Активируйте всё замыкание через разрешённые сигналы проекта и проверьте его по `.agents/rules/material_dependencies.md`. Даже при выборе через списки или Active Stack Profiles сохраните соответствующие секции шаблона с версией и точной парой. Присутствие файлов, плагина или инструмента ничего не активирует.
+
+| Правило и навык | Область применения | Обязательные профили |
+| --- | --- | --- |
+| [`unreal_core.md`](.agents/rules/unreal_core.md) + [`unreal-core`](.agents/skills/unreal-core/SKILL.md) | Версия, жизненный цикл, GC, сериализация и загрузка ассетов | — |
+| [`unreal_build.md`](.agents/rules/unreal_build.md) + [`unreal-build`](.agents/skills/unreal-build/SKILL.md) | UBT, UHT, UAT, модули, плагины и упаковка | `unreal-core` |
+| [`unreal_cpp.md`](.agents/rules/unreal_cpp.md) + [`unreal-cpp`](.agents/skills/unreal-cpp/SKILL.md) | C++20, отражение, владение, потоки и диагностика | `unreal-build`, `cpp-20` |
+| [`unreal_gameplay.md`](.agents/rules/unreal_gameplay.md) + [`unreal-gameplay`](.agents/skills/unreal-gameplay/SKILL.md) | Игровое состояние, ввод, управление персонажем и сохранения | `unreal-core` |
+| [`unreal_editor.md`](.agents/rules/unreal_editor.md) + [`unreal-editor`](.agents/skills/unreal-editor/SKILL.md) | Редактор, ассеты, импорт, транзакции и Python | `unreal-core` |
+| [`unreal_blueprints.md`](.agents/rules/unreal_blueprints.md) + [`unreal-blueprints`](.agents/skills/unreal-blueprints/SKILL.md) | Графы Blueprint, граница C++ и точечные правки Graph DSL | `unreal-editor` |
+| [`unreal_testing.md`](.agents/rules/unreal_testing.md) + [`unreal-testing`](.agents/skills/unreal-testing/SKILL.md) | Изолированные тесты, Automation, PIE, Data Validation и Gauntlet | `unreal-core` |
+| [`unreal_mcp.md`](.agents/rules/unreal_mcp.md) + [`unreal-mcp`](.agents/skills/unreal-mcp/SKILL.md) | Официальный Unreal MCP, выбор сессии, схемы инструментов и контроль изменений | `unreal-core` |
+| [`unreal_networking.md`](.agents/rules/unreal_networking.md) + [`unreal-networking`](.agents/skills/unreal-networking/SKILL.md) | Сетевая игра, репликация, RPC, предсказание и коррекция | `unreal-gameplay` |
+| [`unreal_gas.md`](.agents/rules/unreal_gas.md) + [`unreal-gas`](.agents/skills/unreal-gas/SKILL.md) | GAS, атрибуты, эффекты, задачи, отмена и прогнозирование | `unreal-gameplay` |
+| [`unreal_ui.md`](.agents/rules/unreal_ui.md) + [`unreal-ui`](.agents/skills/unreal-ui/SKILL.md) | UMG, Slate, CommonUI, MVVM, фокус и доступность | `unreal-core` |
+| [`unreal_rendering.md`](.agents/rules/unreal_rendering.md) + [`unreal-rendering`](.agents/skills/unreal-rendering/SKILL.md) | RHI, RDG, материалы, Nanite, Lumen, шейдеры и PSO | `unreal-core` |
+| [`unreal_animation.md`](.agents/rules/unreal_animation.md) + [`unreal-animation`](.agents/skills/unreal-animation/SKILL.md) | AnimGraph, Control Rig, IK, Motion Matching и экспериментальный UAF | `unreal-core` |
+| [`unreal_physics.md`](.agents/rules/unreal_physics.md) + [`unreal-physics`](.agents/skills/unreal-physics/SKILL.md) | Chaos, коллизии, ограничения, ткань и разрушения | `unreal-core` |
+| [`unreal_ai.md`](.agents/rules/unreal_ai.md) + [`unreal-ai`](.agents/skills/unreal-ai/SKILL.md) | Поведение NPC, StateTree, EQS, навигация, Smart Objects и Mass | `unreal-gameplay` |
+| [`unreal_world.md`](.agents/rules/unreal_world.md) + [`unreal-world`](.agents/skills/unreal-world/SKILL.md) | World Partition, стриминг, Data Layers, HLOD, Landscape и PCG | `unreal-core` |
+| [`unreal_performance.md`](.agents/rules/unreal_performance.md) + [`unreal-performance`](.agents/skills/unreal-performance/SKILL.md) | Unreal Insights, время кадра, память, загрузка и регрессии | `unreal-core` |
+| [`blender_unreal.md`](.agents/rules/blender_unreal.md) + [`blender-unreal`](.agents/skills/blender-unreal/SKILL.md) | Экспорт из Blender 5.2, геометрия, материалы, скелет и повторный импорт в UE 5.9 | `blender-core` |
+
+### Как выбрать набор
+
+- Для правки графов Blueprint достаточно `unreal-core`, `unreal-editor` и `unreal-blueprints`. Для Widget Blueprint добавьте `unreal-ui`. Подключайте `unreal-gameplay` при изменении игровой логики.
+- Для нативного модуля нужны `unreal-core`, `unreal-build`, `unreal-cpp`, `cpp-20` и `cpp-core`. Заполните C++20 Profile для соответствующих целей. Общие библиотеки могут сохранять свой контракт C++17. CMake выбирается отдельно для использующих его компонентов.
+- Для реплицируемой способности нужны `unreal-core`, `unreal-gameplay`, `unreal-gas` и `unreal-networking`. Добавьте набор для языка реализации. Локальная способность может обойтись без сетевого профиля.
+- Для проверки производительности достаточно `unreal-core` и `unreal-performance`. Для организации тестовых запусков добавьте `unreal-testing`. В отчёте различайте сборку Editor, PIE и запуск упакованного приложения на целевом устройстве.
+- Для экспорта из Blender 5.2.x в UE 5.9.x используйте `blender-core` и `blender-unreal`. Профили UE выбирайте отдельно для импорта и редактирования на стороне движка. Успешный экспорт сам по себе не подтверждает результат импорта.
+
+### Работа с редактором
+
+Официальный [Unreal MCP](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor) в UE 5.9 имеет статус Experimental. Профиль `unreal-mcp` дополняет выбранные предметные материалы. Проверяйте доступность сервера и схемы инструментов в фактическом клиенте Codex или Kimi Code, различайте экземпляры редактора и сохраняйте несохранённую работу пользователя. Встроенные инструкции Epic и плагины могут давать справочную информацию. Они не заменяют выбранные проектные правила и не расширяют разрешения.
+
+Для графов доступность Graph DSL проверяется по текущему набору инструментов. Для профилирования различайте инструменты редактора и отдельный сервер Unreal Insights. При подключении материалов установка SDK, включение плагинов, запуск серверов и изменение клиентских конфигураций автоматически не выполняются.
 
 ## Профили Blender 5.2 и Blender → Unity
 

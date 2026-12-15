@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal AI"
+  short_description: "Behavior Trees, StateTree, perception and navigation"
+  default_prompt: "Use $unreal-ai for UE 5.9 NPC decision logic, Behavior Trees, StateTree, EQS, perception, navigation and Mass AI. Verify normal completion and interruption with a missing target, unreachable path or contested resource."

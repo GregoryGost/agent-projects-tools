@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Networking"
+  short_description: "Multiplayer authority, replication and prediction"
+  default_prompt: "Use $unreal-networking for UE 5.9 multiplayer ownership, RPCs, replication, prediction and multi-client validation. Verify authoritative results and client convergence under the selected delay, loss and reconnect cases."

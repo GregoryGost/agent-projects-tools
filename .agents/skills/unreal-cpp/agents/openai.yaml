@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal C++"
+  short_description: "UE 5.9 reflection, ownership and native diagnostics"
+  default_prompt: "Use $unreal-cpp for UE 5.9 reflected C++ APIs, UObject pointers, engine containers, delegates and task lifetimes. Verify UHT, compile, link, selected diagnostics and affected reflected callers independently."

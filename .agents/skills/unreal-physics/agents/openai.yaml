@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Physics"
+  short_description: "Chaos simulation, collisions and constraints"
+  default_prompt: "Use $unreal-physics for UE 5.9 Chaos, collision queries, physics assets, constraints, sub-stepping, cloth and destruction. Verify event order and final motion within the declared tolerance across representative frame intervals."

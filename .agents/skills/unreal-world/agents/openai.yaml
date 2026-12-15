@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal World Building"
+  short_description: "World Partition, streaming, HLOD and PCG"
+  default_prompt: "Use $unreal-world for UE 5.9 World Partition, streaming, Data Layers, HLOD, landscapes, foliage and PCG. Compare visible and collision state across the affected boundary, including reload and cooked behavior where required."
