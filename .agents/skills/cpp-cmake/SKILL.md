@@ -34,3 +34,5 @@ Validate all required materials independently through AGENTS.md and material_dep
 - references/official-sources.md — version-specific C++/Qt sources.
 
 General references are in cmake-core/references; load task-relevant files there instead of duplicating them here.
+
+For mixed C++17/C++20 builds, check both private compilation and exported requirements in references/cpp-standards-and-features.md. Coordinate C++20 language semantics with `cpp-20` only within its independently active, validated scope.

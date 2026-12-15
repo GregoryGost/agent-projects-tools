@@ -18,6 +18,13 @@ A move-only resource handle: test transfer, old-handle invalidation, move assign
 
 A worker process: test cancellation before work starts, during work, on producer error and repeated shutdown without hanging.
 
+## When C++20 affects the tested contract
+
+- For shared headers, build representative callers in each promised dialect and instantiate affected templates. For a C++20 implementation with C++17 clients, record the effective client mode and exercise the real link boundary. A newer default can hide a regression. Skip C++17 cases when the interface has no such promise.
+- For constraints, exercise both admitted and rejected types in a dependent context. For an expected compilation failure, check a positive control and confirm the intended cause. A missing header or wrong dialect can also fail compilation.
+- For coroutines, use the existing scheduler or controlled awaiter to force immediate completion and actual suspension. Where supported, drive completion before and after cancellation. Check the specified result, exactly-once cleanup and absence of late resume after destruction. Never resume a destroyed frame as a test.
+- For cooperative stop, signal that the worker reached its wait, then request stop and check wakeup, join and resource release. Also test a stop already requested before registration. Bound the test with the existing runner and avoid sleep-based ordering.
+
 ## Test isolation
 
 Use separate temporary directories, fixture process cleanup, bounded timeouts and ephemeral ports. Avoid fixed sleeps, order-dependent globals, matching private log strings instead of behavior, tests that reach production databases or shared real user settings, and incorrect fake implementations.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "C++20"
+  short_description: "C++20 features and C++17 compatibility"
+  default_prompt: "Use $cpp-20 within the active C++20 Profile and its cpp-core base. Verify the actual toolchain, preserve each consumer's minimum standard and review the affected lifetimes and interfaces."
