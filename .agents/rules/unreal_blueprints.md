@@ -15,7 +15,7 @@ The mutual dependency between `unreal_blueprints.md` and `unreal-blueprints` is 
 - Inspect the real graph or a verified export. Identify parent, interfaces, overrides, data defaults and dependent assets. Report unavailable graph evidence instead of inferring behavior from a filename or screenshot.
 - Preserve pin types, defaults, execution order, latent completion, event bindings and public node contracts. Consider derived and placed overrides before changing native exposure.
 - Keep construction repeatable and safe in the Editor. Prefer events for discrete changes and profile expensive graphs before recommending migration to C++.
-- Confirm Graph DSL support, exact grammar and selected scope before writing. Reject stale or ambiguous edits. Never widen a rejected edit into an overwrite or manipulate binary packages as text.
+- Confirm Graph DSL support, exact grammar and selected scope before writing. Bind `Edit` to the latest revision for its asset and scope. For `Write`, verify exclusive access and compare a fresh read with the reviewed input before applying a document. Stop on unresolved conflicts. Never widen a rejected edit into an overwrite or manipulate binary packages as text.
 - Distinguish applied graph edits, compile result, saved packages and runtime behavior. Preserve unrelated layout, comments and user edits.
 
 ## Verification

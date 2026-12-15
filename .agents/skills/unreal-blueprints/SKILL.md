@@ -21,7 +21,7 @@ Follow `.agents/rules/request_routing.md` for the actual effects of each operati
 
 1. Read the relevant graph, its callers and affected native or inherited declarations. Trace execution and data independently.
 2. Choose a small change that preserves public pins and existing defaults. Check graph context, pending latent work and allowed editor state.
-3. Use a scoped editing path and compare semantic differences, including deleted links, defaults and inherited changes.
+3. For Graph DSL read [the editing procedure](references/graph-dsl.md) first. Use a scoped editing path, check for concurrent changes and compare links, defaults and inherited behavior.
 4. Compile affected Blueprints and consumers, inspect warnings and verify the requested behavior and persistence separately.
 
 ## References
