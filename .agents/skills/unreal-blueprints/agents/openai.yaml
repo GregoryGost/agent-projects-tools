@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Blueprints"
+  short_description: "Blueprint graphs, native API contracts and Graph DSL"
+  default_prompt: "Use $unreal-blueprints for UE 5.9 Blueprint graphs, C++ exposure, compilation, graph diffs and revision-aware DSL edits. Compile affected Blueprints and consumers, inspect warnings and verify the requested behavior and persistence separately."

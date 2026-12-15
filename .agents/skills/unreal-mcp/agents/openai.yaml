@@ -1,0 +1,4 @@
+interface:
+  display_name: "Official Unreal MCP"
+  short_description: "UE 5.9 live Editor tools and session ownership"
+  default_prompt: "Use $unreal-mcp for Epic's experimental UE 5.9 Unreal MCP, Editor identity, tool discovery, scoped execution and verification. Confirm the affected objects, persisted files, tool errors and completion of task-owned operations."

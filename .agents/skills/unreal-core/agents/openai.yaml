@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Engine Core"
+  short_description: "UE 5.9 object lifetime, assets and serialization"
+  default_prompt: "Use $unreal-core for UE 5.9 project identity, UObject and Actor lifetimes, GC, serialization and asset loading. Verify the affected lifecycle and persistence paths on the intended build, including reload or teardown where relevant."

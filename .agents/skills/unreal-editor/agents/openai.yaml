@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Editor"
+  short_description: "Asset edits, transactions and editor automation"
+  default_prompt: "Use $unreal-editor for UE 5.9 Editor tooling, binary assets, import, Undo, Python and package persistence. Confirm the requested in-memory or persisted result, including targeted reload and visual checks where applicable."

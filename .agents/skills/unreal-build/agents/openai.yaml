@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Build and Plugins"
+  short_description: "UE 5.9 targets, modules, plugins and packaging"
+  default_prompt: "Use $unreal-build for UE 5.9 UBT, UHT, module and plugin rules, BuildGraph, UAT, cooking and packaging. Verify affected target and package stages separately, including a non-Editor consumer for runtime changes."

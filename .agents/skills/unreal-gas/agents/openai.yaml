@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Gameplay Ability System"
+  short_description: "GAS abilities, effects, attributes and prediction"
+  default_prompt: "Use $unreal-gas for UE 5.9 Gameplay Ability System components, abilities, effects, tags, attributes and prediction. Verify final attributes, effects, tags, cooldowns and cleanup on each participating role."

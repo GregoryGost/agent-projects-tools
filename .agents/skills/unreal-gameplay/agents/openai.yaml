@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Gameplay"
+  short_description: "Framework ownership, input, travel and saves"
+  default_prompt: "Use $unreal-gameplay for UE 5.9 Gameplay Framework, possession, Enhanced Input, timers, travel and SaveGame. Exercise the relevant spawn, replacement or restore transition, checking for duplicate input, stale state and missed events."

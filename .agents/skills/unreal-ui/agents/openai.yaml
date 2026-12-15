@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal UI"
+  short_description: "UMG, Slate, CommonUI, focus and data flow"
+  default_prompt: "Use $unreal-ui for UE 5.9 UMG, Slate, CommonUI input and focus, MVVM, accessibility and UI performance. Verify visual layout and actionable behavior at the required sizes, including repeated open, dismissal and focus recovery."

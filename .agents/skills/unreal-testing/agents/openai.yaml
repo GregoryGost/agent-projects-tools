@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Testing"
+  short_description: "Automation, functional, PIE and packaged checks"
+  default_prompt: "Use $unreal-testing for UE 5.9 Low-Level Tests, Automation, Functional Testing, Data Validation and Gauntlet. Reconcile expected tests with fresh results, failures, exclusions and outstanding target-specific checks."

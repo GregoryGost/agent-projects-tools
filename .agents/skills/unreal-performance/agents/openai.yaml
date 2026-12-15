@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Performance"
+  short_description: "Frame time, memory, streaming and Insights"
+  default_prompt: "Use $unreal-performance for UE 5.9 Unreal Insights traces, CPU and GPU cost, memory, streaming, hitches and benchmarks. Report before and after measurements, build, device, variability and any unresolved cause or regression."
