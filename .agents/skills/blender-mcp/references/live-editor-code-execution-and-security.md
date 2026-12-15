@@ -68,6 +68,6 @@ If UI state is the requested result, leave the intentional change.
 
 ## Background CLI
 
-`*_for_cli` opens an on-disk blend file in a background Blender lifecycle.
+`*_for_cli` launches a separate background job. Check how the selected implementation prepares its input. A synchronized copy can include unsaved edits, while the named disk file may be older. Confirm which revision the job actually used. Do not infer this from the tool suffix, a matching path or the live Editor's version.
 
-Use it for deliberate batch/headless work, not as an automatic fallback from a failed live session.
+Use it for deliberate batch work. When the task specifically targets a saved revision, direct Blender CLI can read that revision independently under the project's execution policy. Neither route may replace a failed live mutation or bypass code restrictions.

@@ -5,7 +5,7 @@ description: "Use for official Blender Lab MCP with Blender 5.2 LTS or 5.3, live
 
 # Official Blender Lab MCP
 
-Use this skill with the official Blender Lab MCP. The reference combination is `1.0.3` with Blender `5.2.2 LTS`. Confirm the actual server, add-on and Editor separately for each supported line.
+Use this skill with the official Blender Lab MCP. The reference combination is `1.0.3` with Blender `5.2.2 LTS`. Verify each component used by the selected tool independently.
 
 This is an automation/inspection overlay. It is not a hard dependency of Blender authoring profiles.
 
@@ -20,10 +20,10 @@ The mutual `blender_mcp.md ↔ blender-mcp` pair is intentional; both artifacts 
 ## Workflow
 
 1. Before any call, classify the actual effects under `request_routing.md`. Respect the project's code execution policy, including for read-only probes.
-2. Confirm the official Blender Lab implementation and resolve the server and add-on versions or pinned revisions.
+2. Confirm the official Blender Lab implementation and resolve the server version or pinned revision. Check the add-on version for tools that use the bridge.
 3. Discover the tools and schemas available to the current client.
-4. Identify the intended session. Use dedicated inspection tools first to check the file, scene, objects and save state.
-5. Confirm the 5.2 LTS or 5.3 patch and respect project pins. If no permitted source establishes the target, stop affected work.
+4. For live calls identify the intended session and inspect the file, scene, objects and save state. For `*_for_cli` establish the actual background input and binary. For server-side documentation search, check the bundled version without requiring a live scene.
+5. Before acting on Blender data, confirm the 5.2 LTS or 5.3 patch of the target process and respect project pins. If no permitted source establishes the target, stop affected work.
 6. Use the actual Blender API and matching official documentation. Check the version of bundled help before relying on it.
 7. When authorized, use focused `execute_blender_code` scripts for one logical change. Import the needed modules in each call, reacquire targets and return structured `result` data.
 8. Validate structure and visible result through summaries/screenshots/renders as appropriate.
@@ -46,7 +46,7 @@ For authoring, inspect the target, run bounded `bpy` or BMesh operations through
 
 ## Live Editor first
 
-When the target asset is already open, work in that connected Editor session. Do not silently open the same asset in a second/background Blender after a live failure.
+When the task concerns an open scene, work in that connected Editor session. A request to check a specific saved revision can instead use the verified disk input without overwriting live work. Do not silently open the same asset in a second process after a live failure.
 
 Preserve incidental workspace/selection/mode state unless the requested operation intentionally changes it.
 

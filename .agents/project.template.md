@@ -1362,7 +1362,7 @@ Keep only when the official Blender Lab MCP is active. This profile does not app
 - Blender MCP enabled: `<yes/no>`
 - MCP implementation: `<official Blender Lab MCP / none>`
 - MCP version/source: `<1.0.3 / exact tag or pinned revision / project-specific / none>`
-- Blender MCP target (optional): `<match active Blender Core / independently identified 5.2.x LTS or 5.3.x session for inspection>`
+- Blender MCP target (optional): `<match active Blender Core / independently identified 5.2.x LTS or 5.3.x inspection target>`
 - Priority verified baseline: `<1.0.3 + Blender 5.2.2 LTS for 5.2 / actual verified project combination / none>`
 - MCP server source/install scope: `<project-local ignored runtime / user-local / managed tool / project-specific / none>`
 - MCP client/scope: `<Codex project-local / Kimi Code project-local / global / preconfigured / none>`
@@ -1374,7 +1374,7 @@ Keep only when the official Blender Lab MCP is active. This profile does not app
 - Dedicated inspection/docs/screenshot tool policy: `<inspect first and match documentation to the runtime / project-specific / none>`
 - `execute_blender_code` policy: `<bounded authoring + structured result + validation / forbidden / project-specific>`
 - Weak-sandbox security policy: `<not a security boundary / project-specific / none>`
-- Background/CLI fallback policy: `<explicit headless/batch only / project-specific / none>`
+- Background/CLI fallback policy: `<explicit background jobs only, verify binary and input revision / project-specific / none>`
 - MCP/add-on install/upgrade/config policy: `<explicit local-environment authorization only / project-specific>`
 - Active Blender MCP rule/skill: `<blender_mcp.md + blender-mcp / none>`
 

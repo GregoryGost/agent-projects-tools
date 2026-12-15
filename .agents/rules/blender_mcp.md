@@ -19,8 +19,8 @@ The mutual `blender_mcp.md ↔ blender-mcp` pair is intentional; both artifacts 
 Before using Blender MCP:
 
 1. Confirm the intended MCP implementation is Blender Lab's official `blender_mcp`, not a same-named third-party package.
-2. Confirm the configured server/add-on version or pinned source revision. Re-discover behavior for a version other than the priority `1.0.3`.
-3. Identify the intended Blender process, actual Editor patch, `.blend` path/save state, active scene and bridge availability. Match the project version, including any active Blender Core pin. For independent inspection, establish the supported Editor version from the session or project evidence. Report conflicts before affected operations.
+2. Confirm the server version or pinned source revision and check the add-on when the chosen tool uses it. Re-discover behavior for a version other than the priority `1.0.3`.
+3. Identify the requested target before choosing a tool. For live calls confirm the intended Editor, bridge, patch, scene and save state. For background calls verify the executable, patch and input revision used by that job. For bundled help identify the documentation version. Apply the project's version constraints, including any active Blender Core pin, to the actual target. Resolve conflicts before affected operations.
 4. Keep client configuration, MCP source installation, add-on installation/upgrade, ports, and machine-local paths under the local-environment/configuration gate. Do not change them as an incidental prerequisite.
 5. Keep the bridge loopback/local unless the user/project explicitly authorizes a different network boundary and its security implications.
 
@@ -56,7 +56,7 @@ The official MCP does not expose a complete typed mutation API for modeling/mate
 Before each code execution:
 
 - apply `request_routing.md` to the actual data/UI/filesystem side effects;
-- respect the project's `execute_blender_code` policy, including for inspection. If forbidden, use permitted dedicated tools and report any remaining gap.
+- respect the project's `execute_blender_code` policy, including for inspection. If forbidden, use permitted dedicated tools and report any remaining gap. Never use `execute_blender_code_for_cli` or an external interpreter to bypass a restriction.
 - inspect enough state to address objects/data-blocks by verified identity;
 - keep the script focused on one logical change or tightly related batch;
 - prefer deterministic data/Blender APIs over UI automation;
@@ -80,8 +80,8 @@ The upstream `WeakSandboxForLLM` is explicitly not a security sandbox. It blocks
 
 ## Background/CLI execution
 
-- Treat `*_for_cli` and `execute_blender_code_for_cli` as a distinct Blender lifecycle.
-- Require an explicit on-disk target and account for save/overwrite behavior.
+- Treat `*_for_cli` as a separate Blender process. A verified live connection does not establish its version or input state.
+- Identify the requested file revision. Check whether the installed tool reads disk directly or synchronizes a temporary copy from a live Editor. Account for temporary writes, cleanup and save behavior before invoking it. If that distinction matters and cannot be verified, stop that operation.
 - Do not use CLI mode as a silent fallback for a live session failure.
 - Validate outputs and report partial/unverified results.
 - Distinguish task-launched background Blender jobs from an existing live Editor and the client-managed MCP server/add-on bridge. For a `*_for_cli` operation, check the tool's completion result and any observable task-owned process status; preserve evidence on failure/timeout and report an unresolved background process if safe shutdown cannot be confirmed.
@@ -97,7 +97,7 @@ The upstream `WeakSandboxForLLM` is explicitly not a security sandbox. It blocks
 
 - [ ] Official Blender Lab MCP identity/version was confirmed.
 - [ ] Server, add-on, Editor and documentation versions were distinguished. Only matching API evidence informed version-sensitive calls.
-- [ ] Intended live Blender session/file is unambiguous.
+- [ ] The chosen tool addresses the intended session or verified background input. Incidental file writes were considered.
 - [ ] Dedicated inspection/docs/screenshot tools were used where they fit.
 - [ ] Real side effects were classified rather than trusting annotations alone.
 - [ ] Code execution is bounded, structured, and validated.
