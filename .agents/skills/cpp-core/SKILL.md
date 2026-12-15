@@ -11,6 +11,7 @@ Language-level guidance for standalone C++ libraries, applications and native pl
 
 - Inspect AGENT_PROJECT.md and the relevant CMake/build/CI source; follow AGENTS.md and material_dependencies.md for activation and required rules.
 - Use cpp_core.md only when independently active. This skill alone does not activate rules or optional overlays.
+- For C++20-specific questions, use `cpp-20` only within its independently enabled, dependency-valid C++20 Profile. Keep the existing standard for each target and public consumer, including C++17. C++ Core remains usable on its own.
 - Preserve the user's authorized scope; never install tools, change editor settings, run debugger attachments, migrate build systems or add diagnostic suppression solely on advice here.
 
 ## Expert investigation

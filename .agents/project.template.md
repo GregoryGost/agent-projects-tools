@@ -200,6 +200,7 @@ Selection examples:
 - `cmake-core`
 - `c-style`
 - `cpp-core`
+- `cpp-20`
 - `cpp-style`
 - `cpp-cmake`
 - `cpp-testing`
@@ -307,7 +308,7 @@ List only additional rule files active in this project.
 - Git rules: `<git.md / none>`
 - CMake rules: `<cmake_core.md / none>`
 - C rules: `<c_core.md / c_concurrency.md / c_testing.md / c_build.md / c_style.md / none>`
-- C++ rules: `<cpp_core.md / cpp_style.md / cpp_cmake.md / cpp_testing.md / cpp_http_client.md / none>`
+- C++ rules: `<cpp_core.md / cpp_20.md / cpp_style.md / cpp_cmake.md / cpp_testing.md / cpp_http_client.md / none>`
 - Qt 6 rules: `<qt_core.md / qt_http_client.md / qt_widgets.md / qt_testing.md / qt_quick_qml.md / none>`
 - Go rules: `<go_core.md / go_cgo.md / go_testing.md / go_observability.md / go_security.md / go_http_client.md / go_local_cache.md / go_nats_kv_cache.md / go_huma_v2.md / go_gorm.md / go_gorm_sqlite_goose.md / none>`
 - Python/backend rules: `<python_fastapi.md / python_cashews_cache.md / python_nats_kv_cache.md / none>`
@@ -335,7 +336,7 @@ List only reusable skills active in this project.
 - Code comment quality skill: `<code-comment-quality / none>` (select together with `code_comment_quality.md`)
 - CMake skills: `<cmake-core / none>`
 - C skills: `<c-core / c-concurrency / c-testing / c-build / c-style / none>`
-- C++ skills: `<cpp-core / cpp-style / cpp-cmake / cpp-testing / cpp-http-client / none>`
+- C++ skills: `<cpp-core / cpp-20 / cpp-style / cpp-cmake / cpp-testing / cpp-http-client / none>`
 - Qt 6 skills: `<qt-core / qt-http-client / qt-widgets / qt-testing / qt-quick-qml / none>`
 - Go skills: `<go-core / go-cgo / go-testing / go-observability / go-security / go-http-client / go-local-cache / go-nats-kv-cache / go-huma-v2 / go-gorm / go-gorm-sqlite-goose / none>`
 - Python skills: `<python-core / python-testing / python-fastapi-expert / python-cashews-cache / python-nats-kv-cache / none / other>`
@@ -381,6 +382,7 @@ Use only project-declared commands.
 - C sanitizer/fuzz/coverage checks (when selected): <supported separate configurations, limits, commands and scope / none>
 - C formatter check (when selected): <version + approved touched-file/range command / none>
 - C++ configured toolchain/build verification: `<compiler + standard + target/build preset commands / none>`
+- C++20 checks when selected: `<existing commands for affected targets and supported consumers in their declared modes / none>`
 - C++ active VS Code diagnostic provider: `<selected provider and reachable LSP/API or saved-file CLI fallback / unavailable>`
 - C++ clangd diagnostics (when selected): `<verified workspace LSP scope or approved clangd --check command + compilation context / none>`
 - C++ clang-tidy/static analyzers: `<selected checks, compile DB/build context, affected target commands / none>`
@@ -528,7 +530,7 @@ Keep only for exact c_style.md + c-style pair. Requires independently active c_c
 Keep only for a prepared C++ target. C++17 (no GNU extensions) is the portability reference corresponding to OBS Studio 33.0.1, not a mandatory project downgrade or OBS-specific activation.
 
 - C++ enabled: <yes/no>
-- C++ standard and extensions policy: <C++17 / newer verified standard + extensions on/off>
+- C++ standard and extensions policy: <C++17 / newer verified standard + extensions on/off, per target where different>
 - C language standard when C is present: <C17 / actual target C version / none>
 - Actual language/compiler version source: <CMake target/preset/CI/toolchain files / project-specific>
 - Compiler/stdlib/ABI: <MSVC/Clang/GCC + version + standard library + runtime ABI>
@@ -541,6 +543,18 @@ Keep only for a prepared C++ target. C++17 (no GNU extensions) is the portabilit
 - Analyzer version/severity and acceptance policy: <selected clang-tidy/clangd/compiler/other config and blocking criteria / none>
 - C++ terminal debugger (optional): <selected GDB/LLDB/CDB + approved isolated command / none>
 - Active C++ base rule/skill: <cpp_core.md + cpp-core / none>
+
+## C++20 Profile
+
+Keep only when explicitly selected. Requires independently active `cpp_core.md + cpp-core`. Even with the `cpp-20` stack entry or exact lists, declare the version and pair here. Existing C++ projects can continue using C++ Core alone. Keep C++17 targets and consumers at their declared standard.
+
+- Supported language contract: <C++20>
+- Active C++20 rule/skill: <cpp_20.md + cpp-20>
+- C++20 scope: <targets and configurations, per-source exceptions, effective modes and extensions, evidence in build/CI>
+- Public requirements: <minimum standard per interface, shared headers/templates, consumer targets and ABI constraints / internal only>
+- Feature support: <selected compiler and standard library versions from C++ Core, relevant feature levels and limitations>
+- Optional facilities: <existing coroutine runtime, cancellation protocol, module interfaces and build support where applicable / none>
+- Validation: <applicable entries in Build And Validation Commands, including supported C++17 consumers if present>
 
 ## C++ Style Profile
 

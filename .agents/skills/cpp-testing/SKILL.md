@@ -24,10 +24,12 @@ Use cpp_testing.md only when independently active; tests and program launches mu
 
 ## References
 
-- references/test-boundaries-and-fixtures.md: framework choices, determinism, failure and boundary checks.
+- references/test-boundaries-and-fixtures.md: framework choices, determinism, mixed-standard consumers, coroutine and cancellation checks.
 - references/sanitizers-and-coverage.md: ASan/UBSan/TSan/LSan, instrumented builds, coverage caveats.
 - references/official-sources.md: CTest, C++ test frameworks and tools.
 - cpp-core/references/runtime-debugging.md: bounded terminal GDB/LLDB/CDB investigation if needed.
 - cpp-core/references/performance-and-resource-diagnostics.md: representative benchmarks and lifecycle regression.
 
 Do not copy Go's 85% default statement-coverage gate; use project-selected baseline, platform/compiler and coverage measurement.
+
+Coordinate with `cpp-20` for language-specific expectations only when its C++20 Profile is independently active and dependency-valid. Preserve each supported test and consumer dialect.

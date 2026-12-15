@@ -241,6 +241,7 @@ max_concurrent_threads_per_session = 4
 | C — язык и стиль | `c_core.md` + `c-core`: стандарты, указатели, ownership, UB, арифметика, буферы, структуры данных, API/ABI и диагностика; `c_style.md` + `c-style`: идиомы и scoped formatting |
 | C — конкурентность, сборка и тестирование | `c_concurrency.md` + `c-concurrency`, `c_build.md` + `c-build`, `c_testing.md` + `c-testing`: атомарность, потоки, lifecycle, toolchain, CMake/Make/Meson, sanitizers и тесты |
 | C++17+ язык и стиль | `cpp_core.md` + `cpp-core`: ownership/RAII, ABI и C interop, concurrency, VS Code diagnostics, clangd/clang-tidy, debugging; `cpp_style.md` + `cpp-style`: .clang-format и безопасная область форматирования |
+| C++20 | `cpp_20.md` + `cpp-20` — ограничения шаблонов, ranges, span, корутины, остановка потоков, синхронизация, вычисления при компиляции, сравнения, библиотека, модули и совместимость с C++17 |
 | C++ исходящие HTTP-клиенты | `cpp_http_client.md` + `cpp-http-client`: выбранный проектом libcurl/cpr/иной транспорт, HTTP/1.1 и HTTP/2, TLS, безопасные opt-in retries, rate limits, SSE-протокол и изолированные проверки |
 | Qt 6 HTTP-клиенты | `qt_http_client.md` + `qt-http-client`: QNetworkAccessManager, QNetworkReply, Qt REST 6.7+, HTTP/2, асинхронная отмена, QTimer retries и SSE без дополнительных библиотек |
 | CMake — общая сборочная инфраструктура | `cmake_core.md` + `cmake-core`: CMake language, targets, presets, toolchains, dependencies, diagnostics, CTest, install/export, CPack и CI |
@@ -328,6 +329,20 @@ max_concurrent_threads_per_session = 4
 - Clazy, Qt Documentation MCP, QML Preview MCP, GDB/LLDB/CDB, sanitizer/profiler и сторонние линтеры остаются опциональными инструментами. Не устанавливайте и не запускайте их без соответствующего проекта, toolchain и разрешённой области действия. Дополнительные Qt minor/patch или C++20+ особенности всегда проверяются по фактическому SDK и компилятору.
 - Использованы идеи из официального проекта **The Qt Company**: https://github.com/TheQtCompanyRnD/agent-skills (qt-cpp-review, qt-cmake-project, qt-qml, qt-qml-review, qt-qml-test/test-run). Они проанализированы в `.agents/skills/qt-core/references/qt-company-skill-assessment.md`. Сценарии контроля перенесены в собственные reference-материалы; внешние скрипты и субагентные протоколы не копируются, поскольку должны соблюдать наш request routing, доказательное ревью и управление субагентами. Внешние материалы можно подключать отдельно при согласовании лицензии и рабочей среды.
 
+
+### C++20 и совместимость с C++17
+
+Профиль C++20 подключается по выбору. Для действующих проектов с `cpp-core` обновление профиля не требуется. Наличие нового компилятора, флага сборки или пакета навыка само по себе ничего не активирует.
+
+| Поддерживаемая конфигурация | Языковые профили в Active Stack Profiles | Область применения |
+| --- | --- | --- |
+| Только C++17 | `cpp-core` | Сохраняются текущие требования C++17 |
+| C++20 с углублёнными проверками | `cpp-core`, `cpp-20` | Указанные цели и их интерфейсы с подтверждённым требованием C++20 |
+| Реализация на C++20, публичный API для C++17 | `cpp-core`, `cpp-20` | C++20 внутри реализации. Общие заголовки и шаблоны проверяются также в режиме потребителя C++17 |
+
+Для подключения перенесите пары `cpp_core.md + cpp-core` и `cpp_20.md + cpp-20` вместе с `.agents/rules/material_dependencies.md` по общей процедуре. Активируйте обе пары в `AGENT_PROJECT.md`. При выборе через Active Rules и Active Skills укажите оба правила и оба навыка. При любом способе активации заполните **C++20 Profile** с версией `C++20`, точной парой `cpp_20.md + cpp-20`, перечнем целей, требованиями потребителей и проверками. Противоречия между профилем и сборкой требуют выяснения до применения спорной возможности.
+
+Сверяйте поддержку конкретной операции с версиями компилятора и стандартной библиотеки. Например, `std::span` внутри реализации можно использовать при подтверждённой поддержке C++20. Открытая декларация с безусловным `std::span` нарушит обещание совместимости заголовка с C++17. Набор проверок и источников приведён в [cpp-20](.agents/skills/cpp-20/SKILL.md). CMake, Qt и `cpp-testing` выбираются независимо. Внешних зависимостей профиль не добавляет.
 
 ### Исходящие HTTP-клиенты C++ и Qt 6
 
