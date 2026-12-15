@@ -13,11 +13,11 @@ A `std::stop_callback` can execute synchronously during a successful stop reques
 
 ## Example observable contract
 
-This C++20 example observes a stop even if the request precedes the wait. The predicate never becomes true. The main thread reads the result only after joining.
+This C++20 example observes a stop even if the request precedes the wait. The predicate never becomes true. The main thread reads the result only after joining and returns a failure status on a missed stop even when assertions are disabled.
 
 ```cpp
-#include <cassert>
 #include <condition_variable>
+#include <cstdlib>
 #include <mutex>
 #include <stop_token>
 #include <thread>
@@ -33,7 +33,7 @@ int main() {
     });
     worker.request_stop();
     worker.join();
-    assert(stopped);
+    return stopped ? EXIT_SUCCESS : EXIT_FAILURE;
 }
 ```
 

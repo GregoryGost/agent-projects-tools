@@ -4,7 +4,7 @@
 
 | Situation | Evidence to collect |
 | --- | --- |
-| C++17-only target beside a C++20 library | Verify its own effective dialect and all included interfaces. Keep its sources and minimum unchanged. |
+| C++17-only target beside a C++20 library | Verify its own effective dialect and all included interfaces. Keep any authorized edits compatible with its C++17 minimum. |
 | C++20 implementation with C++17 clients | Check public headers, generated declarations, template definitions, default arguments and inline functions in a real C++17 client. Link against the C++20 library using the supported ABI. |
 | C++20-only public contract | Verify the actual C++20 consumer and its runtime. Do not invent a C++17 fallback requirement. |
 | Same header used under multiple modes | Compare preprocessed definitions, lookup, overload selection, layout, type identity and instantiations across translation units forming a program. |
