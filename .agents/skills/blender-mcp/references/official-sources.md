@@ -4,19 +4,15 @@
 - Official source repository: https://projects.blender.org/lab/blender_mcp
 - Official releases: https://projects.blender.org/lab/blender_mcp/releases
 - Official setup wiki: https://projects.blender.org/lab/blender_mcp/wiki/Setup
-- Blender Python API 5.2: https://docs.blender.org/api/5.2/
-- Blender Manual 5.2: https://docs.blender.org/manual/en/5.2/
+- [Tool catalog](https://projects.blender.org/lab/blender_mcp/src/branch/main/readme_tools.rst) and [implementation history for background input handling](https://projects.blender.org/lab/blender_mcp/commits/branch/main/mcp). Select the configured revision before relying on implementation details.
+- Blender 5.2 LTS [API](https://docs.blender.org/api/5.2/) and [manual](https://docs.blender.org/manual/en/5.2/)
+- Blender 5.3 [API](https://docs.blender.org/api/5.3/) and [manual](https://docs.blender.org/manual/en/5.3/)
 
 ## Priority baseline
 
 - Official MCP/add-on: `1.0.3`.
-- Priority Blender runtime: `5.2.2 LTS`.
-- Upstream extension minimum is Blender 5.1; this repository profile is verified against its declared priority baseline and requires re-discovery for materially different versions.
+- The reference Editor is `5.2.2 LTS`. For 5.3, verify the current tool schemas and required behavior independently. Check the bridge for live operations and the background process for CLI jobs. A minimum add-on version check cannot establish compatibility.
 
 ## Source precedence
 
-1. Live MCP tool catalog and configured/pinned implementation.
-2. Official Blender Lab source/release documentation.
-3. Exact Blender 5.2 API/manual.
-4. Curated references in this skill.
-5. Third-party Blender MCP projects only as supplementary comparison; never substitute their tool/API surface silently.
+For MCP tools, use the live catalog and pinned implementation, then the official release and source. For Blender semantics, use the actual Editor RNA and matching official Python API and manual first. The server ships its own documentation. Use it for version-sensitive decisions only after matching the documentation version to the Editor. Treat curated notes as supplementary.

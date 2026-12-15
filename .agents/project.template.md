@@ -465,6 +465,7 @@ Use only project-declared commands.
 - UE domain checks: `<input, visuals, simulation, animation, AI, generation or streaming scenarios and acceptance criteria / none>`
 - UE profiling: `<trace or benchmark workflow, baseline, target hardware, channel and storage limits / none>`
 - Blender version/status validation: `<command/workflow or none>`
+- Blender background validation: `<approved binary, script, expected result and output locations / none>`
 - Blender asset validation: `<command/workflow or none>`
 - Blender export validation: `<command/workflow or none>`
 - Blender MCP live validation: `<workflow or none>`
@@ -1277,17 +1278,20 @@ Keep only for `unreal-performance`. Requires independently active `unreal_core.m
 - Capture policy: `<approved tools and channels, trace ownership, duration, storage, privacy and optional Insights MCP>`
 - Comparison: `<baseline, warmup and cache policy, repeat strategy, tolerated variability and correctness checks>`
 
-## Blender 5.2 Core Profile
+## Blender Core Profile
 
-Keep only when Blender is active. The portable profile is version-bounded to Blender 5.2.x; verify another major/minor line separately.
+Keep only when Blender Core is active. Select one supported line and the exact pair. Existing `Blender 5.2 Core Profile` sections remain valid for 5.2. Use that same choice for modeling, materials, rigging and engine export. Keep the existing execution policy when the optional fields below are absent.
 
 - Blender enabled: `<yes/no>`
-- Blender version source: `<live bpy.app.version_string / installed executable / project documentation / project-specific / none>`
-- Blender version: `<5.2.x / exact version / none>`
-- Priority verified baseline: `<5.2.2 LTS / project-specific / none>`
+- Blender version source: `<project pin / live bpy.app.version / executable / standalone module / project-specific>`
+- Blender version: `<5.2.x LTS / 5.3.x / exact patch within the selected line>`
+- Priority verified baseline: `<5.2.2 LTS for 5.2 / actual verified project build / none>`
+- Blender execution policy (optional): `<live Editor / direct background CLI / standalone bpy / per-task mapping of targets to allowed modes>`
+- Required .blend reader versions (optional): `<versions and compatibility checks / none>`
+- Blender Project settings (optional, 5.3): `<root, path variables, asset libraries and OCIO source / none>`
 - Blender executable source: `<PATH / explicit local path / project-specific / none>`
 - Embedded Python version source: `<sys.version_info in Blender / project-specific / none>`
-- Standalone `bpy` package policy: `<not required for Editor/MCP workflow / project-specific / none>`
+- Standalone `bpy` package policy: `<embedded Python in Editor and CLI / external interpreter and compatible module / none>`
 - Blender source asset roots: `<paths / project-specific / none>`
 - Scene/unit policy: `<meters / Blender units + explicit scale / project-specific / none>`
 - Data ownership policy: `<local/shared/library-linked / project-specific / none>`
@@ -1358,7 +1362,8 @@ Keep only when the official Blender Lab MCP is active. This profile does not app
 - Blender MCP enabled: `<yes/no>`
 - MCP implementation: `<official Blender Lab MCP / none>`
 - MCP version/source: `<1.0.3 / exact tag or pinned revision / project-specific / none>`
-- Priority verified baseline: `<1.0.3 + Blender 5.2.2 LTS / project-specific / none>`
+- Blender MCP target (optional): `<match active Blender Core / independently identified 5.2.x LTS or 5.3.x inspection target>`
+- Priority verified baseline: `<1.0.3 + Blender 5.2.2 LTS for 5.2 / actual verified project combination / none>`
 - MCP server source/install scope: `<project-local ignored runtime / user-local / managed tool / project-specific / none>`
 - MCP client/scope: `<Codex project-local / Kimi Code project-local / global / preconfigured / none>`
 - MCP transport: `<stdio / project-specific / none>`
@@ -1366,22 +1371,22 @@ Keep only when the official Blender Lab MCP is active. This profile does not app
 - Bridge network policy: `<loopback-only / project-specific / none>`
 - Live Editor target policy: `<current intended Blender session / explicit file/session selection / project-specific / none>`
 - Live Editor preference: `<live first / project-specific / none>`
-- Dedicated inspection/docs/screenshot tool policy: `<prefer before code execution / project-specific / none>`
+- Dedicated inspection/docs/screenshot tool policy: `<inspect first and match documentation to the runtime / project-specific / none>`
 - `execute_blender_code` policy: `<bounded authoring + structured result + validation / forbidden / project-specific>`
 - Weak-sandbox security policy: `<not a security boundary / project-specific / none>`
-- Background/CLI fallback policy: `<explicit headless/batch only / project-specific / none>`
+- Background/CLI fallback policy: `<explicit background jobs only, verify binary and input revision / project-specific / none>`
 - MCP/add-on install/upgrade/config policy: `<explicit local-environment authorization only / project-specific>`
 - Active Blender MCP rule/skill: `<blender_mcp.md + blender-mcp / none>`
 
 ## Blender → Unity Asset Pipeline Profile
 
-Keep only when `blender-unity` is active. This profile covers Blender-side asset preparation for Unity 6.3 / `6000.3.x`; Unity-owned import/runtime state remains under Unity profiles.
+Keep only when `blender-unity` is active. Use the Blender Core version for asset preparation. Unity profiles own import and runtime state in Unity 6.3 / `6000.3.x`.
 
 - Blender → Unity enabled: `<yes/no>`
-- Blender version source: `<Blender core profile / runtime / none>`
+- Blender version source: `<Blender Core 5.2.x LTS or 5.3.x, exact patch and exporter checked at runtime>`
 - Unity Editor version source: `<ProjectSettings/ProjectVersion.txt / project-specific / none>`
 - Unity Editor version: `<6000.3.x / exact version / none>`
-- Priority verified baseline: `<Blender 5.2.2 LTS + Unity 6000.3.24f1 / project-specific / none>`
+- Priority verified baseline: `<Blender 5.2.2 LTS + Unity 6000.3.24f1 for 5.2 / actual verified project combination / none>`
 - Unity render pipeline: `<Built-in / URP / HDRP / custom / project-specific / none>`
 - Target platforms: `<list / project-specific / none>`
 - Blender source format: `<.blend / project-specific / none>`
@@ -1417,7 +1422,7 @@ Keep only for `blender-unreal`. Requires independently active `blender_core.md +
 
 - Unreal Engine version: `<5.9.x, exact target patch and source>`
 - Active rule/skill: `blender_unreal.md + blender-unreal`
-- Blender release: `<5.2.x, exact patch and exporter implementation from Blender Core>`
+- Blender release: `<match Blender Core 5.2.x LTS or 5.3.x, exact patch and exporter implementation>`
 - Destination: `<UE project or documented delivery contract, target build, importer, owning team and platforms>`
 - Interchange: `<source .blend and selected objects, FBX / glTF / USD, preset, units, axes, pivots and transform ownership>`
 - Mesh and surface: `<normals, UVs, textures, channels, collision, LODs, Nanite and material mapping>`

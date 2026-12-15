@@ -4,9 +4,17 @@
 
 Use Blender materials to express source visual intent.
 
-Principled BSDF is a useful Blender 5.2 PBR-style basis, but target engines may use different parameters, packing, BRDF implementation, or shader features.
+Principled BSDF is a useful PBR starting point. Target engines can use different parameters, packing, BRDF implementations and shader features.
 
 Do not treat node-graph similarity as proof of runtime equivalence.
+
+Blender 5.3 adds EEVEE Material Lighting nodes and brings more Geometry Nodes utilities to shading. Check node availability, socket identifiers and render engine support. If a target lacks a node, retain the editable graph and choose a supported equivalent or bake according to project policy. Verify a representative render with the intended engine.
+
+## OpenColorIO and image settings
+
+Check the active configuration before assigning a space. A Blender Project in 5.3 can supply its own OCIO configuration. When available, `image.colorspace_settings.interop_id` identifies a space across configurations. For instance, `data` represents numeric data. Verify that the identifier resolves in the active configuration and read back the result. The `name` property remains available. In 5.2, or when an identifier is unavailable, choose a verified name from the actual configuration.
+
+Recheck interpretation after linking, appending or switching configurations. An image data-block can be shared by multiple materials. Resolve conflicting color and numeric uses before changing shared settings.
 
 ## Image semantic classification
 

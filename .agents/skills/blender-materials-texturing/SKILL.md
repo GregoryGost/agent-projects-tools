@@ -1,9 +1,9 @@
 ---
 name: blender-materials-texturing
-description: "Use for Blender 5.2 materials, Shader Nodes lookdev, images, color spaces, texture painting, baking, normal maps, masks, and channel packing."
+description: "Use for Blender 5.2 LTS and 5.3 materials, Shader Nodes lookdev, images, color spaces, texture painting, baking, normal maps, masks, and channel packing."
 ---
 
-# Blender 5.2 Materials And Texturing
+# Blender Materials And Texturing
 
 Use this skill for Blender material/lookdev, image-texture, painting, and baking work.
 
@@ -15,20 +15,20 @@ Required skills:
 
 Required rules:
 
-- `.agents/rules/blender_core.md`;
+- `.agents/rules/blender_core.md`.
 - `.agents/rules/blender_materials_texturing.md`.
 
 The mutual `blender_materials_texturing.md ↔ blender-materials-texturing` pair is intentional.
 
 ## Workflow
 
-1. Confirm Blender version, render engine, color-management settings, and active project texture policy.
+1. Confirm the `blender-core` runtime, render engine, active color configuration and project texture policy.
 2. Inspect material slots/nodes, Images and their sources/packing, UV maps, paint/bake targets, and output paths.
 3. Classify each texture as display color or numeric/data.
 4. Define the material/lookdev or bake contract before changing nodes/images.
 5. Perform bounded authoring/baking and explicitly save generated/painted image files when required.
 6. Validate node assignments, color spaces, bake output, normal convention, channel semantics, and external paths.
-7. Apply `blender-unity` only for target-engine transport semantics.
+7. For engine delivery coordinate with the active `blender-unity` or `blender-unreal` profile as applicable.
 
 Load:
 

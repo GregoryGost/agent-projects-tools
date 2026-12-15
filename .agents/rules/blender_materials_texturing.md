@@ -1,14 +1,14 @@
-# Blender 5.2 materials and texturing rules
+# Blender materials and texturing rules
 
 Apply this rule only when `AGENT_PROJECT.md` declares the `blender-materials-texturing` profile active, or when this source artifact is maintained directly in the template repository.
 
-This Blender 5.2.x overlay covers Images, materials, Shader Editor lookdev, texture painting, baking, color-space semantics, normal maps, masks, packed channels, and texture asset ownership.
+This overlay for Blender 5.2.x LTS and 5.3.x covers Images, materials, Shader Editor lookdev, texture painting, baking, color-space semantics, normal maps, masks, packed channels, and texture asset ownership.
 
 ## Required skills
 
 Use together with:
 
-- `blender-core`;
+- `blender-core`.
 - `blender-materials-texturing`.
 
 Required base rule:
@@ -21,7 +21,7 @@ The mutual `blender_materials_texturing.md ↔ blender-materials-texturing` pair
 
 Before material/texture work:
 
-1. Confirm the exact Blender 5.2 patch and active `blender-core` profile.
+1. Confirm the exact runtime patch against the active `blender-core` version and execution policy.
 2. Inspect render engine, material slots, node graphs, image data-blocks, image file paths/packing, UV maps, color-management settings, bake targets, and project texture conventions.
 3. Determine project-declared PBR workflow, texture naming, output formats, bit depth, resolution policy, normal convention, channel packing, and destination paths.
 4. Do not infer an engine runtime shader from a visually similar Blender material.
@@ -37,6 +37,7 @@ Before material/texture work:
 
 - Classify every image by semantic role before assigning color-space behavior.
 - Treat color imagery according to the active color-management workflow.
+- Check the effective OpenColorIO configuration, including project overrides in 5.3. When appending or moving images between configurations, verify the resolved color space and semantic role after loading.
 - Treat normal maps, masks, packed numeric channels, height/displacement data, and similar numeric textures as data rather than display color.
 - Do not apply display/color transforms to data textures merely because they are stored in common image formats.
 - Preserve bit depth and dynamic range where the asset requires it; do not convert to 8-bit by default.
@@ -75,6 +76,7 @@ Before material/texture work:
 - `blender-modeling` when UV creation or geometry changes are required.
 - `blender-mcp` for live authoring/inspection through official Blender MCP.
 - `blender-unity` for Unity texture/material transport semantics.
+- `blender-unreal` for Unreal Engine texture and material delivery.
 
 ## Review checklist
 

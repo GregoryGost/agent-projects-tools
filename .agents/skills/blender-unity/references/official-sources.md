@@ -1,10 +1,11 @@
-# Official Sources — Blender To Unity
+# Blender to Unity sources
 
-## Blender 5.2
+Use the links for the selected Blender line. Check patch-sensitive behavior in the actual process.
 
-- Blender FBX export Manual: https://docs.blender.org/manual/en/5.2/files/import_export/fbx.html
-- FBX exporter API: https://docs.blender.org/api/5.2/bpy.ops.export_scene.html
-- Blender 5.2 LTS: https://www.blender.org/releases/5-2/
+- FBX export via the bundled add-on · [5.2](https://docs.blender.org/manual/en/5.2/files/import_export/fbx_legacy.html) / [5.3](https://docs.blender.org/manual/en/5.3/files/import_export/fbx_legacy.html)
+- Exporter API · [5.2](https://docs.blender.org/api/5.2/bpy.ops.export_scene.html) / [5.3](https://docs.blender.org/api/5.3/bpy.ops.export_scene.html)
+- Native FBX import · [5.2](https://docs.blender.org/manual/en/5.2/files/import_export/fbx.html) / [5.3](https://docs.blender.org/manual/en/5.3/files/import_export/fbx.html)
+- Exporter options in [5.2.2](https://github.com/blender/blender/blob/v5.2.2/scripts/addons_core/io_scene_fbx/__init__.py) and [5.3.0](https://github.com/blender/blender/blob/v5.3.0/scripts/addons_core/io_scene_fbx/__init__.py)
 
 ## Unity 6.3 / 6000.3
 
@@ -22,6 +23,6 @@
 ## Source precedence
 
 1. Target project's Unity version/packages/importer presets and existing assets.
-2. Exact Blender 5.2 and Unity 6000.3 official docs.
+2. Matching Blender and Unity 6000.3 official documentation.
 3. This skill's portable guidance.
 4. Community/DCC recipes only after checking they do not duplicate axis/scale/import conversions.

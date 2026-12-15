@@ -1,14 +1,14 @@
-# Blender 5.2 modeling rules
+# Blender modeling rules
 
 Apply this rule only when `AGENT_PROJECT.md` declares the `blender-modeling` profile active, or when this source artifact is maintained directly in the template repository.
 
-This is a modeling overlay for Blender 5.2.x. It covers mesh construction, topology, modifiers, normals/smoothing, UV geometry, high/low preparation, source LOD geometry, and geometry cleanup.
+This is a modeling overlay for Blender 5.2.x LTS and 5.3.x. It covers mesh construction, topology, modifiers, normals/smoothing, UV geometry, high/low preparation, source LOD geometry, and geometry cleanup.
 
 ## Required skills
 
 Use together with:
 
-- `blender-core`;
+- `blender-core`.
 - `blender-modeling`.
 
 Required base rule:
@@ -21,7 +21,7 @@ The mutual `blender_modeling.md ↔ blender-modeling` pair is intentional.
 
 Before modeling work:
 
-1. Confirm the exact Blender 5.2 patch and active `blender-core` profile.
+1. Confirm the exact runtime patch against the active `blender-core` version and execution policy.
 2. Inspect object dimensions/transforms, modifier stack, mesh topology, UV layers, normals/smoothing, vertex groups, shape keys, materials, and any armature/deformation dependencies.
 3. Read project-specific budgets, naming, modular-grid, UV, LOD, collision, and export policy from `AGENT_PROJECT.md` or project evidence.
 4. Do not introduce universal polygon, texture, texel-density, or LOD-reduction budgets when the project has not declared them.
@@ -41,6 +41,7 @@ Before modeling work:
 - Preserve modifier order intentionally; do not reorder unrelated modifiers as cleanup.
 - Treat Geometry Nodes as part of modeling when they generate or transform geometry, but do not create a separate Geometry Nodes profile unless the project requires a specialized node-system policy.
 - When export requires realized/evaluated geometry, validate the evaluated result rather than assuming the source mesh matches it.
+- Verify geometry components, sockets and attributes before processing node output as a mesh. Check operator registration and context for version-specific modeling tools.
 
 ## Transforms, origins, and dimensions
 

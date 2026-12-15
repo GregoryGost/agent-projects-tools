@@ -1,4 +1,4 @@
 interface:
-  display_name: "Blender 5.2 Core"
-  short_description: "Blender bpy data model, context, modes and Undo"
-  default_prompt: "Use $blender-core for Blender 5.2 bpy/data-block semantics, context and modes, BMesh, transforms, evaluated data, Undo, file state, and Blender-side review."
+  display_name: "Blender Core"
+  short_description: "Blender 5.2 LTS and 5.3 Python, Editor and CLI workflows"
+  default_prompt: "Use $blender-core to choose the correct Blender process, verify the project version and work with bpy, RNA, BMesh, mathutils and evaluated data. Preserve live state and validate the result."

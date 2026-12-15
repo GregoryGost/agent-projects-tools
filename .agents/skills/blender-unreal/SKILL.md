@@ -1,11 +1,11 @@
 ---
 name: blender-unreal
-description: "Use for Blender 5.2.x to UE 5.9.x mesh, material, collision, skeleton, animation and reimport workflows."
+description: "Use for Blender 5.2 LTS or 5.3 to UE 5.9.x mesh, material, collision, skeleton, animation and reimport workflows."
 ---
 
 # Blender → Unreal Engine
 
-Use only for Blender 5.2.x and Unreal Engine 5.9.x within the enabled **Blender → Unreal Engine Profile** in `AGENT_PROJECT.md`. Require the exact `blender_unreal.md + blender-unreal` pair and supported version in that section even with stack or list selection.
+Use only for export from Blender 5.2.x LTS or 5.3.x to Unreal Engine 5.9.x within the enabled **Blender → Unreal Engine Profile** in `AGENT_PROJECT.md`. Require the exact `blender_unreal.md + blender-unreal` pair and supported version in that section even with stack or list selection.
 
 ## Required Dependencies
 

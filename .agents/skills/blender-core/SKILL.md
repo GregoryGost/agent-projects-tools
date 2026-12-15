@@ -1,13 +1,11 @@
 ---
 name: blender-core
-description: "Use for Blender 5.2 bpy data model, context/modes, datablocks, transforms, depsgraph, BMesh, Undo, file state, and Blender-side review."
+description: "Use for Blender 5.2 LTS and 5.3 Python automation, bpy, RNA, BMesh, mathutils, evaluated data, Editor state and background CLI workflows."
 ---
 
-# Blender 5.2 Core
+# Blender Core
 
-Use this skill for Blender 5.2 implementation/review that depends on Blender's object/data-block model, `bpy`, BMesh, context, modes, transforms, evaluated data, Undo, saving, or data ownership.
-
-Priority verified target: Blender `5.2.2 LTS`. The portable profile covers Blender `5.2.x` only after the exact runtime version is confirmed.
+Use for Blender `5.2.x` LTS or `5.3.x`. Respect the selected project line, exact pins and the actual runtime. A reference build such as `5.2.2 LTS` does not establish a different build's behavior.
 
 ## Required Dependencies
 
@@ -19,17 +17,18 @@ The mutual `blender_core.md ↔ blender-core` pair is intentional; both artifact
 
 ## Workflow
 
-1. Read `AGENT_PROJECT.md` and confirm the Blender 5.2 patch.
+1. Read `AGENT_PROJECT.md`. Match the requested state to the live Editor, a background Blender job or an approved standalone module. Check the actual patch and relevant RNA in that process.
 2. Inspect the affected file/scene/collection/object/data-block relationships and save state.
 3. Identify context/mode/selection/active-object requirements before operators.
 4. Identify shared data-blocks, linked libraries, topology-dependent data, parenting, constraints, modifiers, and animation dependencies before mutation.
 5. Choose the narrowest Blender API boundary: operator, direct data API, BMesh, evaluated depsgraph, or specialized active overlay.
 6. Make one bounded logical change.
-7. Update/evaluate as required and inspect the result.
+7. Update and inspect the result in the correct space and frame. Validate exports separately from the scene. Report the build, target, observed outcome and any checks left unverified.
 8. Preserve incidental user state and save only when the workflow requires it.
 
-Load references:
+Read the relevant procedures before acting.
 
+- [Python execution, RNA and background jobs](references/python-execution.md).
 - `references/data-model-and-lifetime.md`.
 - `references/context-modes-mesh-and-undo.md`.
 - `references/files-transforms-and-evaluation.md`.
@@ -44,7 +43,7 @@ Load references:
 - Edit Mode mesh work uses the Edit BMesh boundary.
 - Evaluated data is different from source data.
 - Shared data-block edits can affect multiple Objects.
-- Blender's embedded Python owns `bpy`; do not require a standalone `bpy` package for normal Editor/MCP work.
+- The Editor and CLI provide embedded `bpy`. An active `blender-mcp` can run that same API in the connected Editor. Direct CLI work needs no MCP.
 - Keep Blender API calls on a safe Blender-owned lifetime/thread boundary.
 
 ## Guardrails

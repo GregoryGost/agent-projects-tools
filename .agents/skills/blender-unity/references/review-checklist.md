@@ -2,7 +2,7 @@
 
 ## Version/project
 
-- [ ] Blender 5.2 patch is known.
+- [ ] Blender patch matches the 5.2 LTS or 5.3 project selection. Exporter options and preset were checked in that process.
 - [ ] Unity 6000.3 patch is read from the project.
 - [ ] Render pipeline/target platforms/import conventions were inspected.
 

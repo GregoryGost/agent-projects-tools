@@ -28,23 +28,18 @@ If the intended file is already open, keep using that live process unless the wo
 
 ## execute_blender_code
 
-The code runs in Blender's Python environment with full `bpy` access.
+The code runs in Blender's Python environment with `bpy` access. Respect the project's execution policy before sending code. Treat each request as self-contained. Scene changes can persist between calls even if Python names do not. If a call times out, inspect actual state before deciding whether a retry is safe.
 
-Good pattern:
+After identifying a unique local object in the intended scene, this example returns its name. Replace the illustrative name with the verified one.
 
 ```python
 import bpy
 
-obj = bpy.data.objects.get("VerifiedName")
-if obj is None:
-    raise RuntimeError("target not found")
-
-# one bounded logical change
-
-result = {
-    "object": obj.name,
-    "value": "...",
-}
+matches = [obj for obj in bpy.context.scene.objects
+           if obj.name == "VerifiedName" and obj.library is None]
+if len(matches) != 1:
+    raise RuntimeError("Expected one local object in the active scene")
+result = {"object": matches[0].name, "version": bpy.app.version_string}
 ```
 
 Return JSON-friendly structured evidence.
@@ -73,6 +68,6 @@ If UI state is the requested result, leave the intentional change.
 
 ## Background CLI
 
-`*_for_cli` opens an on-disk blend file in a background Blender lifecycle.
+`*_for_cli` launches a separate background job. Check how the selected implementation prepares its input. A synchronized copy can include unsaved edits, while the named disk file may be older. Confirm which revision the job actually used. Do not infer this from the tool suffix, a matching path or the live Editor's version.
 
-Use it for deliberate batch/headless work, not as an automatic fallback from a failed live session.
+Use it for deliberate batch work. When the task specifically targets a saved revision, direct Blender CLI can read that revision independently under the project's execution policy. Neither route may replace a failed live mutation or bypass code restrictions.

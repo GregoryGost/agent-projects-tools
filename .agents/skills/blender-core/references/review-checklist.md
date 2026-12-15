@@ -2,9 +2,10 @@
 
 ## Version and scope
 
-- [ ] Exact Blender 5.2 patch is known.
+- [ ] Exact 5.2 LTS or 5.3 patch and relevant RNA match the selected profile.
+- [ ] Live state, background inputs and standalone module state are distinguished.
 - [ ] Active profile and project policy were read.
-- [ ] A standalone `bpy` package was not assumed for normal Blender Editor work.
+- [ ] Embedded Python and direct CLI work need no standalone `bpy` installation.
 
 ## Data ownership
 
@@ -26,9 +27,12 @@
 - [ ] Coordinate spaces are not conflated.
 - [ ] Transform application is intentional.
 - [ ] Evaluated data is used when final modifier/deformation state matters.
+- [ ] Owned BMesh and temporary evaluated data were released, with live edit data preserved.
 
 ## Persistence
 
 - [ ] Save path/state is known.
 - [ ] Save/overwrite is intentional.
 - [ ] Undo behavior is bounded and reviewable.
+- [ ] Reader compatibility, effective project paths and library dependencies were checked where relevant.
+- [ ] Background jobs terminated and checks cover actual results from this run.

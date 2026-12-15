@@ -1,4 +1,4 @@
 interface:
   display_name: "Blender → Unreal Engine"
-  short_description: "Blender 5.2 asset delivery to Unreal Engine 5.9"
-  default_prompt: "Use $blender-unreal for Blender 5.2.x to UE 5.9.x mesh, material, collision, skeleton, animation and reimport workflows. Report Blender, exported-file and Unreal verification separately, including any unavailable destination checks."
+  short_description: "Blender 5.2 LTS and 5.3 delivery to Unreal Engine 5.9"
+  default_prompt: "Use $blender-unreal for Blender 5.2 LTS or 5.3 to UE 5.9.x mesh, material, collision, skeleton, animation and reimport workflows. Report Blender, exported-file and Unreal verification separately, including any unavailable destination checks."

@@ -101,7 +101,7 @@
 14. Для параметризуемой SVG-графики во Vue активируйте `vue3-typescript-vite`, профиль `vue-svg-graphics` и exact `vue_svg_graphics.md + vue-svg-graphics-expert` pair. CSS, CSS animation, Tailwind, UI validation и testing остаются отдельными опциональными overlays.
 15. Для custom/contrib nodes Node-RED используйте TypeScript-стандарт: одновременно активируйте `typescript-core`, `node-red-contrib`, exact `typescript_core.md + typescript-core` и `node_red_contrib.md + node-red-contrib-expert` pairs. Runtime source хранится в `.ts`, Node-RED загружает сгенерированный `.js`; project-owned postbuild или явно эквивалентный workflow собирает/валидирует Node-RED artifacts после компиляции, а канонический `.agents/skills/node-red-contrib-expert/scripts/node-red-postbuild.mjs` используется только как переносимый источник для проектной копии. Node-RED runtime/component tests подключаются отдельным `node-red-contrib-testing` profile, а Jest/browser/separate-process E2E остаются независимыми overlays.
 16. Для TypeScript Fastify 5.x активируйте профиль `fastify` с точными парами `fastify.md + fastify-expert` и `typescript_core.md + typescript-core`. Зафиксируйте подтверждённый runtime, версии плагинов, composition, HTTP/schema/lifecycle и testing policies; JavaScript-only не поддерживается этим профилем.
-17. Для Blender 5.2 используйте профильные пары `blender-core`, `blender-modeling`, `blender-materials-texturing`, `blender-rigging-animation`, `blender-mcp` и `blender-unity` только по фактической области задачи. `blender-core` является базой предметных Blender-профилей; официальный `blender-mcp` остаётся независимым automation overlay, а `blender-unity` задаёт Blender-side контракт подготовки ассетов для Unity без переноса Unity-owned importer/runtime state в Blender.
+17. Для Blender 5.2 LTS и 5.3 укажите версию проекта и способ запуска. Выберите `blender-core` для работы с данными, профильные пары для конкретной задачи и `blender-mcp` только при использовании официального Blender Lab MCP. Профили `blender-unity` и `blender-unreal` отвечают за подготовку ассетов и проверку передачи в соответствующий движок.
 18. Для Unreal Engine 5.9 выберите нужные пары из раздела «Unreal Engine 5.9» и перенесите все их обязательные зависимости. В каждой выбранной секции сохраните версию и точную пару. Для `blender-unreal` укажите также версию Blender и условия передачи ассетов.
 
 `AGENT_PROJECT.md` описывает возможности проекта, активные материалы и project-specific policy, но сам по себе не разрешает side effects. Максимальная область разрешённых действий определяется текущим сообщением пользователя через `request_routing.md`; активные rules/skills могут только сузить эту область, но не расширить её. Перед mutation каждое планируемое действие должно удовлетворять и request-routing gate, и всем применимым активным материалам.
@@ -263,10 +263,10 @@ max_concurrent_threads_per_session = 4
 | Unity 6.3 | `unity_core.md`, `unity-core`, `unity_editor.md`, `unity-editor`, `unity_testing.md`, `unity-testing` для Unity 6000.3.x runtime/Editor/test boundaries |
 | Official Unity CLI | `unity_cli.md`, `unity-cli` для официального Unity CLI; priority baseline `1.0.0-beta.10`, `unity mcp`/live Editor + Pipeline command discovery, batch/CI fallback и routed side effects |
 | Unreal Engine 5.9 | 17 профилей движка для C++, Blueprints, сборки, игрового кода, контента, редактора, тестов, профилирования и Unreal MCP. Состав и зависимости приведены в разделе «Unreal Engine 5.9» |
-| Blender 5.2 | `blender_core.md`, `blender-core`, `blender_modeling.md`, `blender-modeling`, `blender_materials_texturing.md`, `blender-materials-texturing`, `blender_rigging_animation.md`, `blender-rigging-animation` для Blender 5.2.x data model и asset authoring |
-| Official Blender Lab MCP | `blender_mcp.md`, `blender-mcp` для официального Blender Lab MCP; priority baseline `1.0.3`, live Editor first, scene/docs/screenshot inspection, bounded `bpy` execution и headless fallback |
-| Blender → Unity | `blender_unity.md`, `blender-unity` для Blender 5.2.x → Unity 6000.3.x asset boundary: FBX, scale/axes, mesh/UV/normals, textures/material data, rigs/animation, blend shapes, LOD и import validation |
-| Blender → Unreal Engine | `blender_unreal.md + blender-unreal` для подготовки ассетов в Blender 5.2.x и проверки передачи в UE 5.9.x |
+| Blender 5.2 LTS и 5.3 | `blender_core.md + blender-core` для Python API и CLI. Предметные пары `blender_modeling.md + blender-modeling`, `blender_materials_texturing.md + blender-materials-texturing` и `blender_rigging_animation.md + blender-rigging-animation` |
+| Official Blender Lab MCP | `blender_mcp.md + blender-mcp` для инспекции сцены, снимков редактора и выполнения Python в подключённом Blender. Базовая версия MCP — `1.0.3` |
+| Blender → Unity | `blender_unity.md + blender-unity` для подготовки ассетов в Blender 5.2 LTS или 5.3 и проверки импорта в Unity 6000.3.x |
+| Blender → Unreal Engine | `blender_unreal.md + blender-unreal` для подготовки ассетов в Blender 5.2 LTS или 5.3 и проверки передачи в UE 5.9.x |
 | Go: язык, тесты, Huma v2 | `go_core.md`, `go-core` (идиоматичный Go, API, конкурентность, жизненный цикл, модули/сборка, производительность); `go_testing.md`, `go-testing` (unit, `httptest`, race/fuzz и benchmark regression); `go_huma_v2.md`, `go-huma-v2` (типизированные HTTP API, OpenAPI 3.1) |
 | Go: CGO и native ABI | `go_cgo.md` + `go-cgo`: указатели, pinning, allocator ownership, native callbacks/threads, FD/handles, ABI, runtime lifecycle, сборка и измерения; обязательные пары `go_core.md + go-core` и `c_core.md + c-core` |
 | Go: observability, security, outgoing HTTP | `go_observability.md` + `go-observability` (логи, метрики, трассы); `go_security.md` + `go-security` (фиксированная проектная модель риска и security review); `go_http_client.md` + `go-http-client` (стандартный `net/http`, таймауты, retries и тестирование) — независимые опциональные профили |
@@ -480,7 +480,7 @@ Unity CLI может одной командой затрагивать прое
 | [`unreal_ai.md`](.agents/rules/unreal_ai.md) + [`unreal-ai`](.agents/skills/unreal-ai/SKILL.md) | Поведение NPC, StateTree, EQS, навигация, Smart Objects и Mass | `unreal-gameplay` |
 | [`unreal_world.md`](.agents/rules/unreal_world.md) + [`unreal-world`](.agents/skills/unreal-world/SKILL.md) | World Partition, стриминг, Data Layers, HLOD, Landscape и PCG | `unreal-core` |
 | [`unreal_performance.md`](.agents/rules/unreal_performance.md) + [`unreal-performance`](.agents/skills/unreal-performance/SKILL.md) | Unreal Insights, время кадра, память, загрузка и регрессии | `unreal-core` |
-| [`blender_unreal.md`](.agents/rules/blender_unreal.md) + [`blender-unreal`](.agents/skills/blender-unreal/SKILL.md) | Экспорт из Blender 5.2, геометрия, материалы, скелет и повторный импорт в UE 5.9 | `blender-core` |
+| [`blender_unreal.md`](.agents/rules/blender_unreal.md) + [`blender-unreal`](.agents/skills/blender-unreal/SKILL.md) | Экспорт из Blender 5.2 LTS или 5.3, геометрия, материалы, скелет и повторный импорт в UE 5.9 | `blender-core` |
 
 ### Как выбрать набор
 
@@ -488,7 +488,7 @@ Unity CLI может одной командой затрагивать прое
 - Для нативного модуля нужны `unreal-core`, `unreal-build`, `unreal-cpp`, `cpp-20` и `cpp-core`. Заполните C++20 Profile для соответствующих целей. Общие библиотеки могут сохранять свой контракт C++17. CMake выбирается отдельно для использующих его компонентов.
 - Для реплицируемой способности нужны `unreal-core`, `unreal-gameplay`, `unreal-gas` и `unreal-networking`. Добавьте набор для языка реализации. Локальная способность может обойтись без сетевого профиля.
 - Для проверки производительности достаточно `unreal-core` и `unreal-performance`. Для организации тестовых запусков добавьте `unreal-testing`. В отчёте различайте сборку Editor, PIE и запуск упакованного приложения на целевом устройстве.
-- Для экспорта из Blender 5.2.x в UE 5.9.x используйте `blender-core` и `blender-unreal`. Профили UE выбирайте отдельно для импорта и редактирования на стороне движка. Успешный экспорт сам по себе не подтверждает результат импорта.
+- Для экспорта из Blender 5.2 LTS или 5.3 в UE 5.9.x используйте `blender-core` и `blender-unreal`. Профили UE выбирайте отдельно для импорта и редактирования на стороне движка. Успешный экспорт сам по себе не подтверждает результат импорта.
 
 ### Работа с редактором
 
@@ -496,22 +496,29 @@ Unity CLI может одной командой затрагивать прое
 
 Для графов доступность Graph DSL проверяется по текущему набору инструментов. Для профилирования различайте инструменты редактора и отдельный сервер Unreal Insights. При подключении материалов установка SDK, включение плагинов, запуск серверов и изменение клиентских конфигураций автоматически не выполняются.
 
-## Профили Blender 5.2 и Blender → Unity
+## Профили Blender 5.2 LTS и 5.3
 
-Профили Blender разделяют создание ассетов и автоматизацию редактора; предметные области подключаются независимо.
+В `AGENT_PROJECT.md` выберите ветку `5.2.x` LTS или `5.3.x` и укажите источник версии. Сверяйте точную версию запущенного Blender с требованиями проекта. Существующий профиль `Blender 5.2 Core Profile` продолжает действовать для 5.2. Переход на другую ветку требует отдельного решения проекта.
 
-- `blender_core.md + blender-core` — version-bounded база Blender 5.2.x с priority baseline `5.2.2 LTS`: data-block ownership, `bpy`, context/modes, BMesh, transforms, evaluated depsgraph, Undo, save/file state. Для обычной работы в открытом Blender отдельный `pip install bpy` не требуется: `bpy` принадлежит embedded Python Blender.
-- `blender_modeling.md + blender-modeling` — mesh/topology/modifiers, normals/smoothing, UV geometry, origins/transforms, high/low и source LOD workflows. Профиль требует `blender-core`.
-- `blender_materials_texturing.md + blender-materials-texturing` — Images, Shader Nodes/lookdev, texture painting, baking, color spaces, normal maps, masks и channel packing. Профиль требует `blender-core`.
-- `blender_rigging_animation.md + blender-rigging-animation` — Armatures, skinning/weights, constraints, IK/FK, Shape Keys, drivers, Blender 5.2 Actions/Slots, NLA и animation baking. Профиль требует `blender-core`.
-- `blender_mcp.md + blender-mcp` — независимый automation overlay для официального Blender Lab MCP. Priority baseline — `1.0.3`; для уже открытого файла используется live Editor first, dedicated summary/docs/screenshot tools применяются для inspection, а сложное authoring выполняется ограниченными `execute_blender_code` вызовами через `bpy`/BMesh. Upstream `WeakSandboxForLLM` не рассматривается как security boundary.
-- `blender_unity.md + blender-unity` — Blender-side integration overlay для Blender 5.2.x → Unity 6.3 / `6000.3.x`, priority baseline `5.2.2 LTS → 6000.3.24f1`: FBX/interchange, physical scale, axis conversion, meshes/normals/UV, texture/material semantics, rigs/animation/Blend Shapes, LOD и proportional import validation. Профиль требует `blender-core`, но `unity-editor`/`unity-cli` остаются optional coordination и отвечают только за Unity-owned state.
+| Задача | Как выполнять |
+|---|---|
+| Работа с открытой сценой, текущим выделением или несохранёнными изменениями | Используйте встроенный Python нужного редактора. Через активный Blender Lab MCP сначала проверьте сеанс и сцену, затем используйте `execute_blender_code` для разрешённых изменений. При потере связи сохраните состояние пользователя. |
+| Генерация ассетов, обработка файлов на диске, пакетный экспорт или CI | Запускайте выбранный Blender в фоновом режиме со скриптом на `bpy`. Для этого достаточно Blender без MCP и отдельной установки `bpy`. Проверяйте код завершения и содержимое полученных файлов. |
+| Встраивание Blender во внешнее приложение Python | Используйте отдельный модуль `bpy`, если проект выбрал такую интеграцию. Он работает со своим состоянием сцены. |
 
-Hard dependencies существуют между repository materials, а Blender executable, embedded Python, official MCP server/add-on и Unity Editor являются runtime/tool requirements. Они проверяются owning profile по project/runtime evidence и не активируют rules/skills автоматически.
+[Правило Blender Core](.agents/rules/blender_core.md) и [навык blender-core](.agents/skills/blender-core/SKILL.md) охватывают `bpy`, RNA, BMesh, `mathutils`, граф зависимостей, Undo и сохранение. [Примеры запуска и проверки](.agents/skills/blender-core/references/python-execution.md) показывают выбор процесса и проверку доступного API. В Blender 5.3 при наличии Blender Project учитывайте его пути, библиотеки ассетов и настройки цвета.
 
-Предметные Blender-профили не требуют друг друга без необходимости. Например, modeling-only задача может активировать `blender-core + blender-modeling`, а material/bake задача — `blender-core + blender-materials-texturing`. `blender-mcp` добавляется только когда агент действительно управляет Blender через официальный MCP.
+К базовой паре подключайте только нужные предметные профили.
 
-Unity-specific данные остаются на своей стороне границы: Blender отвечает за source authoring/export preparation, Unity — за ModelImporter/TextureImporter, runtime Materials/Shaders, Avatar/AnimationClip settings, Prefabs, colliders и `LODGroup`.
+- `blender_modeling.md + blender-modeling` — геометрия, топология, модификаторы, нормали, UV, трансформации и LOD.
+- `blender_materials_texturing.md + blender-materials-texturing` — материалы, текстуры, OpenColorIO, запекание и каналы данных.
+- `blender_rigging_animation.md + blender-rigging-animation` — скелет, веса, ограничения, Shape Keys, Actions и Slots, NLA и запекание анимации.
+- `blender_unity.md + blender-unity` — FBX, масштаб, оси, материалы, скелет, клипы, Blend Shapes и LOD для Unity 6.3 (`6000.3.x`).
+- `blender_unreal.md + blender-unreal` — FBX, glTF и USD, геометрия, коллизии, материалы, скелет, анимация и повторный импорт в UE 5.9.x.
+
+Каждая из пяти пар требует активного `blender-core` и его правила. Настройки импорта, материалы и поведение в движке остаются в ведении соответствующих профилей Unity или UE. Проверяйте экспорт и результат импорта отдельно.
+
+`blender_mcp.md + blender-mcp` подключается независимо. Версии сервера, дополнения, редактора и встроенной справки проверяйте отдельно. `WeakSandboxForLLM` не гарантирует изоляцию Python-кода. Подключение профилей само по себе не разрешает установку инструментов и изменение настроек.
 
 ## Профиль TypeScript Fastify 5.x
 

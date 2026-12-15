@@ -1,14 +1,14 @@
-# Blender 5.2 to Unity 6.3 asset pipeline rules
+# Blender to Unity 6.3 asset pipeline rules
 
 Apply this rule only when `AGENT_PROJECT.md` declares the `blender-unity` profile active, or when this source artifact is maintained directly in the template repository.
 
-This is a Blender-side integration overlay for preparing graphical assets for Unity 6.3 / `6000.3.x`. The priority verified baseline is Blender `5.2.2 LTS` with Unity `6000.3.24f1`.
+Use Blender 5.2.x LTS or 5.3.x for asset preparation targeting Unity 6.3 / `6000.3.x`. The `5.2.2 LTS` and `6000.3.24f1` reference builds do not establish compatibility of other combinations.
 
 ## Required skills
 
 Use together with:
 
-- `blender-core`;
+- `blender-core`.
 - `blender-unity`.
 
 Required base rule:
@@ -21,7 +21,7 @@ The mutual `blender_unity.md ↔ blender-unity` pair is intentional.
 
 Before changing the Blender→Unity asset boundary:
 
-1. Confirm the exact Blender 5.2 patch.
+1. Match the exact Blender patch to `blender-core`. Confirm the exporter implementation, available RNA options and preset in the selected process.
 2. Confirm Unity `6000.3.x` and exact patch from the target project's `ProjectSettings/ProjectVersion.txt`.
 3. Inspect the project's render pipeline/packages, existing ModelImporter/TextureImporter conventions, asset naming/layout, materials/shaders, rigs/animation setup, LOD conventions, and target platforms.
 4. Read the project's Blender source/export policy and export preset when present.

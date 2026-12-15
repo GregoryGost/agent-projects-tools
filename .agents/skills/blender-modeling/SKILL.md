@@ -1,11 +1,11 @@
 ---
 name: blender-modeling
-description: "Use for Blender 5.2 mesh modeling, topology, modifiers, normals, UVs, transforms/origins, high-low workflows, source LODs, and modeling validation."
+description: "Use for Blender 5.2 LTS and 5.3 mesh modeling, topology, modifiers, normals, UVs, transforms/origins, high-low workflows, source LODs, and modeling validation."
 ---
 
-# Blender 5.2 Modeling
+# Blender Modeling
 
-Use this skill for Blender 5.2 mesh authoring and review.
+Use this skill for Blender mesh authoring and review.
 
 ## Required Dependencies
 
@@ -15,20 +15,20 @@ Required skills:
 
 Required rules:
 
-- `.agents/rules/blender_core.md`;
+- `.agents/rules/blender_core.md`.
 - `.agents/rules/blender_modeling.md`.
 
 The mutual `blender_modeling.md ↔ blender-modeling` pair is intentional.
 
 ## Workflow
 
-1. Confirm the active Blender 5.2 profile and exact patch.
+1. Match the exact patch and execution target to the active `blender-core` profile.
 2. Inspect dimensions/transforms, topology, modifier stack, normals/smoothing, UV layers, materials, Shape Keys, vertex groups, and rig dependencies.
 3. Read project budgets/naming/modular-grid/UV/LOD policies.
 4. Decide whether the requested result should remain procedural/non-destructive or become finalized geometry.
 5. Make the smallest topology/modifier/UV change that satisfies the asset intent.
 6. Validate source and evaluated mesh state, shading, UVs, dimensions, and dependent data.
-7. Apply optional material/rig/MCP/Unity overlays only when active.
+7. Apply optional material, rigging, MCP or engine profiles only when active.
 
 Load:
 
