@@ -4,6 +4,7 @@ import math
 from pathlib import Path
 import runpy
 
+import bmesh
 import bpy
 
 
@@ -38,6 +39,33 @@ for factor, spans in ((0, []), (1, [(-1, 0)]), (1, [(0, 16)])):
     else:
         raise AssertionError("invalid input accepted")
 assert before == (len(bpy.data.meshes), len(cube.data.vertices), cube.matrix_world.copy())
+
+# A second object may expose stale modifier output while the first edits their mesh.
+linked = cube.copy()
+bpy.context.scene.collection.objects.link(linked)
+linked.select_set(False)
+bpy.context.view_layer.objects.active = cube
+cube.select_set(True)
+bpy.ops.object.mode_set(mode="EDIT")
+try:
+    bpy.context.view_layer.update()
+    assert linked.mode == 'OBJECT' and linked.data.is_editmode
+    edit_mesh = bmesh.from_edit_mesh(cube.data)
+    edit_mesh.verts.ensure_lookup_table()
+    edit_mesh.verts[0].co.x = 6.0
+    try:
+        measure(linked.name, 10, [])
+    except ValueError as error:
+        assert "shared mesh" in str(error), error
+    else:
+        raise AssertionError("accepted a mesh being edited through another object")
+    assert cube.mode == 'EDIT' and linked.data.is_editmode
+    bmesh.update_edit_mesh(cube.data)
+finally:
+    bpy.ops.object.mode_set(mode="OBJECT")
+bpy.context.view_layer.update()
+result = measure(linked.name, 10, [])
+assert math.isclose(result["world_size_mm"][1], 200, abs_tol=0.001), result
 
 mesh = bpy.data.meshes.new("Triangle")
 mesh.from_pydata([(0, 0, 0), (3, 4, 0), (0, 4, 0)], [], [(0, 1, 2)])

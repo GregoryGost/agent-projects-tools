@@ -16,6 +16,9 @@ def measure(name, mm_per_unit, spans):
     if len(matches) != 1 or matches[0].type != 'MESH' or matches[0].mode != 'OBJECT':
         raise ValueError("expected one unambiguous mesh object in Object Mode")
     obj = matches[0]
+    # A linked duplicate can remain in Object Mode while its shared mesh is edited.
+    if obj.data.is_editmode:
+        raise ValueError("shared mesh is in Edit Mode, evaluated geometry may be stale")
     graph = ctx.evaluated_depsgraph_get()
     evaluated = obj.evaluated_get(graph)
     if not evaluated.is_evaluated:

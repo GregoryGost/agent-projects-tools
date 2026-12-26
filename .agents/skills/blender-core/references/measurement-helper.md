@@ -1,6 +1,6 @@
 # Evaluated mesh diagnostic
 
-The optional `scripts/measure_geometry.py` reads one unambiguous Object Mode mesh in the current view layer. Verify the approved Blender binary, file, dependency paths, exact patch and active execution policy first. Inspect the script before use. Do not run tools with side effects forbidden by the request. The script does not invoke operators, change frame or selection, realize instances, save a scene or write an output file. The host can have separate effects such as caches.
+The optional `scripts/measure_geometry.py` reads one unambiguous Object Mode mesh in the current view layer. It rejects a shared mesh in Edit Mode even if the named object is in Object Mode. Pending edits through another object may be absent from the evaluated result. Leave the editor state intact and defer that measurement until a stable revision is available. Verify the approved Blender binary, file, dependency paths, exact patch and active execution policy first. Inspect the script before use. Do not run tools with side effects forbidden by the request. The script does not invoke operators, change frame or selection, realize instances, save a scene or write an output file. The host can have separate effects such as caches.
 
 For an authorized background read of a trusted saved scene the command shape from this skill directory is
 
