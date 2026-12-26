@@ -5,6 +5,13 @@ import math
 import sys
 
 
+def unique_keys(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("duplicate observation field")
+    return result
+
+
 def point(row, field):
     values = row[field]
     if (not isinstance(values, list) or len(values) != 2 or
@@ -19,6 +26,8 @@ def compare(rows):
     views = {}
     seen = set()
     for row in rows:
+        if not isinstance(row, dict) or set(row) != {"view", "id", "group", "observed", "projected"}:
+            raise ValueError("expected view, id, group, observed and projected for each point")
         view, feature, group = row["view"], row["id"], row["group"]
         if not all(isinstance(s, str) and s.strip() == s and s for s in (view, feature)):
             raise ValueError("provide a view and feature ID without outer whitespace")
@@ -50,6 +59,6 @@ def compare(rows):
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(compare(json.load(sys.stdin)), allow_nan=False, indent=2))
+        print(json.dumps(compare(json.load(sys.stdin, object_pairs_hook=unique_keys)), allow_nan=False, indent=2))
     except (ValueError, KeyError, TypeError, OverflowError) as exc:
         sys.exit(f"Invalid comparison input: {exc}")

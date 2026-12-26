@@ -79,6 +79,12 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(summary["front"]["check"]["points"][0]["dy_px"], -4)
         self.assertIsNone(summary["side"]["check"]["rms_px"])
 
+    def test_ambiguous_point_cannot_be_promoted_to_check(self):
+        duplicate = ('[{"view":"front","id":"a","group":"fit","group":"check",'
+                     '"observed":[0,0],"projected":[0,0]}]')
+        self.assertNotEqual(self.compare(duplicate).returncode, 0)
+        self.assertNotEqual(self.compare([dict(self.fit, units="mm")]).returncode, 0)
+
     def test_reject_reused_landmarks_and_invalid_numbers(self):
         for rows in ([], [self.fit, dict(self.fit, group="check")],
                      [dict(self.fit, observed=[False, 5])],
@@ -116,6 +122,17 @@ class DrawingTests(unittest.TestCase):
         self.assertEqual(self.run_check(1)["unmatched_features"], ["pitch"])
         self.data["annotations"] = [self.label, dict(self.label, sheet="2")]
         self.assertEqual(len(self.run_check(0)["annotations"]), 2)
+
+    def test_excess_precision_cannot_round_a_mismatch_onto_the_limit(self):
+        self.data["dimensions_mm"]["pitch"] = 100
+        self.label.update(geometry_mm=100, display_mm=99)
+        self.data = json.dumps(self.data).replace('"display_mm": 99',
+                                                 '"display_mm": 100.050000000000000000000000000001')
+        self.run_check(2)
+
+    def test_reject_unit_override(self):
+        self.label["units"] = "cm"
+        self.run_check(2)
 
     def test_ambiguous_or_malformed_data(self):
         self.data["annotations"].append(self.label)

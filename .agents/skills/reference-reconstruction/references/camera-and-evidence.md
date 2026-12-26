@@ -24,7 +24,7 @@ Keep an original ID, reliable date or range, archive/page or file locator, insta
 
 For a 400 × 100 face with a Ø20 through-hole displaced by 10, the outer contour still matches perfectly. Even mask overlap including the hole is about 99%. The bolt axis is still displaced by 10. Include signed axis offsets, local contours and at least one section where visible.
 
-The optional Python 3 helper takes UTF-8 JSON on standard input and writes JSON. Supply one row per named feature and view. Coordinates are `[x,y]` in pixels, top left origin, y down, same crop and undistortion. `fit` includes points used indirectly in the solution. Only independent observations belong to `check`. It computes projected minus observed and Euclidean RMS per view and subset. It does not solve cameras, verify independence, set thresholds or certify accuracy.
+The optional Python 3 helper takes UTF-8 JSON on standard input and writes JSON. Supply one row per named feature and view using exactly the fields shown below. Repeated keys and duplicate feature IDs within a view are rejected. Coordinates are `[x,y]` in pixels, top left origin, y down, same crop and undistortion. `fit` includes points used indirectly in the solution. Only independent observations belong to `check`. It computes projected minus observed and Euclidean RMS per view and subset. It does not solve cameras, verify independence, set thresholds or certify accuracy.
 
 ```json
 [

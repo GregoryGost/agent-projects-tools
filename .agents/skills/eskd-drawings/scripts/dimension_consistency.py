@@ -1,6 +1,6 @@
 """Compare prepared linear dimensions in mm. Never interprets a CAD file or standard."""
 
-from decimal import Decimal
+from decimal import Decimal, Inexact, localcontext
 import json
 import sys
 
@@ -20,6 +20,8 @@ def identifier(row, key):
 
 
 def compare(data):
+    if not isinstance(data, dict) or set(data) != {"source_revision", "dimensions_mm", "annotations"}:
+        raise ValueError("expected source_revision, dimensions_mm and annotations")
     revision = identifier(data, "source_revision")
     source = data["dimensions_mm"]
     rows = data["annotations"]
@@ -30,7 +32,11 @@ def compare(data):
             raise ValueError("invalid source dimension ID")
         quantity(source, feature)
     seen, matched, results = set(), set(), []
+    fields = {"sheet", "id", "feature", "source_revision", "geometry_mm", "display_mm",
+              "geometry_limit_mm", "display_limit_mm"}
     for row in rows:
+        if not isinstance(row, dict) or set(row) != fields:
+            raise ValueError("invalid annotation fields, normalize all quantities to mm")
         sheet, label, feature = (identifier(row, key) for key in ("sheet", "id", "feature"))
         if (sheet, label) in seen:
             raise ValueError(f"duplicate annotation {sheet}/{label}")
@@ -45,9 +51,12 @@ def compare(data):
                 raise ValueError("comparison limits must be nonnegative")
             measured = quantity(row, field + "_mm")
             if feature in source:
-                delta = measured - quantity(source, feature)
+                # Rounding a difference onto the limit can hide a discrepancy.
+                with localcontext() as context:
+                    context.traps[Inexact] = True
+                    delta = measured - quantity(source, feature)
                 record[field + "_delta_mm"] = str(delta)
-                if abs(delta) > limit:
+                if delta.copy_abs() > limit:
                     issues.append(field + "_mismatch")
         if feature in source:
             matched.add(feature)
