@@ -35,6 +35,7 @@ Load:
 - `references/pbr-images-and-color-space.md`.
 - `references/painting-baking-and-normal-maps.md`.
 - `references/review-checklist.md`.
+- [Industrial surfaces](references/mechanical-assets.md).
 - `references/official-sources.md`.
 
 ## Baseline

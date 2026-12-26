@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mechanical Geometry"
+  short_description: "Datums, dimension evidence and uncertainty"
+  default_prompt: "Use $mechanical-geometry to manage measured, inferred and design geometry, coordinate frames, source traceability and uncertainty across 3D deliverables."

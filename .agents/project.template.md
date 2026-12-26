@@ -76,11 +76,12 @@ If the project type, stack, or intended active profiles cannot be determined wit
 
 ## Agent Roles And Model Selection (Optional)
 
-Keep only when the target project enables delegated authorized executable application/test-code changes. Copy the native definitions for every selected role and every supported delegated client, together with the corresponding runtime adapter and `.agents/rules/subagent_coordination.md`. This policy does not itself configure a running client, grant permission or activate a material. Generated definitions are self-contained; the canonical role sources and generator are maintained in the template repository, not required in target projects.
+Keep only when the target project enables delegation for one or more authorized domains. Copy the native definitions for every selected role and every supported delegated client, together with the corresponding runtime adapter and `.agents/rules/subagent_coordination.md`. This policy does not itself configure a running client, grant permission or activate a material. Generated definitions are self-contained; the canonical role sources and generator are maintained in the template repository, not required in target projects.
 
 - Subagents enabled: <yes / no> (project-wide policy).
 - Delegated clients: <explicit nonempty subset of Supported clients when enabled / none when disabled>. A supported client without delegation may perform only otherwise permitted work; it cannot waive required architecture/DBA/test/review gates. If a required assignment cannot run in the actual client, block the affected scope. Do not silently disable selected roles or the project-wide policy.
-- Delegation scope: authorized executable application/test-code changes only (not documentation-only, comment-only, docstring-only or instruction-only tasks).
+- Delegation domains: <explicit subset of software / 3d-assets / mechanical-cad / engineering-drawings, or none>. Omission preserves software alone. A list replaces that default. Keep software for executable application/test-code implementation. Only selected asset domains permit scoped asset implementation and standalone read-only asset review. Ordinary documentation, comments and instructions remain excluded.
+- Independent asset checks when applicable: <scope, required specialists, evidence, candidate identity and acceptance criteria>. Follow the blind first-pass protocol in `subagent_coordination.md`. Every recheck uses a new no-history assignment. Standalone review always uses `in-session-only` with no writes.
 - Selected roles: <explicit stable role identifiers from the table / none>. A role is selected once, with a binding for each explicitly delegated client. Do not infer selection from installed files; no built-in substitute.
 - Model availability: confirm the selected client, actual role identity, model and effort/thinking contract against the executing runtime/account. Do not claim equivalent cross-vendor reasoning levels or silently substitute.
 - Kimi Code model policy (when delegated): <explicit pool aliases per role or explicit configured pool default / inherit-caller without a pool>; record actual verified thinking configuration. With a multi-entry pool use verified role aliases, or an explicitly selected verified default; with a single-entry pool omit model and verify its pinned default; without a pool omit model and verify the explicitly accepted inherited model/thinking. Recheck effective model and effort at each dispatch, including runtime configuration changes. See the runtime adapter for effort precedence and blocking conditions. There is no per-dispatch effort override in the documented Agent tool. Unresolved mandatory role bindings block affected work.
@@ -100,14 +101,19 @@ Keep only when the target project enables delegated authorized executable applic
 | test_engineer | .codex/agents/test_engineer.toml | gpt-6.2-sol / high | .kimi-code/agents/test-engineer.md | <verified binding / effort> |
 | code_reviewer | .codex/agents/code_reviewer.toml | gpt-6.2-sol / high | .kimi-code/agents/code-reviewer.md | <verified binding / effort> |
 | deep_debugger | .codex/agents/deep_debugger.toml | gpt-6.2-astra / xhigh | .kimi-code/agents/deep-debugger.md | <verified binding / effort> |
+| reference_analyst | .codex/agents/reference_analyst.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/reference-analyst.md | <verified binding / effort> |
+| modeler_3d | .codex/agents/modeler_3d.toml | gpt-6.2-sol / high | .kimi-code/agents/modeler-3d.md | <verified binding / effort> |
+| model_reviewer_3d | .codex/agents/model_reviewer_3d.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/model-reviewer-3d.md | <verified binding / effort> |
+| mechanical_reviewer | .codex/agents/mechanical_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/mechanical-reviewer.md | <verified binding / effort> |
+| eskd_reviewer | .codex/agents/eskd_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/eskd-reviewer.md | <verified binding / effort> |
 
 Remove unused role rows and bindings for clients not explicitly in Delegated clients; retain a verified binding for each selected role in every client where delegation is enabled. Runtime adapter limitations are blockers, not permission to change selection.
 
 ### Delegation And Ownership
 
-- `.agents/rules/subagent_coordination.md` is mandatory when subagents are enabled for authorized code/test changes, even if not listed in Active Rules. Load it before delegation; a missing copy blocks delegation. Send a bounded task packet with current verified predecessor reports, not the parent chat. The primary verifies that copied roles, rules and this profile agree on the handoff contract before dispatch, assigns unique report paths only for authorized local publication; each subagent publishes its own completed report when local persistence applies, and the primary alone validates and indexes results and publishes canonical decisions.
+- `.agents/rules/subagent_coordination.md` is mandatory when subagents are enabled, even if not listed in Active Rules. Load it before delegation; a missing copy blocks delegation. Send a bounded task packet with only permitted current evidence, excluding predecessor conclusions for independent asset reviews and always excluding parent chat. The primary verifies that copied roles, rules and this profile agree on the handoff contract before dispatch, assigns unique report paths only for authorized local publication; each subagent publishes its own completed report when local persistence applies, and the primary alone validates and indexes results and publishes canonical decisions.
 - Before delegating a scoped code-change workflow, the primary decides whether architecture is needed, records the Architecture Gate state and dependencies, determines required test/review roles based on risk and the active project policy, and verifies allowed side effects. Spawn only relevant agents. The gate applies to the PRIMARY as well as all downstream agents.
-- Every assignment contains original user requirements, authorized scope, verified baseline, applicable project rules/skills, selected model/effort and verified client/native role binding, unique task/assignment/stage/logical report identity, effective persistence mode/authorization, file ownership, safe commands and expected result. The identity is independent of the transport; only authorized local publication gets an assigned disk path. Both returned full reports and publication receipts echo the assigned identity and actual mode per subagent_coordination.md. When architects are selected, downstream assignments additionally require the current approved Architecture Handoff. No role file or subagent delegation can widen request_routing.md permissions.
+- Every assignment contains original user requirements (the neutral excerpt under `request_routing.md` for blind asset assessments), authorized scope, verified baseline, applicable project rules/skills, selected model/effort and verified client/native role binding, unique task/assignment/stage/logical report identity, effective persistence mode/authorization, file ownership, safe commands and expected result. The identity is independent of the transport; only authorized local publication gets an assigned disk path. Both returned full reports and publication receipts echo the assigned identity and actual mode per subagent_coordination.md. When architects are selected, downstream assignments additionally require the current approved Architecture Handoff. For blind asset inspection only, the PRIMARY verifies the complete handoff and any required DBA evidence and transmits just the verified gate details and binding contracts specified by `subagent_coordination.md`. Do not send the approval documents to that inspector. No role file or subagent delegation can widen request_routing.md permissions.
 - The PRIMARY distinguishes requested behavior, necessary safeguards for verified requirements/contracts/invariants, and optional enhancements. Trace material requested behavior to the user's request; require a credible failure and examination of the smallest sufficient alternative only for additional behavior claimed necessary. Do not turn risk analysis or a subagent recommendation into an authorized feature. This check applies with Architecture Gate NOT_REQUIRED as well as APPROVED.
 - Read-only codebase/docs research and neutral diagnosis may support architects while the gate is closed. No downstream implementation plan, test scenario matrix, prototype, code/test change or acceptance can be initiated before APPROVED for the affected scope.
 - Implementation and test file ownership must be disjoint where agents work concurrently. Read-only role instructions are not independent technical sandboxes; stop conflicting writers and verify workspace state.
@@ -124,7 +130,7 @@ Remove unused role rows and bindings for clients not explicitly in Delegated cli
 
 ### Completed Subagent Reports And Local Handoffs
 
-- The primary verifies each role's complete REQUIRED REPORT / REQUIRED HANDOFF against the fresh invocation, logical task/assignment/stage/report identity, role, effective persistence mode, scope, evidence, architecture version and code/test snapshot. Validate in-session reports directly from the correlated result; local receipts require the independently verified complete file. Pass only current relevant predecessor reports or verified exact paths to downstream fresh agents.
+- The primary verifies each role's complete REQUIRED REPORT / REQUIRED HANDOFF against the fresh invocation, logical task/assignment/stage/report identity, role, effective persistence mode, scope, evidence, architecture version and code/test or asset snapshot. Validate in-session reports directly from the correlated result; local receipts require the independently verified complete file. Pass only permitted current relevant predecessor reports or verified exact paths to downstream fresh agents. Withhold reports during blind review.
 - Use in-session reports by default, without handoff directories, Git exclusion or index prerequisites. When `local-ephemeral` is selected and the current request/routing gate permits the narrow local surface, each subagent MUST publish its complete versioned report at its exclusively assigned `.agent-handoffs/<task_scope_id>/` path, creating missing safe root/task/stage directories as needed, and return a bounded receipt to the primary. This includes read-only specialists in the authorized implementation workflow, not read-only user requests. The primary owns `index.md` and canonical decisions, verifies publication before dependent dispatch and reconciles reports before final acceptance. Explicitly report any fallback to complete in-session reports, including failure to update the verified index even if individual reports were published. Do not imply permission to create other task notes, Obsidian entries, worktrees or Git commits.
 - Reports and indexes are secondary evidence, not an authority: old/stale reports cannot satisfy Architecture Gate, independent tester acceptance or review. Follow `.agents/rules/subagent_coordination.md` for publication, provenance, safety and compaction recovery.
 
@@ -273,6 +279,12 @@ Selection examples:
 - `unreal-performance`
 - `blender-core`
 - `blender-modeling`
+- `mechanical-geometry`
+- `reference-reconstruction`
+- `blender-hard-surface`
+- `mechanical-cad`
+- `mechanical-assemblies`
+- `eskd-drawings`
 - `blender-materials-texturing`
 - `blender-rigging-animation`
 - `blender-mcp`
@@ -338,6 +350,7 @@ List only additional rule files active in this project.
 - Game/engine rules: `<unity_core.md / unity_editor.md / unity_testing.md / unity_cli.md / none>`
 - Unreal Engine rules: `<unreal_core.md / unreal_build.md / unreal_cpp.md / unreal_gameplay.md / unreal_editor.md / unreal_blueprints.md / unreal_testing.md / unreal_mcp.md / unreal_networking.md / unreal_gas.md / unreal_ui.md / unreal_rendering.md / unreal_animation.md / unreal_physics.md / unreal_ai.md / unreal_world.md / unreal_performance.md / none>`
 - DCC/asset rules: `<blender_core.md / blender_modeling.md / blender_materials_texturing.md / blender_rigging_animation.md / blender_mcp.md / blender_unity.md / blender_unreal.md / none>`
+- Mechanical and drawing rules: `<mechanical_geometry.md / reference_reconstruction.md / blender_hard_surface.md / mechanical_cad.md / mechanical_assemblies.md / eskd_drawings.md / none>`
 - Framework rules: `<fastify.md / vue3_typescript_vite.md / vue_svg_graphics.md / vue_router.md / pinia.md / vueuse.md / none / other>`
 - Node-RED rules: `<node_red_contrib.md / node_red_contrib_testing.md / none>`
 - Styling rules: `<css.md / css_animation.md / tailwind_css.md / scss_styling.md / none>`
@@ -367,6 +380,7 @@ List only reusable skills active in this project.
 - Game/engine skills: `<unity-core / unity-editor / unity-testing / unity-cli / none>`
 - Unreal Engine skills: `<unreal-core / unreal-build / unreal-cpp / unreal-gameplay / unreal-editor / unreal-blueprints / unreal-testing / unreal-mcp / unreal-networking / unreal-gas / unreal-ui / unreal-rendering / unreal-animation / unreal-physics / unreal-ai / unreal-world / unreal-performance / none>`
 - DCC/asset skills: `<blender-core / blender-modeling / blender-materials-texturing / blender-rigging-animation / blender-mcp / blender-unity / blender-unreal / none>`
+- Mechanical and drawing skills: `<mechanical-geometry / reference-reconstruction / blender-hard-surface / mechanical-cad / mechanical-assemblies / eskd-drawings / none>`
 - Framework skills: `<fastify-expert / vue3-typescript-vite-expert / vue-svg-graphics-expert / vue-router-expert / pinia-expert / vueuse-expert / none>`
 - Node-RED skills: `<node-red-contrib-expert / node-red-contrib-testing / none>`
 - Styling skills: `<css-expert / css-animation-expert / tailwind-expert / scss-expert / none>`
@@ -467,6 +481,9 @@ Use only project-declared commands.
 - Blender version/status validation: `<command/workflow or none>`
 - Blender background validation: `<approved binary, script, expected result and output locations / none>`
 - Blender asset validation: `<command/workflow or none>`
+- Reference alignment and independent checkpoints: `<workflow or none>`
+- Mechanical dimensions, CAD rebuild and assembly motion: `<workflow or none>`
+- Drawing correspondence, standards and export validation: `<workflow or none>`
 - Blender export validation: `<command/workflow or none>`
 - Blender MCP live validation: `<workflow or none>`
 - Blender → Unity import validation: `<workflow or none>`
@@ -1278,6 +1295,61 @@ Keep only for `unreal-performance`. Requires independently active `unreal_core.m
 - Capture policy: `<approved tools and channels, trace ownership, duration, storage, privacy and optional Insights MCP>`
 - Comparison: `<baseline, warmup and cache policy, repeat strategy, tolerated variability and correctness checks>`
 
+## Mechanical Geometry Profile
+
+Keep only when `mechanical-geometry` is active. This pair has no required base profile.
+
+- Active rule/skill: `mechanical_geometry.md + mechanical-geometry`
+- Authoritative representation and use: `<project-specific / unknown / not applicable>`
+- Frames, datums, units and transformation checks: `<project-specific / unknown / not applicable>`
+- Dimension register, sources, revision policy and acceptance limits: `<project-specific / unknown / not applicable>`
+
+## Reference Reconstruction Profile
+
+Keep only when `reference-reconstruction` is active. Requires the active `mechanical_geometry.md + mechanical-geometry` pair and its dependencies.
+
+- Active rule/skill: `reference_reconstruction.md + reference-reconstruction`
+- Subject, date, accepted variants and source priority: `<project-specific / unknown / not applicable>`
+- Camera evidence, reference planes and reliable scale anchors: `<project-specific / unknown / not applicable>`
+- Withheld views, critical landmarks and discrepancy policy: `<project-specific / unknown / not applicable>`
+
+## Blender Hard Surface Profile
+
+Keep only when `blender-hard-surface` is active. Requires the active `blender_modeling.md + blender-modeling` pair and its dependencies.
+
+- Active rule/skill: `blender_hard_surface.md + blender-hard-surface`
+- Feature families, editable sources and required level of detail: `<project-specific / unknown / not applicable>`
+- Silhouette, section, shading and tessellation criteria: `<project-specific / unknown / not applicable>`
+- Approved evaluated mesh, bake and delivery checks: `<project-specific / unknown / not applicable>`
+
+## Mechanical CAD Profile
+
+Keep only when `mechanical-cad` is active. Requires the active `mechanical_geometry.md + mechanical-geometry` pair and its dependencies.
+
+- Active rule/skill: `mechanical_cad.md + mechanical-cad`
+- Native system, version, kernel, units and authoritative model: `<project-specific / unknown / not applicable>`
+- Parameters, design configurations and rebuild checks: `<project-specific / unknown / not applicable>`
+- Exchange formats, healing authorization and mesh deviation limits: `<project-specific / unknown / not applicable>`
+
+## Mechanical Assemblies Profile
+
+Keep only when `mechanical-assemblies` is active. Requires the active `mechanical_geometry.md + mechanical-geometry` pair and its dependencies.
+
+- Active rule/skill: `mechanical_assemblies.md + mechanical-assemblies`
+- Component revisions, configurations and fixed frame: `<project-specific / unknown / not applicable>`
+- Joints, limits, coupled motion and intentional contacts: `<project-specific / unknown / not applicable>`
+- Clearance requirements, uncertainty, inspection method and coverage: `<project-specific / unknown / not applicable>`
+
+## ESKD Drawings Profile
+
+Keep only when `eskd-drawings` is active. This pair has no required base profile.
+
+- Active rule/skill: `eskd_drawings.md + eskd-drawings`
+- Jurisdiction, issue date, applicable editions, amendments and early adoption basis: `<project-specific / unknown / not applicable>`
+- Purpose, document kind, identifiers, template and approval status: `<project-specific / unknown / not applicable>`
+- Geometry authority, dimension sources, drawing stages and revision tracking: `<project-specific / unknown / not applicable>`
+- Native sheets, requested exchange files, print checks and release criteria: `<project-specific / unknown / not applicable>`
+
 ## Blender Core Profile
 
 Keep only when Blender Core is active. Select one supported line and the exact pair. Existing `Blender 5.2 Core Profile` sections remain valid for 5.2. Use that same choice for modeling, materials, rigging and engine export. Keep the existing execution policy when the optional fields below are absent.
@@ -1412,7 +1484,7 @@ Keep only when `blender-unity` is active. Use the Blender Core version for asset
 - Round-trip diagnostic policy: `<only for exporter/data-loss diagnostics / project-specific / none>`
 - Required Blender base rule/skill: `<blender_core.md + blender-core / none>`
 - Active Blender → Unity rule/skill: `<blender_unity.md + blender-unity / none>`
-- Optional active Blender authoring overlays: `<blender-modeling / blender-materials-texturing / blender-rigging-animation / blender-mcp / none>`
+- Optional active Blender authoring overlays: `<blender-modeling / blender-hard-surface / blender-materials-texturing / blender-rigging-animation / blender-mcp / none>`
 - Optional active Unity overlays: `<unity-editor / unity-cli / none>`
 
 

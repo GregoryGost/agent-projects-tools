@@ -40,6 +40,7 @@ Load:
 - `references/rigs-animation-blendshapes-and-lod.md`.
 - `references/export-import-validation.md`.
 - `references/review-checklist.md`.
+- [Machinery and reimport](references/mechanical-assets.md).
 - `references/official-sources.md`.
 
 ## Portable defaults

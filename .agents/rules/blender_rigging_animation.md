@@ -64,6 +64,10 @@ Before rigging or animation work:
 - Keep root/object/armature transform responsibilities clear before export.
 - Root-motion behavior, Humanoid/Generic mapping, and clip splitting are target-engine/project decisions, not Blender-core defaults.
 
+## Mechanical motion
+
+For machinery derive pivots, joint axes, limits and coupled poses from the intended assembly. Keep rigid parts rigid. Separate authored controls, physical simulation and visual deformation. Verify the evaluated result and delivered motion across the relevant travel.
+
 ## Review checklist
 
 - [ ] Rig/control/deform/export responsibilities are explicit.

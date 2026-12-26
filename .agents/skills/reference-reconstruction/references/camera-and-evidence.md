@@ -1,0 +1,42 @@
+# Recovering geometry from incomplete views
+
+## Triage the evidence
+
+Keep an original ID, reliable date or range, archive/page or file locator, instance, side, image size, crop/rotation history, relevant changes, visibility and confidence in identification. Group copies of the same photograph. A mirrored publication can reverse steering or fastener placement. Check lettering and asymmetric details. Catalogue illustrations can be exploded, stylized or reused across revisions. Preserve the project's explicit source priority. Do not force a dated machine and a later replacement into one camera solution.
+
+| Evidence | Useful method | Unresolved risk |
+| --- | --- | --- |
+| One oblique image of a flat flange | Rectify that plane with known planar geometry or justified metric constraints | Out-of-plane geometry remains unconstrained |
+| One view of a housing | Vanishing directions, camera match and explicit hypotheses about parallelism and the principal point | Depth, focal length ambiguity, hidden rear features |
+| Several views with known 3D points | Estimate each camera against 3D–2D correspondences, check alternatives and positive depth | Planar ambiguity, weak baseline, reused fitting data |
+| Overlapping images of one rigid instance | SfM and dense reconstruction with independent scale and check distances | Repetition, glare, weak texture, moving linkages and mixed variants |
+
+## Practical sequence
+
+1. Preserve original pixel coordinates. Account for EXIF orientation, later resizing, cropping, pixel aspect and distortion. Compare in one defined image space. Do not undistort twice. A crop can move the principal point. Do not transfer a phone's nominal focal length directly to an unknown crop.
+2. Pick reliable edges in distinct directions, not chamfer highlights, tire bulges or cast draft. A planar homography can be estimated from at least four suitable nondegenerate correspondences. Recover metric lengths only when supported by the plane's known geometry. One known length alone need not determine an arbitrary perspective transform.
+3. Estimate scale from a known length in a valid reconstruction. Check with an independent span. A rim designation does not fix a loaded tire's outer diameter. Project a circle or its sampled rim to compare an oblique bore. The ellipse centre in perspective need not be the projection of the true circle centre.
+4. For multiple photographs separate moving parts and solve compatible poses. Use overlapping tracks across baselines. Look for wrong matches on repeated fasteners. Hold back a view where possible. If its extrinsics must be fitted, withhold the specific check points from pose estimation too. Label the actual independence achieved.
+5. For a registered scan record scale, alignment primitives, overlap, discarded regions and point-to-surface errors near interfaces. A freely fitted similarity transform can hide scale drift. A nearest-surface metric can miss a shifted repeated hole. Check named features separately.
+6. Fit coarse forms first. Test a mirrored or alternate variant against the most informative unfit feature. Vary plausible line picks, scale and camera settings and report the resulting sensitivity range. Never convert pixel error to uniform millimetres across different depths.
+
+## Diagnostic
+
+For a 400 × 100 face with a Ø20 through-hole displaced by 10, the outer contour still matches perfectly. Even mask overlap including the hole is about 99%. The bolt axis is still displaced by 10. Include signed axis offsets, local contours and at least one section where visible.
+
+The optional Python 3 helper takes UTF-8 JSON on standard input and writes JSON. Supply one row per named feature and view using exactly the fields shown below. Repeated keys and duplicate feature IDs within a view are rejected. Coordinates are `[x,y]` in pixels, top left origin, y down, same crop and undistortion. `fit` includes points used indirectly in the solution. Only independent observations belong to `check`. It computes projected minus observed and Euclidean RMS per view and subset. It does not solve cameras, verify independence, set thresholds or certify accuracy.
+
+```json
+[
+  {"view":"front","id":"A","group":"fit","observed":[30,40],"projected":[30,40]},
+  {"view":"front","id":"B","group":"check","observed":[92,42],"projected":[95,46]}
+]
+```
+
+Run `python3 scripts/reference_comparison.py` from this skill directory with the data on stdin. The example yields 0 px fit RMS and 5 px check RMS. For absent checks expect no independent result.
+
+## Method references
+
+- [Single view metrology](https://www.robots.ox.ac.uk/~vgg/publications/2000/Criminisi00a/) and [fSpy camera matching](https://fspy.io/basics/).
+- [OpenCV pose estimation](https://docs.opencv.org/4.13.0/d5/d1f/calib3d_solvePnP.html), [COLMAP capture and reconstruction](https://colmap.github.io/tutorial.html) and [scale bars](https://agisoft.freshdesk.com/support/solutions/articles/31000148855-coded-targets-and-scale-bars).
+- [Open3D ICP registration](https://www.open3d.org/docs/release/tutorial/t_pipelines/t_icp_registration.html). Verify the actual tool version before relying on defaults.

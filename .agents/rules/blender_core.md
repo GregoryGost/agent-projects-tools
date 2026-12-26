@@ -90,6 +90,10 @@ Use `bpy` in the process that owns the requested state. Follow `request_routing.
 - `blender-unreal` for Blender-to-Unreal Engine asset preparation.
 - `python-core` only when ordinary project Python outside Blender's embedded runtime is actually in scope.
 
+## Measured geometry and session identity
+
+For quantitative work identify the exact live or saved revision, view layer, frame, evaluated object and occurrence transform. Use explicit physical units. Compare the intended geometry in the correct frame. Report unresolved dependency, visibility, procedural or instance coverage. Never silently replace unsaved Editor state with a background read.
+
 ## Review checklist
 
 - [ ] The actual 5.2 LTS or 5.3 patch and execution target match the project and the requested state.

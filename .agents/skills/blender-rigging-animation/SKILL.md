@@ -35,6 +35,7 @@ Load:
 - `references/armatures-skinning-and-controls.md`.
 - `references/actions-slots-shape-keys-and-baking.md`.
 - `references/review-checklist.md`.
+- [Mechanical motion](references/mechanical-assets.md).
 - `references/official-sources.md`.
 
 ## Baseline

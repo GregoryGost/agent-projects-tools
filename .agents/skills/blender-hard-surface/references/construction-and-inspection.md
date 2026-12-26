@@ -1,0 +1,28 @@
+# Building and inspecting machine parts
+
+## Match the construction to the feature
+
+| Region | Starting strategy | Discriminating check |
+| --- | --- | --- |
+| Turned hub or stepped shaft | Revolve an axial section, align bore and shoulder axes, set angular sampling from the target | Axial cut, bore runout, seam normals, silhouette and cap winding |
+| Machined flange | Establish seats, cut bounded holes from the verified pattern, separate machined and cast edges | True centre coordinates, residual web at adjacent cuts, counterbore side and depth |
+| Folded guard | Lay out neutral or reference surface explicitly, bends and reliefs, add thickness on the intended side | Inside/outside radius, return direction, root and end sections, actual clearance |
+| Cast housing | Build section transitions and ribs, blend roots, then represent machined pads and openings | Tangency and highlight flow, parting evidence, wall transitions and flat seating |
+| Stamped panel | Construct large curvature first, then beads, local embossing and hems | Sections across crowns and terminations, pinch, self-contact and thickness |
+
+These are construction hypotheses until documented. Casting draft, shrinkage, bend allowance, cutter access and internal ribs cannot be read from surface finish alone.
+
+## Stack decisions
+
+- Test rotation, parent scale, shear and negative determinants before choosing numeric widths. Do not apply transforms blindly to instances, constraints, animation or linked data.
+- Mirror at a verified datum. Check seam merge distance against nearby distinct vertices and compare exceptional left/right features. Make a circular pattern around a confirmed axis with an explicit phase and count. Preserve nonuniform exceptions.
+- For booleans inspect both operands for invalid shells, coincident surfaces, near-tangent cuts, duplicate faces and insufficient overlap. Choose the solver supported by the actual build and operand conditions. Inspect the resulting loops, cap triangulation and manifold intent after cuts. Do not conceal failed geometry with smoothing.
+- Decide whether a fillet precedes a cut or follows it by the resulting intersections. Bevel width mode, angle, segments, profile, miter and overlap clamping affect realized geometry. Measure the evaluated section. A width field alone does not establish a circular radius. Solidify can vary at tight concave corners. Check both wall sides.
+- Use support loops or creases where subdivision controls the form. Inspect limit-shape shrinkage, poles and dense junctions. Planar n-gons can be acceptable for stable planar hard faces. Verify triangulation before baking or deformation. Avoid tiny triangles on curved transitions.
+- For CAD-derived surfaces preserve trusted split normals where valid. Compare retopologized sections to the original. Align intended sharp boundaries, UV splits and tangent convention with the target bake and import. Revalidate after any normal regeneration.
+
+## Acceptance views
+
+Inspect neutral orthographic views and matching perspective, axial and offset sections, grazing reflection strips and wire overlay. Separate a positional gap (G0 failure), tangent break (G1 failure) and curvature discontinuity (G2 failure). A reflection test is qualitative. A tessellated view cannot certify analytic continuity. Require smooth flow only on intended transitions. Use neutral lighting before paint or wear, then inspect at delivery distance and under the final material. Test representative bevel corners and ends of grooves, not just long straight spans.
+
+See Blender [Boolean](https://docs.blender.org/manual/en/5.3/modeling/modifiers/generate/booleans.html), [Bevel](https://docs.blender.org/manual/en/5.3/modeling/modifiers/generate/bevel.html), [Solidify](https://docs.blender.org/manual/en/5.3/modeling/modifiers/generate/solidify.html), [Subdivision Surface](https://docs.blender.org/manual/en/5.3/modeling/modifiers/generate/subdivision_surface.html) and the [zebra inspection principle](https://docs.mcneel.com/rhino/8mac/help/en-us/commands/zebra.htm). Check the corresponding manual and RNA for the active Blender line.

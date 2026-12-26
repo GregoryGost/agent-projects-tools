@@ -78,6 +78,10 @@ Before material/texture work:
 - `blender-unity` for Unity texture/material transport semantics.
 - `blender-unreal` for Unreal Engine texture and material delivery.
 
+## Industrial surfaces
+
+Separate geometric evidence from paint, finish, wear and lighting assumptions. Check physical texture scale, coating coverage and material transitions at the actual target distance. Never infer a hidden construction feature or a measured surface finish from a baked highlight.
+
 ## Review checklist
 
 - [ ] Image semantic role and color-space treatment are explicit.

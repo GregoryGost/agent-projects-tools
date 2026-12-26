@@ -98,6 +98,66 @@
       }
     },
     {
+      "id": "eskd_reviewer",
+      "description": "Independent read-only review of engineering drawings against applicable ESKD editions, source geometry and exchange files.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "eskd-reviewer"
+      }
+    },
+    {
+      "id": "mechanical_reviewer",
+      "description": "Independent read-only review of mechanical interfaces, CAD validity, dimensional chains and motion envelopes.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "mechanical-reviewer"
+      }
+    },
+    {
+      "id": "model_reviewer_3d",
+      "description": "Independent read-only review of form, hard-surface geometry, topology, shading and delivered 3D assets.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "model-reviewer-3d"
+      }
+    },
+    {
+      "id": "modeler_3d",
+      "description": "Scoped asset author for Blender, mechanical CAD and engineering drawings. No independent approval or project-code ownership.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "high",
+        "disable_request_permissions_tool": false
+      },
+      "kimi": {
+        "name": "modeler-3d"
+      }
+    },
+    {
+      "id": "reference_analyst",
+      "description": "Read-only reconstruction analyst for dated references, variants, independent dimensions and conflicts.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "reference-analyst"
+      }
+    },
+    {
       "id": "simple_implementer",
       "description": "Focused software maintenance engineer: deliver bounded code fixes with proven locality, full correctness and evidence-based regression checks.",
       "codex": {

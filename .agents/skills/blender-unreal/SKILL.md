@@ -31,6 +31,7 @@ Read the relevant procedure before acting. Check the installed version for API a
 - [Export geometry, collision and surfaces](references/geometry-and-surfaces.md)
 - [Skeletons, clips and reimport](references/skeletal-and-reimport.md)
 - [Review checklist](references/review-checklist.md)
+- [Machine assemblies and reimport](references/mechanical-assets.md).
 - [Official sources](references/official-sources.md)
 
 ## Optional coordination

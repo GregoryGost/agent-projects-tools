@@ -100,6 +100,10 @@ Re-import FBX into Blender as a diagnostic when changing exporter presets or inv
 - `unity-editor` for Unity-owned importer/material/prefab/animation settings.
 - `unity-cli` for discovered live Unity Editor validation or batch/CI workflows.
 
+## Machinery and reimport
+
+For mechanical assets verify scale, handedness, axes, pivots, hierarchy and instance placement in the actual Unity import. Compare geometry, materials and collision separately after reimport. A Blender viewport result alone cannot establish Unity behavior.
+
 ## Review checklist
 
 - [ ] Exact Blender and Unity version lines were confirmed.
