@@ -28,6 +28,7 @@ Check the Java Cache Profile in `AGENT_PROJECT.md` for scope and versions. Versi
 
 - Pause a loader after reading old data, commit and invalidate, then resume it. Check the stale result cannot outlive the stated budget.
 - Add both Redis and Caffeine to a fixture and inspect the manager selected at runtime.
+- Delay Redis invalidation and test the next lookup. Force a failed write and verify who observes the failure.
 
 Use only relevant, permitted checks. Report the configuration, concrete observed result, consequence and remaining uncertainty.
 

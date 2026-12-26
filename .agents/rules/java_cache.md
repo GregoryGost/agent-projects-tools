@@ -12,6 +12,6 @@ Select through `java_cache.md` in Active Rules, `java-cache` in Active Stack Pro
 
 - Keep the authoritative store and staleness budget explicit. Include tenant, authorization and representation dimensions in cache identity where relevant.
 - Bound local retention and remote key lifetime. Verify invalidation, stampede controls and failure policy across every writer.
-- Verify the actual provider, serializer and proxy boundary before relying on annotations or defaults.
+- Verify the actual provider, serializer and proxy boundary. Distinguish method return, transaction commit and cache write completion before promising read-after-write consistency.
 
 Use the project's approved checks within the current request. Report evidence for the affected configuration and mark unavailable required checks NOT VERIFIED.
