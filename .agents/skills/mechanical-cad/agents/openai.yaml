@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mechanical CAD"
+  short_description: "Parametric parts, solids and CAD exchange"
+  default_prompt: "Use $mechanical-cad to develop parametric mechanical parts, sketches, B-Rep solids, sheet-metal features and validated CAD exchange."

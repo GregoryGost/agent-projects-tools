@@ -10,8 +10,8 @@ Choose the narrowest applicable mode before acting:
 
 - `implementation`: code, tests, configuration, project assets, serialized resources, or project files may be changed when the request asks to perform work.
 - `local-environment-only`: change explicitly scoped machine-local development tools, SDKs, runtimes, Editors, modules, plugins, tool configuration, or local application state. This mode does not authorize repository/project mutations or external-system mutations unless those surfaces are separately authorized.
-- `review-only`: inspect and report findings; do not create tasks, contexts, or
-  code changes unless the user explicitly changes the mode.
+- `review-only`: inspect and report findings without creating tasks, persistent contexts or changes.
+  The only delegated review exception is transient asset inspection under the selected domains below.
 - `analysis-only`: investigate and explain; do not change files or taskbook
   state.
 - `taskbook-only`: read or update Obsidian task/context/log state only through
@@ -115,10 +115,16 @@ For a combined request, decompose the requested operations and resolve the mode,
 surface, and side-effect gate for each operation independently. Authorization
 for one operation or surface does not imply authorization for another.
 
+### 3D assets, CAD and engineering drawings
+
+- Route an explicit request to build, edit or export these project assets as `implementation`, including an engineering sheet as the deliverable. A request to review a specific asset, drawing or reconstruction against sources is `review-only`. A technical explanation or advice about techniques remains non-delegable. Ordinary documentation, instructions and code keep their existing modes.
+- Only a target with subagents enabled and the matching asset domain explicitly selected may delegate these two asset operations under `subagent_coordination.md`. For `review-only` permit a fresh, transient specialist invocation for inspection and a full in-session report. No persistent task/context, handoff file, index, temporary export, save, scene edit or other write. Check actual effects including auto-save, tool caches and MCP calls. Report any unavailable checks.
+- For mixed work resolve authorization and ownership separately for the source asset, generated representations, drawings and executable code. A request for a review never authorizes fixing the reviewed item. A request for an asset never implies permission to change application code or another deliverable.
+
 ### Local subagent handoff scope
 
 - An explicit request to enable or repair local handoff persistence in a target project authorizes the necessary bounded project setup (mode in `AGENT_PROJECT.md`, coordinated rule/role copies as requested, the target root's Git exclusion and safe creation/verification of `.agent-handoffs/`). Route this setup as `implementation` for the project configuration/local directory, even when no executable code is being changed; do not delegate the setup itself or generate fictional reports.
-- For an authorized executable application/test-code implementation with subagents enabled and `Subagent handoff persistence: local-ephemeral` explicitly selected in the target profile, the necessary task-local handoff writes described by `subagent_coordination.md` are incidental to that authorized workflow. No separate confirmation per directory or report is required. Resolve this narrow surface at the current-message gate (read the target profile to resolve conditional authorization before any handoff mutation) and pass the original current request, its restrictions and the resolved authorization to the assigned roles. A read-only specialist in that workflow may publish its own assigned report and create its necessary handoff directories only; this does not authorize edits to the project code, tests, configuration, other reports, the index, or external systems.
+- For authorized `implementation` of executable application/test code or an explicitly delegated project asset above, with subagents enabled and `Subagent handoff persistence: local-ephemeral` explicitly selected in the target profile, the necessary task-local handoff writes described by `subagent_coordination.md` are incidental to that authorized workflow. No separate confirmation per directory or report is required. Resolve this narrow surface at the current-message gate (read the target profile to resolve conditional authorization before any handoff mutation) and pass the original current request, its restrictions and the resolved authorization to the assigned roles. A read-only specialist in that workflow may publish its own assigned report and create its necessary handoff directories only; this does not authorize edits to the project code, tests, configuration, other reports, the index, or external systems.
 - The selection alone never authorizes writes on a question-only, status-only, analysis-only, review-only, documentation-only, comment-only, instruction-only or otherwise non-delegable request. Explicit user restrictions, other applicable rules and actual sandbox permissions still win. Neither a parent message nor an existing directory grants extra permission. If the root is unsafe, not excluded from Git, or unwritable, do not repair project configuration or override restrictions incidentally: report the fallback and use the permitted in-session workflow. No handoff rule grants permission for taskbook/wiki writes, commits, exports, cleanup or unrelated filesystem mutations.
 
 ## Surface and side-effect gate

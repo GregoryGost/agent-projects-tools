@@ -1,0 +1,7 @@
+# Industrial surfaces
+
+- Start with a surface map tied to the part revision. Identify observed substrate, preparation, coating and condition. Distinguish cast texture from machined seats, sheet faces from rolled edges, and molded rubber from metal. Keep inferred materials and decorative wear editable.
+- In a metalness workflow evaluate the exposed top layer. Opaque paint over steel is normally dielectric. Exposed clean steel may be metallic. Oxide, mud, oil films and wet rubber have different optical responses. Model actual layering or the project's approximation. Do not sample illuminated reference pixels as albedo or prescribe one roughness value to a class.
+- Relate directional tool marks, cast grain, tread features and printed lettering to known dimensions. Preserve orientation and side specificity. Use geometry for silhouette, contact and explicit features. Use detail normals or roughness for fine relief after checking sampling and mip behavior.
+- Trace plausible wear to contact, gravity, drainage, handling and service history. Curvature or ambient occlusion masks are starting points only. Avoid symmetric edge wear, uniform rust and speculative restoration details on a dated reconstruction.
+- Inspect neutral illumination and the intended engine lighting. Check linear data channels, map packing, mirrored tangent basis, texel scale, seams, distant shimmer and repeated instances. Keep rendered evidence separate from reference originals.

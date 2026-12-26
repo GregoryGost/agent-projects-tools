@@ -1,0 +1,7 @@
+# Mechanical motion
+
+1. Preserve a documented rest configuration and parent space. Define pivot origins and positive motion directions from actual hinge lines and bearing axes. Check local versus world constraint space, scaled parents, inherited transformations and mirrored signs.
+2. Prefer rigid transforms or rigid bone attachment for rigid bodies. Avoid blended weights across metal joints. For a telescoping actuator solve orientation between attachment centres and extension along the rod. Do not scale the entire housing. Inspect pole flips, zero-length aims, stroke and head rotation.
+3. For steering or coupled linkages identify independent controls. Solve the remaining angles and translations consistently. Test neutral, reverse direction, end stops, intermediate extrema and simultaneous axes. Check for dependency cycles, discontinuous branches and unintended constraint drift.
+4. For tires, belts or hoses identify the driven quantities, unloaded rest and intended deformation. Check cross-sections, ground or pulley contact, attachment areas and recovery. Do not count visual compression as a solver force or apply a deformation in both animation and runtime.
+5. Compare source and baked transforms in the same frame and time units. Inspect root, pivot, joint limits, interpolation between samples and attachment error at critical poses. State which motion is engine-owned and which channels actually transfer.

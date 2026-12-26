@@ -1,0 +1,49 @@
+"""Optional Blender background check on factory data only, without saving a scene."""
+
+import math
+from pathlib import Path
+import runpy
+
+import bpy
+
+
+if bpy.data.filepath or not bpy.app.background:
+    raise RuntimeError("run in a disposable factory-startup background process")
+
+script = Path(__file__).resolve().parents[1] / ".agents/skills/blender-core/scripts/measure_geometry.py"
+measure = runpy.run_path(str(script))["measure"]
+cube = bpy.data.objects["Cube"]
+cube.location = (10, 4, 3)
+cube.scale = (2, 1, 0.5)
+cube.rotation_euler.z = math.pi / 2
+array = cube.modifiers.new("Repeat", "ARRAY")
+array.count = 2
+array.use_relative_offset = False
+array.use_constant_offset = True
+array.constant_offset_displace = (3, 0, 0)
+bpy.context.view_layer.update()
+before = (len(bpy.data.meshes), len(cube.data.vertices), cube.matrix_world.copy())
+result = measure(cube.name, 10, [])
+assert result["vertices"] == 16 and result["faces"] == 12, result
+assert result["boundary_edges"] == 0 and result["edges_over_two_uses"] == 0, result
+for actual, expected in zip(result["world_size_mm"], (20, 100, 10)):
+    assert math.isclose(actual, expected, abs_tol=0.001), result
+for actual, expected in zip(result["world_min_mm"], (90, 20, 25)):
+    assert math.isclose(actual, expected, abs_tol=0.001), result
+for factor, spans in ((0, []), (1, [(-1, 0)]), (1, [(0, 16)])):
+    try:
+        measure(cube.name, factor, spans)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid input accepted")
+assert before == (len(bpy.data.meshes), len(cube.data.vertices), cube.matrix_world.copy())
+
+mesh = bpy.data.meshes.new("Triangle")
+mesh.from_pydata([(0, 0, 0), (3, 4, 0), (0, 4, 0)], [], [(0, 1, 2)])
+obj = bpy.data.objects.new("Triangle", mesh)
+bpy.context.scene.collection.objects.link(obj)
+bpy.context.view_layer.update()
+result = measure(obj.name, 10, [(0, 1)])
+assert result["boundary_edges"] == 3 and result["spans"][0]["distance_mm"] == 50, result
+print("Evaluated mesh smoke check passed", bpy.app.version_string)

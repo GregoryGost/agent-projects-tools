@@ -1,0 +1,4 @@
+interface:
+  display_name: "ESKD Drawings"
+  short_description: "ЕСКД drawings, dimensions, revisions and deliverables"
+  default_prompt: "Use $eskd-drawings to prepare and review engineering drawings under ЕСКД, including document type, editions, dimensions, revisions and export integrity."

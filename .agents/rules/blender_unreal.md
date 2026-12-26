@@ -19,6 +19,10 @@ The mutual dependency between `blender_unreal.md` and `blender-unreal` is intent
 - For animated USD, compare the scene rate, exported timing metadata and actual Unreal playback. For glTF, verify the required extensions and importer support against the chosen builds.
 - Limit export to intended objects and files. Protect existing source files and shared skeletons. Validate import and reimport only within authorized scope and distinguish export evidence from UE acceptance.
 
+## Machine assemblies and reimport
+
+For machinery verify the measured span, orientation, pivot axes, hierarchy, material bindings and collision representation through the actual UE import and reimport. Distinguish Blender exports from direct CAD ingestion. Keep runtime deformation and physics checks in the selected destination workflow.
+
 ## Verification
 
 Report Blender, exported-file and Unreal verification separately, including any unavailable destination checks. Use the project’s approved checks. Identify the tested build and scope, and mark missing required evidence `NOT VERIFIED`.

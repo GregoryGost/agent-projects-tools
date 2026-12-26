@@ -72,6 +72,10 @@ Before modeling work:
 - Validate silhouette, shading, UVs, normals, and bake compatibility after reduction.
 - LOD percentages and screen thresholds are project/engine policy, not portable Blender defaults.
 
+## Mechanical mesh checks
+
+For a mechanical part validate the controlling planes, sections, axes and pattern positions on the evaluated result. Check instancing and triangulation across procedural changes, retopology and export. Preserve the editable master. Apply the hard-surface profile only when independently active.
+
 ## Review checklist
 
 - [ ] Topology decisions match the asset's deformation/shading/export purpose.
