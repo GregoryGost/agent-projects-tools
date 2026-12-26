@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Data Contracts"
+  short_description: "Java serialization and validation contracts"
+  default_prompt: "Use $java-data-contracts to review Java serialization and validation contracts, Jackson 3 and 2, XML, YAML, JAXB and MapStruct against the project's declared versions and report evidence."

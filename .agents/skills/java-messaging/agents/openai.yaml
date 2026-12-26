@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Messaging"
+  short_description: "Java message delivery and replay safety"
+  default_prompt: "Use $java-messaging to review Java message delivery and replay safety, inbox, outbox, backpressure and quarantine against the project's declared versions and report evidence."

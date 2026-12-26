@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java NATS and JetStream"
+  short_description: "Java NATS and JetStream delivery semantics"
+  default_prompt: "Use $java-nats-jetstream to review Java NATS and JetStream delivery semantics, jnats, pull consumers, acknowledgements and drain against the project's declared versions and report evidence."

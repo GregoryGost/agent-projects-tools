@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Concurrency"
+  short_description: "Java concurrency and bounded admission"
+  default_prompt: "Use $java-concurrency to review Java concurrency and bounded admission, virtual threads, ExecutorService and asynchronous completion against the project's declared versions and report evidence."

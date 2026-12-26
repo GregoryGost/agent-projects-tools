@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Quality"
+  short_description: "Java diagnostics and bytecode coverage"
+  default_prompt: "Use $java-quality to review Java diagnostics and bytecode coverage, Error Prone, SonarLint, JaCoCo and EditorConfig against the project's declared versions and report evidence."

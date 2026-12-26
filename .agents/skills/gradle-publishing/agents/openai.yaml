@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gradle Publishing"
+  short_description: "Gradle Maven Publish and platform BOMs"
+  default_prompt: "Use $gradle-publishing to review Gradle Maven Publish and platform BOMs, dependency exposure and reproducible artifacts against the project's declared versions and report evidence."

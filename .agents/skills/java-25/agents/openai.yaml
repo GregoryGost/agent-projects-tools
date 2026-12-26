@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java 25"
+  short_description: "Java 25 migrations and Java 21 compatibility"
+  default_prompt: "Use $java-25 to review Java 25 migrations and Java 21 compatibility, release flags and preview boundaries against the project's declared versions and report evidence."

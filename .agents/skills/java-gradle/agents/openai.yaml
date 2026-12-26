@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Gradle"
+  short_description: "Java Gradle builds and annotation processing"
+  default_prompt: "Use $java-gradle to review Java Gradle builds and annotation processing, toolchains, Groovy DSL and Spring Boot packaging against the project's declared versions and report evidence."

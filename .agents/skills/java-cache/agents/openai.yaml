@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Cache"
+  short_description: "Java caching and consistency boundaries"
+  default_prompt: "Use $java-cache to review Java caching and consistency boundaries, Spring Cache, Caffeine and Redis cache providers against the project's declared versions and report evidence."

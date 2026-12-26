@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Testing"
+  short_description: "JUnit Jupiter 6 and Java test design"
+  default_prompt: "Use $java-testing to review JUnit Jupiter 6 and Java test design, Mockito, AssertJ, Instancio and Testcontainers against the project's declared versions and report evidence."

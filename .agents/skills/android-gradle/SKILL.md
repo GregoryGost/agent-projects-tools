@@ -7,7 +7,12 @@ description: "Use for Android Gradle Plugin, Gradle Kotlin DSL, built-in Kotlin,
 
 Read AGENTS.md, AGENT_PROJECT.md and actual relevant source/configuration. Apply android_gradle.md only when independently active. File presence, SDK/library presence or mention in a task is not activation.
 
-This skill has no required material dependencies.
+## Required Dependencies
+
+- `gradle-core`
+- `.agents/rules/gradle_core.md`
+
+Activate both Gradle Core materials independently. Use that package for Wrapper integrity, DSL, repository policy, version selection, locking, verification, shared build logic and caches. Apply the Android constraints below to each affected variant. AGP controls R8 and Android resource shrinking. JVM ProGuard is independent.
 
 ## Workflow and engineering defaults
 
@@ -24,21 +29,14 @@ Load only relevant references. Establish actual requirements and verify disputed
 | Task | Reference |
 | --- | --- |
 | AGP and Gradle compatibility | references/agp-and-gradle-compatibility.md |
-| Gradle Kotlin DSL | references/gradle-kotlin-dsl.md |
 | AGP built-in Kotlin | references/builtin-kotlin.md |
 | JDK, bytecode and desugaring | references/jvm-toolchains-and-desugaring.md |
-| Version catalogs and BOMs | references/version-catalogs-and-bom.md |
-| Dependency resolution and repositories | references/dependency-resolution.md |
-| Dependency locking | references/dependency-locking.md |
-| Dependency verification | references/dependency-verification.md |
-| Convention plugins and build logic | references/convention-plugins.md |
 | Variants and source sets | references/build-variants-and-source-sets.md |
 | KSP and compiler plugins | references/ksp-and-compiler-plugins.md |
 | Manifest and resource merging | references/manifest-and-resource-merging.md |
 | Native build integration | references/native-build-integration.md |
 | APK, AAB and signing | references/apk-aab-and-signing.md |
 | R8 and resource shrinking | references/r8-and-resource-shrinking.md |
-| Build performance and caching | references/build-performance-and-caching.md |
 | Gradle diagnostics and Android Lint | references/gradle-diagnostics-and-lint.md |
 | CI and reproducible builds | references/ci-and-reproducibility.md |
 | Critical review | references/review-checklist.md |

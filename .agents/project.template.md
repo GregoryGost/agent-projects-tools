@@ -233,6 +233,44 @@ Selection examples:
 - `python-fastapi`
 - `python-cashews-cache`
 - `python-nats-kv-cache`
+- `java-core`
+- `java-25`
+- `java-concurrency`
+- `java-testing`
+- `java-quality`
+- `java-security`
+- `java-library-api`
+- `java-service-e2e-testing`
+- `jvm-diagnostics`
+- `gradle-core`
+- `java-gradle`
+- `gradle-publishing`
+- `jvm-proguard`
+- `spring-framework`
+- `spring-boot`
+- `spring-boot-testing`
+- `spring-mvc`
+- `spring-webflux`
+- `spring-security`
+- `java-rest-openapi`
+- `java-http-client`
+- `java-vertx`
+- `java-netty`
+- `java-data-contracts`
+- `java-config`
+- `java-sql`
+- `spring-jdbc`
+- `spring-data-jpa`
+- `java-ebean`
+- `java-redis`
+- `java-cache`
+- `java-messaging`
+- `java-kafka`
+- `spring-kafka`
+- `java-nats-jetstream`
+- `java-resilience`
+- `java-observability`
+- `java-s3`
 - `kotlin-core`
 - `kotlin-coroutines`
 - `kotlin-flow`
@@ -343,6 +381,14 @@ List only additional rule files active in this project.
 - Go rules: `<go_core.md / go_cgo.md / go_testing.md / go_observability.md / go_security.md / go_http_client.md / go_local_cache.md / go_nats_kv_cache.md / go_huma_v2.md / go_gorm.md / go_gorm_sqlite_goose.md / none>`
 - Python/backend rules: `<python_fastapi.md / python_cashews_cache.md / python_nats_kv_cache.md / none>`
 - Formatting/linting rules: `<csharp_style.md / prettier_formatting.md / eslint_typescript.md / none>`
+- Java and JVM rules: `<java_core.md / java_25.md / java_concurrency.md / java_testing.md / java_quality.md / java_security.md / java_library_api.md / java_service_e2e_testing.md / jvm_diagnostics.md / none>`
+- Gradle and packaging rules: `<gradle_core.md / java_gradle.md / gradle_publishing.md / jvm_proguard.md / none>`
+- Spring rules: `<spring_framework.md / spring_boot.md / spring_boot_testing.md / spring_mvc.md / spring_webflux.md / spring_security.md / none>`
+- Java HTTP and transport rules: `<java_rest_openapi.md / java_http_client.md / java_vertx.md / java_netty.md / none>`
+- Java configuration and contracts rules: `<java_data_contracts.md / java_config.md / none>`
+- Java persistence and cache rules: `<java_sql.md / spring_jdbc.md / spring_data_jpa.md / java_ebean.md / java_redis.md / java_cache.md / none>`
+- Java messaging rules: `<java_messaging.md / java_kafka.md / spring_kafka.md / java_nats_jetstream.md / none>`
+- Java resilience and operations rules: `<java_resilience.md / java_observability.md / java_s3.md / none>`
 - Kotlin rules: `<kotlin_core.md / kotlin_coroutines.md / kotlin_flow.md / kotlin_testing.md / none>`
 - Android rules: `<android_core.md / android_gradle.md / android_compose.md / android_ui_ux.md / android_testing.md / android_ndk_jni.md / android_vpn.md / android_security.md / none>`
 - Network rules: `<network_core.md / network_dataplane.md / ipsec_strongswan.md / lwip_expert.md / wireguard_go.md / network_bgp.md / gvisor_netstack.md / network_dns.md / network_testing.md / none>`
@@ -372,6 +418,14 @@ List only reusable skills active in this project.
 - Qt 6 skills: `<qt-core / qt-http-client / qt-widgets / qt-testing / qt-quick-qml / none>`
 - Go skills: `<go-core / go-cgo / go-testing / go-observability / go-security / go-http-client / go-local-cache / go-nats-kv-cache / go-huma-v2 / go-gorm / go-gorm-sqlite-goose / none>`
 - Python skills: `<python-core / python-testing / python-fastapi-expert / python-cashews-cache / python-nats-kv-cache / none / other>`
+- Java and JVM skills: `<java-core / java-25 / java-concurrency / java-testing / java-quality / java-security / java-library-api / java-service-e2e-testing / jvm-diagnostics / none>`
+- Gradle and packaging skills: `<gradle-core / java-gradle / gradle-publishing / jvm-proguard / none>`
+- Spring skills: `<spring-framework / spring-boot / spring-boot-testing / spring-mvc / spring-webflux / spring-security / none>`
+- Java HTTP and transport skills: `<java-rest-openapi / java-http-client / java-vertx / java-netty / none>`
+- Java configuration and contracts skills: `<java-data-contracts / java-config / none>`
+- Java persistence and cache skills: `<java-sql / spring-jdbc / spring-data-jpa / java-ebean / java-redis / java-cache / none>`
+- Java messaging skills: `<java-messaging / java-kafka / spring-kafka / java-nats-jetstream / none>`
+- Java resilience and operations skills: `<java-resilience / java-observability / java-s3 / none>`
 - Kotlin skills: `<kotlin-core / kotlin-coroutines / kotlin-flow / kotlin-testing / none>`
 - Android skills: `<android-core / android-gradle / android-compose / android-ui-ux / android-testing / android-ndk-jni / android-vpn / android-security / none>`
 - Network skills: `<network-core / network-dataplane / ipsec-strongswan / lwip-expert / wireguard-go / network-bgp / gvisor-netstack / network-dns / network-testing / none>`
@@ -443,6 +497,13 @@ Use only project-declared commands.
 - Go NATS KV disposable integration tests: `<commands and isolated environment or none>`
 - Go fuzz tests (bounded): `<command or none>`
 - Goose migration validation/test: `<command or none>`
+- Java compilation and compatibility: `<module, compiler JDK, release, generated code, consumer and runtime checks on supported JVMs / none>`
+- Gradle verification: `<approved Wrapper, project, DSL, configurations, selected tasks, integrity, cache and network policy / none>`
+- Publication checks: `<isolated repository, metadata, artifact and downstream consumer commands / none>`
+- JVM ProGuard checks: `<transform, archive inspection, packaged smoke tests, mapping and ReTrace fixture / none>`
+- Java diagnostics: `<compiler, IDE provider and supported interface, formatter, static checks, coverage gates / unavailable or none>`
+- Java verification suites: `<focused, required, contract and E2E commands, container permissions, test dependencies, cleanup / none>`
+- JVM operational checks: `<approved capture, load or recovery commands, target, impact, retention and cleanup / none>`
 - Kotlin effective compiler/toolchain and target compilation: `<project-defined commands + module/source set/variant / none>`
 - Kotlin selected diagnostic provider: `<version + verified LSP/API or approved CLI fallback, workspace and severity / unavailable or none>`
 - Kotlin static analysis and formatting: `<selected compiler/IDE/detekt/ktlint or other commands + configuration/scope / none>`
@@ -715,6 +776,433 @@ Keep only for Qt Quick/QML; requires the active Qt Core pair, not qt-widgets.
 - QML test/preview/profiler integrations (optional): <authorized runner/MCP + versions/commands / disabled>
 - Active Qt Quick/QML rule/skill: <qt_quick_qml.md + qt-quick-qml / none>
 
+## Java and JVM selection
+
+Keep only applicable profiles below. Explicitly activate every required rule and skill, including transitive dependencies, and include `.agents/rules/material_dependencies.md` for dependent materials. A skill alone does not activate its own rule. Use exact enabled pairs and verified versions for version-specific guidance even when using Active Stack Profiles or exact lists. Explicitly scope different JDKs, libraries and packaging modes to their actual modules. Never install the listed technologies by selecting a profile.
+
+- Shared dependency and version authority: <Dependency Policy, approved libraries, platform and override owners / none>
+- Shared trust, redaction and data disclosure policy: <Security Profile, approved destinations and allowed fields for diagnostics, logs, traces and exports / none>
+- JVM release obligations: <build, minimum consumer, test and deployment versions per artifact, supported combinations and evidence / none>
+
+## Java Core Profile
+
+No prerequisite pair.
+
+- Java Core enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Compiler, build and deployment JDKs: <project contract and evidence / not applicable>
+- Minimum consumer release, preview policy and generated sources: <project contract and evidence / not applicable>
+- Public API, nullness defaults, errors, resource owners, approved libraries: <project contract and evidence / not applicable>
+- Active Java Core rule/skill: <java_core.md + java-core / none>
+
+## Java 25 Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java 25 enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- JDK 25 modules and exact vendor/build: <project contract and evidence / not applicable>
+- Output release and consumer JVM per artifact, Java 21 contract and proof: <project contract and evidence / not applicable>
+- Preview opt-in by module and phase, native access and migration checks: <project contract and evidence / not applicable>
+- Active Java 25 rule/skill: <java_25.md + java-25 / none>
+
+## Java Concurrency Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java Concurrency enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Execution model and JDK per path: <project contract and evidence / not applicable>
+- Maximum running, waiting and retained bytes per resource, overload response: <project contract and evidence / not applicable>
+- Deadlines, context, cancellation, shutdown owner and metrics: <project contract and evidence / not applicable>
+- Active Java Concurrency rule/skill: <java_concurrency.md + java-concurrency / none>
+
+## Java Testing Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java Testing enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Test engines, platform and launcher versions: <project contract and evidence / not applicable>
+- Fixture isolation, seed and clock policy, parallel resources and container permissions: <project contract and evidence / not applicable>
+- Focused and required suites, approved stress or benchmark tools: <project contract and evidence / not applicable>
+- Active Java Testing rule/skill: <java_testing.md + java-testing / none>
+
+## Java Quality Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java Quality enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- JDK, language server, project import and diagnostics provider: <project contract and evidence / not applicable>
+- Compiler plugins, nullness scope, inspection profile, quality gates: <project contract and evidence / not applicable>
+- EditorConfig hierarchy, generated-code exclusions and coverage inputs: <project contract and evidence / not applicable>
+- Active Java Quality rule/skill: <java_quality.md + java-quality / none>
+
+## Java Security Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java Security enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Assets, principals, tenants and trust boundaries: <project contract and evidence / not applicable>
+- Project security policy, supported ASVS targets and API risks: <project contract and evidence / not applicable>
+- Allowed destinations, parsers, quotas, credential sources and redaction rules: <project contract and evidence / not applicable>
+- Active Java Security rule/skill: <java_security.md + java-security / none>
+
+## Java Library API Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java Library API enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Published artifacts, baseline release and supported consumers: <project contract and evidence / not applicable>
+- Public and reflective surface, SPI and JPMS contracts: <project contract and evidence / not applicable>
+- Comparison tools, consumer fixtures and compatibility policy: <project contract and evidence / not applicable>
+- Active Java Library API rule/skill: <java_library_api.md + java-library-api / none>
+
+## Java Service E2E Testing Profile
+
+Activate `java_testing.md + java-testing` independently. Include all transitive dependencies.
+
+- Java Service E2E Testing enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Service artifact, process owner, entrypoints and readiness: <project contract and evidence / not applicable>
+- Permitted real dependencies, test doubles, fixtures and isolated namespace: <project contract and evidence / not applicable>
+- Deadlines, observable effects, fault injection, cleanup and evidence: <project contract and evidence / not applicable>
+- Active Java Service E2E Testing rule/skill: <java_service_e2e_testing.md + java-service-e2e-testing / none>
+
+## JVM Diagnostics Profile
+
+No prerequisite pair.
+
+- JVM Diagnostics enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- JVM vendor, release, flags, container limits and workload: <project contract and evidence / not applicable>
+- Diagnostic access, allowed impact, capture size, retention and redaction: <project contract and evidence / not applicable>
+- Baseline, latency, throughput, memory and startup criteria: <project contract and evidence / not applicable>
+- Active JVM Diagnostics rule/skill: <jvm_diagnostics.md + jvm-diagnostics / none>
+
+## Gradle Core Profile
+
+No prerequisite pair.
+
+- Gradle Core enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Build roots, Wrapper version and validated distribution and JAR provenance: <project contract and evidence / not applicable>
+- Daemon JVM, DSL, settings, included builds, plugins and compatibility evidence: <project contract and evidence / not applicable>
+- Repositories, catalog and BOM authority, resolvable configurations and constraints: <project contract and evidence / not applicable>
+- Lock mode, covered configurations, lockfiles, verification metadata, authorized updates and cache policy: <project contract and evidence / not applicable>
+- Active Gradle Core rule/skill: <gradle_core.md + gradle-core / none>
+
+## Java Gradle Profile
+
+Activate `java_core.md + java-core`, `gradle_core.md + gradle-core` independently. Include all transitive dependencies.
+
+- Java Gradle enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Modules, plugin versions, DSL and source sets: <project contract and evidence / not applicable>
+- Compiler toolchain, release, test launchers and consumer attributes: <project contract and evidence / not applicable>
+- Processor paths, generated sources, enhancement and packaging order: <project contract and evidence / not applicable>
+- Active Java Gradle rule/skill: <java_gradle.md + java-gradle / none>
+
+## Gradle Publishing Profile
+
+Activate `gradle_core.md + gradle-core` independently. Include all transitive dependencies.
+
+- Gradle Publishing enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Publication coordinates, component, classifiers and repository policy: <project contract and evidence / not applicable>
+- API dependencies, constraints, version mapping and supported Maven and Gradle consumers: <project contract and evidence / not applicable>
+- Reproducibility, signing, SBOM, provenance and release gates: <project contract and evidence / not applicable>
+- Active Gradle Publishing rule/skill: <gradle_publishing.md + gradle-publishing / none>
+
+## JVM ProGuard Profile
+
+No prerequisite pair.
+
+- JVM ProGuard enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Explicit transformation goal and stages, ProGuard distribution and integration versions: <project contract and evidence / not applicable>
+- Program and library inputs, target JVM, entry points and dynamic access contract: <project contract and evidence / not applicable>
+- Packaging owner, compatibility fixtures, mapping identity, retention and ReTrace access: <project contract and evidence / not applicable>
+- Active JVM ProGuard rule/skill: <jvm_proguard.md + jvm-proguard / none>
+
+## Spring Framework Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Spring Framework enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Framework version, context hierarchy and bean ownership: <project contract and evidence / not applicable>
+- Proxy mode, advisor order, transaction managers and propagation: <project contract and evidence / not applicable>
+- Async executor, event delivery guarantees and shutdown: <project contract and evidence / not applicable>
+- Active Spring Framework rule/skill: <spring_framework.md + spring-framework / none>
+
+## Spring Boot Profile
+
+Activate `spring_framework.md + spring-framework` independently. Include all transitive dependencies.
+
+- Spring Boot enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Boot patch, resolved BOM, Framework, JDK, build and deployment evidence: <project contract and evidence / not applicable>
+- Module and starter choices, auto-configuration conditions and property precedence: <project contract and evidence / not applicable>
+- Task execution, lifecycle, readiness and graceful shutdown budgets: <project contract and evidence / not applicable>
+- Active Spring Boot rule/skill: <spring_boot.md + spring-boot / none>
+
+## Spring Boot Testing Profile
+
+Activate `spring_boot.md + spring-boot`, `java_testing.md + java-testing` independently. Include all transitive dependencies.
+
+- Spring Boot Testing enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Boot test modules, selected slices and full-context boundaries: <project contract and evidence / not applicable>
+- Service connections, lifecycle owner, database replacement and committed data cleanup: <project contract and evidence / not applicable>
+- Security filters, context caching and test parallelism: <project contract and evidence / not applicable>
+- Active Spring Boot Testing rule/skill: <spring_boot_testing.md + spring-boot-testing / none>
+
+## Spring MVC Profile
+
+Activate `spring_framework.md + spring-framework` independently. Include all transitive dependencies.
+
+- Spring MVC enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Servlet container, mappings, dispatch types and trusted proxy boundary: <project contract and evidence / not applicable>
+- Binding and validation policy, multipart limits and error contract: <project contract and evidence / not applicable>
+- Async executor, response lifecycle and timeouts: <project contract and evidence / not applicable>
+- Active Spring MVC rule/skill: <spring_mvc.md + spring-mvc / none>
+
+## Spring WebFlux Profile
+
+Activate `spring_framework.md + spring-framework`, `java_concurrency.md + java-concurrency` independently. Include all transitive dependencies.
+
+- Spring WebFlux enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Reactive server, adapter, schedulers and blocking boundaries: <project contract and evidence / not applicable>
+- Concurrency, prefetch, payload limits, discard and cancellation policy: <project contract and evidence / not applicable>
+- Subscriber context, transaction scope and stream diagnostics: <project contract and evidence / not applicable>
+- Active Spring WebFlux rule/skill: <spring_webflux.md + spring-webflux / none>
+
+## Spring Security Profile
+
+Activate `spring_framework.md + spring-framework` independently. Include all transitive dependencies.
+
+- Spring Security enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Security version, servlet or reactive execution, routes and chain order: <project contract and evidence / not applicable>
+- Identity, issuers, credentials, sessions, CSRF and CORS policy: <project contract and evidence / not applicable>
+- Object and tenant grants, method security, management and error routes: <project contract and evidence / not applicable>
+- Active Spring Security rule/skill: <spring_security.md + spring-security / none>
+
+## Java REST and OpenAPI Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java REST and OpenAPI enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- API version, HTTP contract and specification source of truth: <project contract and evidence / not applicable>
+- OpenAPI dialect, code generation, springdoc and Swagger versions: <project contract and evidence / not applicable>
+- Compatibility baseline, docs exposure and consumer test policy: <project contract and evidence / not applicable>
+- Active Java REST and OpenAPI rule/skill: <java_rest_openapi.md + java-rest-openapi / none>
+
+## Java HTTP Client Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java HTTP Client enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Selected client, underlying transport, HTTP version and proxy settings: <project contract and evidence / not applicable>
+- Pool, pending acquisition, connect, TLS, response and end-to-end budgets: <project contract and evidence / not applicable>
+- Body limits, retries, redirects, ownership and cancellation: <project contract and evidence / not applicable>
+- Active Java HTTP Client rule/skill: <java_http_client.md + java-http-client / none>
+
+## Java Vert.x Profile
+
+Activate `java_concurrency.md + java-concurrency` independently. Include all transitive dependencies.
+
+- Java Vert.x enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Vert.x version, deployment model and context owners: <project contract and evidence / not applicable>
+- Event loop and worker budgets, outstanding requests and stream flow control: <project contract and evidence / not applicable>
+- Codec selection, event bus delivery contract and shutdown: <project contract and evidence / not applicable>
+- Active Java Vert.x rule/skill: <java_vertx.md + java-vertx / none>
+
+## Java Netty Profile
+
+Activate `java_concurrency.md + java-concurrency` independently. Include all transitive dependencies.
+
+- Java Netty enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Resolved Netty line, native transport and deployment architecture: <project contract and evidence / not applicable>
+- Pipeline order, frame and buffer ownership, allocator and leak diagnostics: <project contract and evidence / not applicable>
+- Channel writability, offload budgets, event loops and shutdown: <project contract and evidence / not applicable>
+- Active Java Netty rule/skill: <java_netty.md + java-netty / none>
+
+## Java Data Contracts Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java Data Contracts enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Wire formats, schema versions and historical payloads: <project contract and evidence / not applicable>
+- Mapper, codec, annotation processor and validator versions per boundary: <project contract and evidence / not applicable>
+- Null, unknown field, time, number, size and validation policy: <project contract and evidence / not applicable>
+- Active Java Data Contracts rule/skill: <java_data_contracts.md + java-data-contracts / none>
+
+## Java Configuration Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java Configuration enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Config implementation, version, CDI or standalone lifecycle: <project contract and evidence / not applicable>
+- Source ordinal, profile order, environment mapping and converter precedence: <project contract and evidence / not applicable>
+- Required keys, secret handling, refresh semantics and failure policy: <project contract and evidence / not applicable>
+- Active Java Configuration rule/skill: <java_config.md + java-config / none>
+
+## Java SQL Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java SQL enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Engine, edition, JDBC driver, schema, session settings and isolation from Database Profile: <project contract and evidence / not applicable>
+- Connection budget per pool and replica, acquisition, statement and transaction timeouts: <project contract and evidence / not applicable>
+- Transaction manager, retry classification, migration tooling and deployment order: <project contract and evidence / not applicable>
+- Active Java SQL rule/skill: <java_sql.md + java-sql / none>
+
+## Spring JDBC Profile
+
+Activate `java_sql.md + java-sql`, `spring_framework.md + spring-framework` independently. Include all transitive dependencies.
+
+- Spring JDBC enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- DataSource, manager, templates and dialect: <project contract and evidence / not applicable>
+- Bind types, result cardinality, pagination and generated keys: <project contract and evidence / not applicable>
+- Batch sizes, fetch settings, streaming owner and timeout policy: <project contract and evidence / not applicable>
+- Active Spring JDBC rule/skill: <spring_jdbc.md + spring-jdbc / none>
+
+## Spring Data JPA Profile
+
+Activate `java_sql.md + java-sql`, `spring_framework.md + spring-framework` independently. Include all transitive dependencies.
+
+- Spring Data JPA enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- JPA provider, persistence unit, transaction manager and schema ownership: <project contract and evidence / not applicable>
+- Aggregate identity, associations, fetch plans, projections and session lifetime: <project contract and evidence / not applicable>
+- Concurrency, version policy, bulk operations and SQL regression criteria: <project contract and evidence / not applicable>
+- Active Spring Data JPA rule/skill: <spring_data_jpa.md + spring-data-jpa / none>
+
+## Java Ebean Profile
+
+Activate `java_sql.md + java-sql` independently. Include all transitive dependencies.
+
+- Java Ebean enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Ebean version, database instance, query generator and enhancement integration: <project contract and evidence / not applicable>
+- Entity packages, generated source roots, test and release classpath: <project contract and evidence / not applicable>
+- Transaction binding, fetch paths, cache invalidation and SQL checks: <project contract and evidence / not applicable>
+- Active Java Ebean rule/skill: <java_ebean.md + java-ebean / none>
+
+## Java Redis Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java Redis enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Redis server, topology, client version and connection ownership: <project contract and evidence / not applicable>
+- Namespace, slot placement, codec, expiry and consistency requirements: <project contract and evidence / not applicable>
+- Pool limits, deadlines, reconnect, failure and retry policy: <project contract and evidence / not applicable>
+- Active Java Redis rule/skill: <java_redis.md + java-redis / none>
+
+## Java Cache Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java Cache enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Cache provider and manager selection, regions and key schema: <project contract and evidence / not applicable>
+- Maximum weight or size, TTL, refresh, negative caching and stale limits: <project contract and evidence / not applicable>
+- Invalidation after commit, cross-node guarantees and outage behavior: <project contract and evidence / not applicable>
+- Active Java Cache rule/skill: <java_cache.md + java-cache / none>
+
+## Java Messaging Profile
+
+Activate `java_concurrency.md + java-concurrency` independently. Include all transitive dependencies.
+
+- Java Messaging enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Delivery semantics, failure windows, ordering keys and retention: <project contract and evidence / not applicable>
+- Durable effect, deduplication scope, replay window and acknowledgement owner: <project contract and evidence / not applicable>
+- Admission, retry budget, poison message handling and authorized replay: <project contract and evidence / not applicable>
+- Active Java Messaging rule/skill: <java_messaging.md + java-messaging / none>
+
+## Java Kafka Profile
+
+Activate `java_messaging.md + java-messaging` independently. Include all transitive dependencies.
+
+- Java Kafka enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Broker and client versions, group protocol, partitioning and isolation: <project contract and evidence / not applicable>
+- Producer durability, idempotence, transaction scope and delivery timeout: <project contract and evidence / not applicable>
+- Poll owner, assignment, pause and resume, completion tracking and commits: <project contract and evidence / not applicable>
+- Active Java Kafka rule/skill: <java_kafka.md + java-kafka / none>
+
+## Spring Kafka Profile
+
+Activate `java_kafka.md + java-kafka`, `spring_framework.md + spring-framework` independently. Include all transitive dependencies.
+
+- Spring Kafka enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Spring Kafka, Kafka client and broker versions, listener container factory: <project contract and evidence / not applicable>
+- Record or batch listener, AckMode, async results and transaction manager: <project contract and evidence / not applicable>
+- Error handler, rollback processor, retry topology, DLT and recovery criteria: <project contract and evidence / not applicable>
+- Active Spring Kafka rule/skill: <spring_kafka.md + spring-kafka / none>
+
+## Java NATS and JetStream Profile
+
+Activate `java_messaging.md + java-messaging` independently. Include all transitive dependencies.
+
+- Java NATS and JetStream enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- jnats and server versions, Core or JetStream, account and subjects: <project contract and evidence / not applicable>
+- Stream retention, consumer identity, filters, replay and ack policy: <project contract and evidence / not applicable>
+- Pull limits, AckWait, BackOff, MaxDeliver, advisories and shutdown: <project contract and evidence / not applicable>
+- Active Java NATS and JetStream rule/skill: <java_nats_jetstream.md + java-nats-jetstream / none>
+
+## Java Resilience Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java Resilience enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Protected operations, total deadlines and failure classification: <project contract and evidence / not applicable>
+- Library and mode, interceptors, retry ownership and attempt limits: <project contract and evidence / not applicable>
+- Bulkhead scope, breaker thresholds, probes, fallback and metrics: <project contract and evidence / not applicable>
+- Active Java Resilience rule/skill: <java_resilience.md + java-resilience / none>
+
+## Java Observability Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java Observability enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- SLF4J provider, log routing, encoding, redaction and retention policy: <project contract and evidence / not applicable>
+- Meters, tag budget, histograms, traces, sampling and propagation: <project contract and evidence / not applicable>
+- Actuator paths, access, probes, Prometheus scrape and alert expectations: <project contract and evidence / not applicable>
+- Active Java Observability rule/skill: <java_observability.md + java-observability / none>
+
+## Java S3 Profile
+
+Activate `java_core.md + java-core` independently. Include all transitive dependencies.
+
+- Java S3 enabled: <yes/no>
+- Scope and exact versions: <modules or tasks, versions and evidence>
+- Provider, endpoint, region, addressing, SDK BOM, transport and credential sources: <project contract and evidence / not applicable>
+- Object ownership, conditional writes, retention, checksums and encryption policy: <project contract and evidence / not applicable>
+- Transfer size, concurrency, retryability, deadlines and multipart cleanup: <project contract and evidence / not applicable>
+- Active Java S3 rule/skill: <java_s3.md + java-s3 / none>
+
 ## Kotlin Core Profile
 
 Keep only for a verified Kotlin target. Select the exact kotlin_core.md + kotlin-core pair for this base profile; no coroutine, Flow, Android or other framework is implied. When only the core skill is independently selected, its optional rule is not automatically active.
@@ -789,15 +1277,14 @@ Keep only for a verified Kotlin Android application/library using the exact andr
 
 ## Android Gradle Profile
 
-Keep only for Android Gradle builds; select exact android_gradle.md + android-gradle pair. The skill has no required material dependencies; its rule requires that skill. No Kotlin source, native language or Android application framework is implied.
+Keep only for Android Gradle builds with the exact `android_gradle.md + android-gradle` pair. Also copy and independently activate `gradle_core.md + gradle-core` and include the dependency validator. Use the Gradle Core Profile for shared configuration and the AGP matrix here for Android. No Kotlin source, native language or Android application framework is implied.
 
 - Android Gradle enabled: <yes/no>
 - Wrapper, distribution checksum and AGP: <actual versions/paths and compatibility matrix>
 - JDK/Gradle daemon and compilation toolchains: <versions, source/target/jvmTarget, desugaring>
 - Kotlin integration and processors: <built-in/external/none by module, resolved KGP, compiler plugins, KSP/kapt versions / none>
 - SDK and native build settings: <actual SDK/build tools and module SDK levels; NDK/CMake/ABI or reference Android NDK JNI Profile / none>
-- Settings, repositories, catalogs, BOMs and resolved dependency policy: <paths/constraints and approved sources>
-- Locking and verification: <configurations/mode/lockfiles, verification metadata/mode, authorized update policy / not configured>
+- Variant-specific dependency resolution: <configurations, attributes, overrides and exclusions under the shared Gradle policy>
 - Modules, build types, flavors, source sets and required variants: <actual graph and artifact matrix>
 - Manifest/resource merge and generated sources: <paths and validation>
 - Packaging, signing, R8 and distribution: <APK/AAB/splits, expected signer, artifact/mapping/symbol handling, no secret values>
@@ -1853,20 +2340,20 @@ The specialized section activates the NATS KV cache rule/skill pair only when it
 
 Keep only when the project has a database.
 
-This generic profile does not require a rule/skill pair. Select only existing materials for the active toolkit and database backend. When the project uses code/test subagents, select `database_architect` explicitly under Agent Roles if required; the generic database profile does not automatically enable specialist delegation. Current repository SQLAlchemy coverage is skills-only: `python-sqlalchemy-core` for backend-neutral SQLAlchemy behavior, `python-sqlalchemy-sqlite` for SQLite-specific behavior, and `python-sqlalchemy-mysql` for MySQL through `aiomysql`. Both database-specific skills require `python-sqlalchemy-core` as their base skill. PostgreSQL and Microsoft SQL Server can be selected as backends but currently have no dedicated database-specific skill in this repository; use active backend-neutral material and verify backend-specific behavior against version-matched official documentation and real-backend tests as authorized. Skill activation follows the project's declared backend and dependency policy; a mechanism found in another backend's material can still be evaluated as a design candidate. Independently verify the target engine's supported syntax and guarantees, relevant driver/version, transaction and locking semantics, and integration tests before choosing it. Selection follows technical criteria rather than the originating skill's database label. Go database coverage is separately provided by the `go_gorm.md + go-gorm` base pair and an optional `go_gorm_sqlite_goose.md + go-gorm-sqlite-goose` overlay for SQLite + Goose v3. Do not activate Python database skills for Go.
+This generic profile does not require a rule/skill pair. Select only existing materials for the active toolkit and database backend. When the project uses code/test subagents, select `database_architect` explicitly under Agent Roles if required; the generic database profile does not automatically enable specialist delegation. Current repository SQLAlchemy coverage is skills-only: `python-sqlalchemy-core` for backend-neutral SQLAlchemy behavior, `python-sqlalchemy-sqlite` for SQLite-specific behavior, and `python-sqlalchemy-mysql` for MySQL through `aiomysql`. Both database-specific skills require `python-sqlalchemy-core` as their base skill. For Java, `java_sql.md + java-sql` covers JDBC with specific PostgreSQL, MySQL and Microsoft SQL Server references. Select the corresponding Spring JDBC, Spring Data JPA or Ebean profile independently when applicable. Verify behavior against the actual engine and driver. No Java profile is implied for Python or Go. Skill activation follows the project's declared backend and dependency policy; a mechanism found in another backend's material can still be evaluated as a design candidate. Independently verify the target engine's supported syntax and guarantees, relevant driver/version, transaction and locking semantics, and integration tests before choosing it. Selection follows technical criteria rather than the originating skill's database label. Go database coverage is separately provided by the `go_gorm.md + go-gorm` base pair and an optional `go_gorm_sqlite_goose.md + go-gorm-sqlite-goose` overlay for SQLite + Goose v3. Do not activate Python database skills for Go.
 
 - Database enabled: `<yes/no>`
-- Database toolkit/ORM: `<SQLAlchemy / GORM / Prisma / Django ORM / raw SQL / none / other>`
+- Database toolkit/ORM: `<SQLAlchemy / GORM / Prisma / Django ORM / JDBC / Spring JDBC / Spring Data JPA / Ebean / raw SQL / none / other>`
 - Active database: `<SQLite / PostgreSQL / MySQL / Microsoft SQL Server / none / other>`
 - Database server family: `<SQLite / MySQL / MariaDB / PostgreSQL / Microsoft SQL Server / project-specific / none>`
 - Database server version: `<exact version / supported version constraint / project-specific / none>`
 - Database product/edition/deployment evidence: `<server or managed-service variant and official version source / project-specific / none>`
-- Database driver: `<aiosqlite / aiomysql / asyncpg / psycopg / psycopg2 / pg8000 / pyodbc / aioodbc / pymssql / mysqlclient / mattn/go-sqlite3 / modernc.org/sqlite / none / other>`
+- Database driver: `<aiosqlite / aiomysql / asyncpg / psycopg / psycopg2 / pg8000 / pyodbc / aioodbc / pymssql / mysqlclient / mattn/go-sqlite3 / modernc.org/sqlite / pgJDBC / Connector/J / Microsoft JDBC Driver / none / other>`
 - Native client/ODBC driver version and security settings (when applicable): `<verified installation, TLS/certificate validation and driver version / project-specific / not applicable>`
-- Database pool library: `<aiosqlitepool / SQLAlchemy pool / none / other>`
-- Migration tool: `<Alembic / Goose v3 / raw SQL / Prisma migrations / project-specific / none>`
+- Database pool library: `<aiosqlitepool / SQLAlchemy pool / HikariCP / none / other>`
+- Migration tool: `<Alembic / Goose v3 / raw SQL / Flyway / Liquibase / Prisma migrations / project-specific / none>`
 - Migration policy: `<policy / none>`
-- Active database toolkit skill: `<python-sqlalchemy-core / go-gorm / none / other>`
+- Active database toolkit skill: `<python-sqlalchemy-core / go-gorm / java-sql / spring-jdbc / spring-data-jpa / java-ebean / none / other>`
 - Active database-specific skill: `<python-sqlalchemy-sqlite / python-sqlalchemy-mysql / go-gorm-sqlite-goose / none / other>`
 - Transaction isolation, row versioning and query/table-hint policy: `<verified engine-specific configuration and allowed hints / project-specific / none>`
 - Stored routine policy, if used: `<versioned definitions, call interface, permissions, transaction and error ownership / project-specific / none>`
@@ -1916,6 +2403,8 @@ Keep only when the project has persistence-specific runtime write constraints.
 
 ## HTTP Client Profile
 
+For Java use the Java HTTP Client Profile independently of this Python section.
+
 Keep only when outgoing Python HTTP calls use `HTTPX` together with the `httpx-retries` retry layer. This profile and `python-httpx-client` do not apply when another HTTP client library or retry layer is active; use a separate project-specific profile and skill for those combinations.
 
 - HTTP client enabled: `<yes/no>`
@@ -1934,10 +2423,12 @@ Keep only when the project has security-sensitive code.
 - Authentication/authorization policy source: `<project code / docs / none / other>`
 - Password hashing / key derivation library: `<argon2-cffi / bcrypt / passlib / none / other>`
 - Secrets/configuration policy: `<environment / secret manager / settings provider / project-specific / none>`
-- Active security skill: `<python-backend-security / none / other>`
+- Active security skill: `<python-backend-security / java-security / spring-security / none / other>`
 - Dependency versions source: `<pyproject.toml / package.json / project-specific / none>`
 
 ## Formatting And Linting Profile
+
+For Java choose the formatter, EditorConfig scope and diagnostic providers in the Java Quality Profile.
 
 Keep only when formatting or linting is active.
 
@@ -2141,7 +2632,7 @@ Keep only when UI/UX validation or Playwright MCP validation is active. The ui_u
 
 ## Testing Profiles
 
-Keep only testing subsections used by the project.
+Keep only testing subsections used by the project. For Java use the Java Testing, Spring Boot Testing and Java Service E2E Testing profiles above as applicable.
 
 ### Python Service E2E Testing
 
@@ -2286,7 +2777,7 @@ Keep only when `obsidian-taskbook` is active. Requires `obsidian-mcp-core`; does
 
 ## Dependency Policy
 
-- Existing dependency source of truth: `<pyproject.toml / package.json / go.mod / pom.xml / project-specific / none>`
+- Existing dependency source of truth: `<pyproject.toml / package.json / go.mod / pom.xml / Gradle settings, build logic, version catalogs, platforms and locks / project-specific / none>`
 - New dependencies require explicit user approval: `<yes/no>`
 - Runtime dependencies policy: `<policy>`
 - Development dependencies policy: `<policy>`

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Redis"
+  short_description: "Java Redis clients and Redis data access"
+  default_prompt: "Use $java-redis to review Java Redis clients and Redis data access, Jedis, Lettuce, topology and failure semantics against the project's declared versions and report evidence."

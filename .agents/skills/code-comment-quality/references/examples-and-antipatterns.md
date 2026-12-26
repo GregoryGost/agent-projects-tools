@@ -697,6 +697,24 @@ int buffer_set(unsigned char *buffer, size_t capacity,
 
 The block names all parameters and explains actual behavior; there are no local bindings. It does not claim that checking the supplied capacity proves the actual array extent. In real code verify the caller's ownership, range and documented failure semantics. A C API returning allocated memory or accepting callbacks needs its own real release and lifetime contract; do not copy this example as a generic requirement.
 
+## 30. Java records and asynchronous completion
+
+Assume a Java 21 API returns a receipt when a request enters an in-memory queue. A later worker writes the object. No durable write is promised by the return value.
+
+```java
+/**
+ * Подтверждение приёма задания в очередь текущего процесса.
+ *
+ * @param id идентификатор задания для проверки результата записи
+ * @param acceptedAt момент приёма задания в очередь
+ */
+public record Receipt(String id, java.time.Instant acceptedAt) {}
+```
+
+For a method returning `CompletionStage<Receipt>`, document when the stage completes and how the implementation reports overload. For this example, if the stage fails asynchronously on rejection, describe that failure in the result contract. Reserve `@throws` for exceptions actually thrown by the method itself. State whether cancellation reaches queued work only when verified.
+
+Use type-level `@param` tags for record components. Check any explicit constructor, accessor and local bindings separately. Review generated equality, copying and disclosure behavior before describing an object as immutable or safe to log. See the [Javadoc specification](https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html).
+
 ## Calibrate by consequence, not size
 
 Each authored declaration in the affected scope requires a documentation block or an explicit grouped-variable explanation, even when its implementation is short. Some examples above focus on a fragment of a larger function; they do **not** waive documentation for the enclosing function or other variables in real source. A complex public boundary can need several paragraphs and a transition table. Keep every necessary fact, without filler or invented guarantees.

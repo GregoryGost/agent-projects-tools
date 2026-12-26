@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Netty"
+  short_description: "Netty pipelines and buffer ownership"
+  default_prompt: "Use $java-netty to review Netty pipelines and buffer ownership, framing, backpressure and event-loop lifecycle against the project's declared versions and report evidence."

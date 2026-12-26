@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java REST and OpenAPI"
+  short_description: "REST contracts and OpenAPI 3 for Java"
+  default_prompt: "Use $java-rest-openapi to review REST contracts and OpenAPI 3 for Java, springdoc, Swagger UI and compatibility against the project's declared versions and report evidence."

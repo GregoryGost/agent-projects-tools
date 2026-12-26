@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring Boot Testing"
+  short_description: "Spring Boot 4.1 test slices and full contexts"
+  default_prompt: "Use $spring-boot-testing to review Spring Boot 4.1 test slices and full contexts, service connections and container lifetime against the project's declared versions and report evidence."

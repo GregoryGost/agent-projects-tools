@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring JDBC"
+  short_description: "Spring JDBC templates and transaction scope"
+  default_prompt: "Use $spring-jdbc to review Spring JDBC templates and transaction scope, JdbcClient, result mapping and batching against the project's declared versions and report evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring Data JPA"
+  short_description: "Spring Data JPA repositories and persistence contexts"
+  default_prompt: "Use $spring-data-jpa to review Spring Data JPA repositories and persistence contexts, fetch plans, locking and flush against the project's declared versions and report evidence."

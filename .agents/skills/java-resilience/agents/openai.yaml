@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Resilience"
+  short_description: "Java fault tolerance and retry budgets"
+  default_prompt: "Use $java-resilience to review Java fault tolerance and retry budgets, SmallRye Fault Tolerance, circuit breakers and bulkheads against the project's declared versions and report evidence."
