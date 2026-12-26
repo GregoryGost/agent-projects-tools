@@ -40,6 +40,26 @@ for factor, spans in ((0, []), (1, [(-1, 0)]), (1, [(0, 16)])):
         raise AssertionError("invalid input accepted")
 assert before == (len(bpy.data.meshes), len(cube.data.vertices), cube.matrix_world.copy())
 
+# A camera can depend on a hidden object's transform without evaluating its Array.
+camera = bpy.context.scene.camera
+constraint = camera.constraints.new('COPY_LOCATION')
+constraint.target = cube
+cube.hide_viewport = True
+try:
+    bpy.context.view_layer.update()
+    try:
+        measure(cube.name, 10, [])
+    except ValueError as error:
+        assert "hidden" in str(error), error
+    else:
+        raise AssertionError("accepted potentially unevaluated geometry on a hidden object")
+    assert cube.hide_viewport
+finally:
+    cube.hide_viewport = False
+    camera.constraints.remove(constraint)
+bpy.context.view_layer.update()
+assert measure(cube.name, 10, [])["vertices"] == 16
+
 # A second object may expose stale modifier output while the first edits their mesh.
 linked = cube.copy()
 bpy.context.scene.collection.objects.link(linked)

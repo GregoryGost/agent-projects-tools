@@ -1,4 +1,4 @@
-"""Measure a named evaluated mesh in the current Blender view layer without saving."""
+"""Measure a visible evaluated mesh in the current Blender view layer without saving."""
 
 import argparse
 import json
@@ -20,6 +20,10 @@ def measure(name, mm_per_unit, spans):
     if obj.data.is_editmode:
         raise ValueError("shared mesh is in Edit Mode, evaluated geometry may be stale")
     graph = ctx.evaluated_depsgraph_get()
+    # A transform-only dependency can mark a hidden object evaluated while
+    # leaving its mesh at the unmodified source state.
+    if not obj.visible_get(view_layer=ctx.view_layer):
+        raise ValueError("mesh is hidden in the current view layer, modifier evaluation is uncertain")
     evaluated = obj.evaluated_get(graph)
     if not evaluated.is_evaluated:
         raise ValueError("object is not evaluated in the current graph")
