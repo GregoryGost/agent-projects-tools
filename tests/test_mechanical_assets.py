@@ -1,6 +1,7 @@
 """Regression tests for material selection and the opt-in geometry diagnostics."""
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -54,10 +55,11 @@ class ProfileTests(unittest.TestCase):
                 self.assertEqual(definitions[key]["kimi"]["name"], key.replace("_", "-"))
 
 
-def run_helper(skill, script, data):
+def run_helper(skill, script, data, encoding="utf-8"):
+    payload = data if isinstance(data, str) else json.dumps(data)
     return subprocess.run(
         [sys.executable, str(SKILLS / skill / "scripts" / script)],
-        text=True, input=data if isinstance(data, str) else json.dumps(data),
+        input=payload.encode("utf-8"), env={**os.environ, "PYTHONIOENCODING": encoding},
         capture_output=True, check=False,
     )
 
@@ -78,6 +80,14 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(summary["front"]["check"]["rms_px"], 5)
         self.assertEqual(summary["front"]["check"]["points"][0]["dy_px"], -4)
         self.assertIsNone(summary["side"]["check"]["rms_px"])
+
+    def test_cyrillic_fit_and_escaped_duplicate_on_legacy_console(self):
+        fit = json.dumps(dict(self.fit, id="ось"), ensure_ascii=False)
+        check = json.dumps(dict(self.check, id="ось"))
+        result = run_helper("reference-reconstruction", "reference_comparison.py",
+                            f"[{fit},{check}]", encoding="cp1251")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b"duplicate feature", result.stderr)
 
     def test_ambiguous_point_cannot_be_promoted_to_check(self):
         duplicate = ('[{"view":"front","id":"a","group":"fit","group":"check",'
@@ -102,6 +112,13 @@ class DrawingTests(unittest.TestCase):
         result = run_helper("eskd-drawings", "dimension_consistency.py", self.data)
         self.assertEqual(result.returncode, status, result.stderr)
         return json.loads(result.stdout) if status != 2 else None
+
+    def test_cyrillic_revision_on_legacy_console(self):
+        self.data["source_revision"] = self.label["source_revision"] = "И1"
+        result = run_helper("eskd-drawings", "dimension_consistency.py",
+                            json.dumps(self.data, ensure_ascii=False), encoding="cp1251")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["source_revision"], "И1")
 
     def test_decimal_boundary_and_separate_text_override(self):
         self.assertFalse(self.run_check(0)["annotations"][0]["issues"])

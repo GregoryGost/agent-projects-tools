@@ -59,6 +59,9 @@ def compare(rows):
 
 if __name__ == "__main__":
     try:
+        # Redirected streams may use a legacy code page even for UTF-8 input files.
+        sys.stdin.reconfigure(encoding="utf-8-sig", errors="strict")
+        sys.stdout.reconfigure(encoding="utf-8")
         print(json.dumps(compare(json.load(sys.stdin, object_pairs_hook=unique_keys)), allow_nan=False, indent=2))
     except (ValueError, KeyError, TypeError, OverflowError) as exc:
         sys.exit(f"Invalid comparison input: {exc}")
