@@ -27,9 +27,19 @@ def measure(name, mm_per_unit, spans):
         if not mesh.vertices:
             raise ValueError("empty mesh")
         matrix = evaluated.matrix_world.copy()
+        # Adding a large translation in a Blender Vector can erase small features.
+        # Keep the linear transform in Python floats and translate only the bounds.
+        linear = tuple(tuple(row[:3]) for row in matrix[:3])
+        translation = tuple(matrix.translation)
+        if not all(math.isfinite(value) for value in translation):
+            raise ValueError("nonfinite translation")
+
+        def transform(x, y, z):
+            return tuple(math.fsum((a * x, b * y, c * z)) for a, b, c in linear)
+
         lower, upper = [math.inf] * 3, [-math.inf] * 3
         for vertex in mesh.vertices:
-            for axis, value in enumerate(matrix @ vertex.co):
+            for axis, value in enumerate(transform(*vertex.co)):
                 if not math.isfinite(value):
                     raise ValueError("nonfinite vertex")
                 lower[axis] = min(lower[axis], value)
@@ -41,9 +51,9 @@ def measure(name, mm_per_unit, spans):
         for a, b in spans:
             if min(a, b) < 0 or max(a, b) >= len(mesh.vertices) or a == b:
                 raise ValueError("span needs two distinct evaluated vertex indices in range")
-            start = matrix @ mesh.vertices[a].co
-            end = matrix @ mesh.vertices[b].co
-            distances.append({"indices": [a, b], "distance_mm": math.dist(start, end) * mm_per_unit})
+            start, end = mesh.vertices[a].co, mesh.vertices[b].co
+            delta = transform(*(y - x for x, y in zip(start, end)))
+            distances.append({"indices": [a, b], "distance_mm": math.hypot(*delta) * mm_per_unit})
         return {
             "build": bpy.app.version_string, "file": bpy.data.filepath,
             "dirty": bpy.data.is_dirty, "scene": ctx.scene.name,
@@ -51,8 +61,8 @@ def measure(name, mm_per_unit, spans):
             "subframe": ctx.scene.frame_subframe, "evaluation": graph.mode,
             "object": obj.name, "scope": "single evaluated mesh component, excluding instances",
             "mm_per_unit": mm_per_unit, "vertices": len(mesh.vertices), "faces": len(mesh.polygons),
-            "world_min_mm": [v * mm_per_unit for v in lower],
-            "world_max_mm": [v * mm_per_unit for v in upper],
+            "world_min_mm": [(v + t) * mm_per_unit for v, t in zip(lower, translation)],
+            "world_max_mm": [(v + t) * mm_per_unit for v, t in zip(upper, translation)],
             "world_size_mm": [(hi - lo) * mm_per_unit for lo, hi in zip(lower, upper)],
             "loose_edges": uses.count(0), "boundary_edges": uses.count(1),
             "edges_over_two_uses": sum(count > 2 for count in uses), "spans": distances,

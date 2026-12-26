@@ -46,4 +46,16 @@ bpy.context.scene.collection.objects.link(obj)
 bpy.context.view_layer.update()
 result = measure(obj.name, 10, [(0, 1)])
 assert result["boundary_edges"] == 3 and result["spans"][0]["distance_mm"] == 50, result
+
+# A 0.02 mm feature must survive translation even when world coordinates dwarf it.
+mesh.vertices[1].co = (0.00002, 0, 0)
+mesh.update()
+for offset in (0, 1000, -1000):
+    obj.location.x = offset
+    bpy.context.view_layer.update()
+    result = measure(obj.name, 1000, [(0, 1)])
+    assert math.isclose(result["world_size_mm"][0], 0.02, abs_tol=1e-8), result
+    assert math.isclose(result["spans"][0]["distance_mm"], 0.02, abs_tol=1e-8), result
+    assert math.isclose(result["world_min_mm"][0], offset * 1000, abs_tol=1e-8), result
+    assert math.isclose(result["world_max_mm"][0], offset * 1000 + 0.02, abs_tol=1e-8), result
 print("Evaluated mesh smoke check passed", bpy.app.version_string)
