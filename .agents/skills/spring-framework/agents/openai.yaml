@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring Framework"
+  short_description: "Spring Framework 7 container and transactions"
+  default_prompt: "Use $spring-framework to review Spring Framework 7 container and transactions, proxies, events and asynchronous execution against the project's declared versions and report evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring Boot"
+  short_description: "Spring Boot 4.1.x application design"
+  default_prompt: "Use $spring-boot to review Spring Boot 4.1.x application design, configuration properties, auto-configuration and lifecycle against the project's declared versions and report evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java HTTP Client"
+  short_description: "Java HTTP clients and connection pools"
+  default_prompt: "Use $java-http-client to review Java HTTP clients and connection pools, WebClient, RestClient, OkHttp and JDK HttpClient against the project's declared versions and report evidence."

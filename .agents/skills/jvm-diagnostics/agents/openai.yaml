@@ -1,0 +1,4 @@
+interface:
+  display_name: "JVM Diagnostics"
+  short_description: "JVM profiling and production diagnostics"
+  default_prompt: "Use $jvm-diagnostics to review JVM profiling and production diagnostics, JFR, memory, GC, startup and JMH against the project's declared versions and report evidence."

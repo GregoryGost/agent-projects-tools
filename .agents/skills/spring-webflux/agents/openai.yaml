@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring WebFlux"
+  short_description: "Spring WebFlux and Reactor pipelines"
+  default_prompt: "Use $spring-webflux to review Spring WebFlux and Reactor pipelines, demand, cancellation and DataBuffer ownership against the project's declared versions and report evidence."

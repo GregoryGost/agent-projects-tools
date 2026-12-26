@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Service E2E Testing"
+  short_description: "End-to-end Java service and worker tests"
+  default_prompt: "Use $java-service-e2e-testing to review End-to-end Java service and worker tests, recovery, isolation and cleanup against the project's declared versions and report evidence."

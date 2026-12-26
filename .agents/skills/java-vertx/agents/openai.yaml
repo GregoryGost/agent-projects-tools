@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Vert.x"
+  short_description: "Vert.x contexts and asynchronous I/O"
+  default_prompt: "Use $java-vertx to review Vert.x contexts and asynchronous I/O, event loops, workers, streams and lifecycle against the project's declared versions and report evidence."

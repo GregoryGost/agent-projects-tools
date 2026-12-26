@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring Security"
+  short_description: "Spring Security 7 authorization and filter chains"
+  default_prompt: "Use $spring-security to review Spring Security 7 authorization and filter chains, servlet, reactive and method security against the project's declared versions and report evidence."

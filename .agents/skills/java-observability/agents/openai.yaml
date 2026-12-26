@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Observability"
+  short_description: "Java service telemetry and operational probes"
+  default_prompt: "Use $java-observability to review Java service telemetry and operational probes, Micrometer, Actuator, Prometheus, SLF4J, Logback, Loki and GELF against the project's declared versions and report evidence."

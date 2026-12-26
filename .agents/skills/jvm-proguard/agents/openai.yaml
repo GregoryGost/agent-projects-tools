@@ -1,0 +1,4 @@
+interface:
+  display_name: "JVM ProGuard"
+  short_description: "ProGuard shrinking and obfuscation on the JVM"
+  default_prompt: "Use $jvm-proguard to review ProGuard shrinking and obfuscation on the JVM, Gradle integration, keep rules and ReTrace against the project's declared versions and report evidence."

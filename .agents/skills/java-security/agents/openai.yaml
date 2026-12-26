@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Security"
+  short_description: "Java application security and trust boundaries"
+  default_prompt: "Use $java-security to review Java application security and trust boundaries, parsing, egress and secret handling against the project's declared versions and report evidence."

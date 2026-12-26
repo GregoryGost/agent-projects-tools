@@ -5,6 +5,8 @@ Activate only through exact android_gradle.md Active Rules entry, android-gradle
 ## Required skills
 
 - android-gradle
+- `gradle-core`
+- `.agents/rules/gradle_core.md`
 
 ## Engineering constraints
 

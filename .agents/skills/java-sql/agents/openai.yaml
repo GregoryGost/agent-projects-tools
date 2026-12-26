@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java SQL"
+  short_description: "JDBC transactions and SQL dialect behavior"
+  default_prompt: "Use $java-sql to review JDBC transactions and SQL dialect behavior, HikariCP, PostgreSQL, MySQL and SQL Server against the project's declared versions and report evidence."

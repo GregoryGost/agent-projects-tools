@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Core"
+  short_description: "Java types and resource ownership"
+  default_prompt: "Use $java-core to review Java types and resource ownership, records, Stream API, nullness and library choice against the project's declared versions and report evidence."

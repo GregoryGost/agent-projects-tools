@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Configuration"
+  short_description: "MicroProfile Config and SmallRye Config"
+  default_prompt: "Use $java-config to review MicroProfile Config and SmallRye Config, mappings, property precedence and lifecycle against the project's declared versions and report evidence."

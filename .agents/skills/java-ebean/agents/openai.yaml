@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Ebean"
+  short_description: "Ebean ORM enhancement and Query Beans"
+  default_prompt: "Use $java-ebean to review Ebean ORM enhancement and Query Beans, transactions, lazy loading and generated SQL against the project's declared versions and report evidence."

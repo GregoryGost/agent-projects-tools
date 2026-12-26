@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring Kafka"
+  short_description: "Spring Kafka listener container semantics"
+  default_prompt: "Use $spring-kafka to review Spring Kafka listener container semantics, acknowledgements, retry topics and DLT recovery against the project's declared versions and report evidence."

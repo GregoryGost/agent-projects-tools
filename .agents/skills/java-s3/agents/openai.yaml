@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java S3"
+  short_description: "S3 API and AWS SDK for Java 2.x transfers"
+  default_prompt: "Use $java-s3 to review S3 API and AWS SDK for Java 2.x transfers, multipart, checksums and presigned URLs against the project's declared versions and report evidence."

@@ -25,6 +25,7 @@ For any task that creates or changes authored declarations, read the relevant se
 
 | Need | Reference sections |
 | --- | --- |
+| Java records, Javadoc and async results | Examples: 30 |
 | Functions, methods, fields and short declarations | `references/documentation-patterns.md`: declaration coverage and placement; `references/examples-and-antipatterns.md`: 1, 16–19 |
 | API and error/side-effect contracts | Patterns: contracts/boundaries; Examples: 3, 8, 9 |
 | State machine, ordering, concurrency | Patterns: states and concurrency; Examples: 4–6 |

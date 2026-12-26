@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gradle Core"
+  short_description: "Gradle Wrapper and dependency resolution"
+  default_prompt: "Use $gradle-core to review Gradle Wrapper and dependency resolution, Groovy and Kotlin DSL, catalogs, BOMs and build logic against the project's declared versions and report evidence."

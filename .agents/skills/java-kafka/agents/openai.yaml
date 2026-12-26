@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Kafka"
+  short_description: "Apache Kafka producers and consumer groups"
+  default_prompt: "Use $java-kafka to review Apache Kafka producers and consumer groups, offset commits, rebalances and transactions against the project's declared versions and report evidence."

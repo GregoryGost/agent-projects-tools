@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Library API"
+  short_description: "Java library compatibility and SPI design"
+  default_prompt: "Use $java-library-api to review Java library compatibility and SPI design, JPMS, ServiceLoader and downstream linkage against the project's declared versions and report evidence."

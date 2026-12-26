@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring MVC"
+  short_description: "Spring MVC servlet request handling"
+  default_prompt: "Use $spring-mvc to review Spring MVC servlet request handling, validation, versioning and asynchronous dispatch against the project's declared versions and report evidence."

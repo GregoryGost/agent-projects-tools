@@ -254,10 +254,13 @@ max_concurrent_threads_per_session = 4
 | C++ сборка и тестирование | `cpp_cmake.md` + `cpp-cmake`: C++ standards, ABI, modules, mixed C/C++, Qt integration поверх CMake core; `cpp_testing.md` + `cpp-testing`: CTest, existing test frameworks, sanitizers и coverage по настройкам проекта |
 | Qt 6 Core и Widgets | `qt_core.md` + `qt-core`: QObject, signals/slots, event loop, thread affinity, Clazy; `qt_widgets.md` + `qt-widgets`: GUI и model/view contracts |
 | Qt 6 Testing и Quick/QML | `qt_testing.md` + `qt-testing`: QTest, QSignalSpy, GUI/event-loop tests; `qt_quick_qml.md` + `qt-quick-qml`: QML modules, bindings, qmllint/qmlls, C++ integration |
+| Java и JVM | `java-core`, `java-25`, конкурентность, тестирование, безопасность, публичные API и диагностика JVM |
+| Gradle и дистрибуция | `gradle-core`, `java-gradle`, `gradle-publishing`, `jvm-proguard` |
+| Spring и Java-сервисы | [Профили Java и JVM](#java-и-jvm) для Spring Framework 7, Boot 4.1.x, HTTP, хранения данных, сообщений и эксплуатации |
 | Kotlin core | `kotlin_core.md` + `kotlin-core`: идиомы, null safety, типы, архитектура/API, Java interop, ресурсы, toolchain и диагностика |
 | Kotlin Coroutines, Flow и тестирование | `kotlin_coroutines.md` + `kotlin-coroutines`, `kotlin_flow.md` + `kotlin-flow`, `kotlin_testing.md` + `kotlin-testing`: structured concurrency, Job/scope, cancellation, StateFlow/SharedFlow, backpressure, virtual time и lifecycle tests |
 | Android SDK и архитектура | `android_core.md` + `android-core`: components, lifecycle, ViewModel, Hilt, Room, DataStore, state и permissions |
-| Android Gradle | `android_gradle.md` + `android-gradle`: AGP, Kotlin DSL, built-in Kotlin, versions/locks/verification, variants, APK/AAB и CI |
+| Android Gradle | `android_gradle.md` + `android-gradle` вместе с `gradle-core` для AGP, built-in Kotlin, вариантов, R8, APK/AAB и CI |
 | Android UI/UX | `android_ui_ux.md` + `android-ui-ux`: design system, Material 3/Expressive, adaptive UX, accessibility, Apple HIG adaptation |
 | Android Compose и testing | `android_compose.md` + `android-compose`, `android_testing.md` + `android-testing`: Material 3, UI state, navigation/accessibility, JVM/instrumentation, ADB и device matrix |
 | Android native, VPN и security | `android_ndk_jni.md` + `android-ndk-jni`, `android_vpn.md` + `android-vpn`, `android_security.md` + `android-security`: JNI, ELF/ABI/16 КБ, TUN FD, protect, routing, lifecycle, Keystore, IPC, TLS и backup |
@@ -361,6 +364,106 @@ max_concurrent_threads_per_session = 4
 - Для SSE **не выбирается отдельная библиотека**. `.agents/skills/cpp-http-client/references/sse-protocol.md` описывает формат `text/event-stream`, курсор `Last-Event-ID`, `retry:` и условия остановки, а `.agents/skills/qt-http-client/references/sse-streaming.md` — чтение `QNetworkReply::readyRead()`, bounded parsing и асинхронное переподключение `QTimer`. HTTP retry и SSE reconnect независимы; SSE активируется только при задаче на потоковые события.
 - Никакого нового универсального retry/cache/rate-limit framework, самостоятельного сервера, SDK, Qt extension или фонового процесса из-за активации профиля. Параметры и разрешённые команды берутся из итогового `AGENT_PROJECT.md`; первичная идентификация доступных инструментов остаётся только в универсальном разделе прединициализации выше.
 
+## Java и JVM
+
+Выберите материалы по задаче и модулям. Каждая строка задаёт пару из правила и навыка. Правило требует собственный навык. Все пары из последней колонки и их зависимости нужно скопировать и активировать независимо. Для краткости в колонке указаны имена навыков соответствующих пар. Обязателен файл `.agents/rules/material_dependencies.md` для проверки зависимостей.
+
+В [шаблоне](.agents/project.template.md) задайте точные записи Active Rules и Active Skills, Active Stack Profiles или включённые секции с точной парой. Для версионного профиля заполните также целевые модули и подтверждённые версии в его секции. Один навык сам по себе не активирует одноимённое правило. Обнаруженный JAR, плагин или SDK не включает материалы автоматически.
+
+### Язык, тестирование и диагностика
+
+| Правило и навык | Когда применять | Обязательные базовые пары |
+| --- | --- | --- |
+| [`java_core.md`](.agents/rules/java_core.md) + [`java-core`](.agents/skills/java-core/SKILL.md) | Java 21 как общая база, records, Stream API, JSpecify, выбор библиотек | — |
+| [`java_25.md`](.agents/rules/java_25.md) + [`java-25`](.agents/skills/java-25/SKILL.md) | Миграция на JDK 25, совместимость с Java 21, preview и инструменты | `java-core` |
+| [`java_concurrency.md`](.agents/rules/java_concurrency.md) + [`java-concurrency`](.agents/skills/java-concurrency/SKILL.md) | JMM, Virtual Threads, ExecutorService, очереди, JCTools и отмена | `java-core` |
+| [`java_testing.md`](.agents/rules/java_testing.md) + [`java-testing`](.agents/skills/java-testing/SKILL.md) | JUnit Jupiter 6, Mockito, AssertJ, Instancio и Testcontainers | `java-core` |
+| [`java_quality.md`](.agents/rules/java_quality.md) + [`java-quality`](.agents/skills/java-quality/SKILL.md) | Диагностика IDE и CI, Error Prone, NullAway, SonarLint, JaCoCo, EditorConfig | `java-core` |
+| [`java_security.md`](.agents/rules/java_security.md) + [`java-security`](.agents/skills/java-security/SKILL.md) | Границы доверия, авторизация, безопасный разбор и исходящие обращения | `java-core` |
+| [`java_library_api.md`](.agents/rules/java_library_api.md) + [`java-library-api`](.agents/skills/java-library-api/SKILL.md) | Публичный API и SPI, JPMS, исходная, бинарная и поведенческая совместимость | `java-core` |
+| [`java_service_e2e_testing.md`](.agents/rules/java_service_e2e_testing.md) + [`java-service-e2e-testing`](.agents/skills/java-service-e2e-testing/SKILL.md) | Проверка внешних эффектов сервиса, отказов, рестарта и очистки | `java-testing` |
+| [`jvm_diagnostics.md`](.agents/rules/jvm_diagnostics.md) + [`jvm-diagnostics`](.agents/skills/jvm-diagnostics/SKILL.md) | JFR, jcmd, память, GC, CDS, AOT Cache и JMH для JVM | — |
+
+### Сборка и распространение
+
+| Правило и навык | Когда применять | Обязательные базовые пары |
+| --- | --- | --- |
+| [`gradle_core.md`](.agents/rules/gradle_core.md) + [`gradle-core`](.agents/skills/gradle-core/SKILL.md) | Wrapper, Groovy DSL и Kotlin DSL, Version Catalogs, BOM, блокировки и проверка зависимостей | — |
+| [`java_gradle.md`](.agents/rules/java_gradle.md) + [`java-gradle`](.agents/skills/java-gradle/SKILL.md) | Java toolchain, release, задачи тестов, Lombok, MapStruct, Ebean и Boot | `java-core`, `gradle-core` |
+| [`gradle_publishing.md`](.agents/rules/gradle_publishing.md) + [`gradle-publishing`](.agents/skills/gradle-publishing/SKILL.md) | Maven Publish, Java Platform, BOM, POM, Gradle Module Metadata и потребители | `gradle-core` |
+| [`jvm_proguard.md`](.agents/rules/jvm_proguard.md) + [`jvm-proguard`](.agents/skills/jvm-proguard/SKILL.md) | ProGuard для JVM, Spring Boot, сериализация, SPI, сохранение API и ReTrace | — |
+
+### Spring Framework и Spring Boot
+
+| Правило и навык | Когда применять | Обязательные базовые пары |
+| --- | --- | --- |
+| [`spring_framework.md`](.agents/rules/spring_framework.md) + [`spring-framework`](.agents/skills/spring-framework/SKILL.md) | Spring Framework 7, IoC, прокси, транзакции, события и асинхронность | `java-core` |
+| [`spring_boot.md`](.agents/rules/spring_boot.md) + [`spring-boot`](.agents/skills/spring-boot/SKILL.md) | Boot 4.1.x, стартеры, автоконфигурация, Configuration Properties и запуск | `spring-framework` |
+| [`spring_boot_testing.md`](.agents/rules/spring_boot_testing.md) + [`spring-boot-testing`](.agents/skills/spring-boot-testing/SKILL.md) | Тестовые срезы Boot, MockitoBean, реальные порты и Testcontainers | `spring-boot`, `java-testing` |
+| [`spring_mvc.md`](.agents/rules/spring_mvc.md) + [`spring-mvc`](.agents/skills/spring-mvc/SKILL.md) | Servlet, диспетчеризация, привязка, валидация, multipart и async | `spring-framework` |
+| [`spring_webflux.md`](.agents/rules/spring_webflux.md) + [`spring-webflux`](.agents/skills/spring-webflux/SKILL.md) | Reactor, WebFlux, обратное давление, отмена и DataBuffer | `spring-framework`, `java-concurrency` |
+| [`spring_security.md`](.agents/rules/spring_security.md) + [`spring-security`](.agents/skills/spring-security/SKILL.md) | Spring Security 7, цепочки фильтров, OAuth2, JWT, CSRF, CORS и права на объекты | `spring-framework` |
+
+### HTTP и сетевой ввод-вывод
+
+| Правило и навык | Когда применять | Обязательные базовые пары |
+| --- | --- | --- |
+| [`java_rest_openapi.md`](.agents/rules/java_rest_openapi.md) + [`java-rest-openapi`](.agents/skills/java-rest-openapi/SKILL.md) | HTTP, REST, OpenAPI 3, Swagger UI, springdoc и проверка совместимости | `java-core` |
+| [`java_http_client.md`](.agents/rules/java_http_client.md) + [`java-http-client`](.agents/skills/java-http-client/SKILL.md) | JDK HttpClient, RestClient, WebClient, OkHttp, выбор транспорта и таймауты | `java-core` |
+| [`java_vertx.md`](.agents/rules/java_vertx.md) + [`java-vertx`](.agents/skills/java-vertx/SKILL.md) | Vert.x, контексты, worker-пулы, потоки данных и жизненный цикл | `java-concurrency` |
+| [`java_netty.md`](.agents/rules/java_netty.md) + [`java-netty`](.agents/skills/java-netty/SKILL.md) | Netty, ByteBuf, фрейминг, ограничение записи и остановка | `java-concurrency` |
+
+### Данные и конфигурация
+
+| Правило и навык | Когда применять | Обязательные базовые пары |
+| --- | --- | --- |
+| [`java_data_contracts.md`](.agents/rules/java_data_contracts.md) + [`java-data-contracts`](.agents/skills/java-data-contracts/SKILL.md) | Jackson 3 и 2, JSON, XML, YAML, JAXB, MapStruct, Jakarta Validation и Hibernate Validator | `java-core` |
+| [`java_config.md`](.agents/rules/java_config.md) + [`java-config`](.agents/skills/java-config/SKILL.md) | MicroProfile Config, SmallRye Config, источники, преобразования и жизненный цикл | `java-core` |
+
+### Базы данных и кеширование
+
+| Правило и навык | Когда применять | Обязательные базовые пары |
+| --- | --- | --- |
+| [`java_sql.md`](.agents/rules/java_sql.md) + [`java-sql`](.agents/skills/java-sql/SKILL.md) | JDBC, HikariCP, PostgreSQL, MySQL, Microsoft SQL Server и миграции | `java-core` |
+| [`spring_jdbc.md`](.agents/rules/spring_jdbc.md) + [`spring-jdbc`](.agents/skills/spring-jdbc/SKILL.md) | JdbcTemplate, NamedParameterJdbcTemplate, JdbcClient и SQL-транзакции | `java-sql`, `spring-framework` |
+| [`spring_data_jpa.md`](.agents/rules/spring_data_jpa.md) + [`spring-data-jpa`](.agents/skills/spring-data-jpa/SKILL.md) | Spring Data JPA, загрузка связей, N+1, блокировки и flush | `java-sql`, `spring-framework` |
+| [`java_ebean.md`](.agents/rules/java_ebean.md) + [`java-ebean`](.agents/skills/java-ebean/SKILL.md) | Ebean ORM, Query Beans, обработчики аннотаций, enhancement и SQL | `java-sql` |
+| [`java_redis.md`](.agents/rules/java_redis.md) + [`java-redis`](.agents/skills/java-redis/SKILL.md) | Redis, Jedis и Lettuce, соединения, TTL, атомарность и кластер | `java-core` |
+| [`java_cache.md`](.agents/rules/java_cache.md) + [`java-cache`](.agents/skills/java-cache/SKILL.md) | Spring Cache, Caffeine, Redis, выбор провайдера и инвалидация | `java-core` |
+
+### Сообщения и повторная доставка
+
+| Правило и навык | Когда применять | Обязательные базовые пары |
+| --- | --- | --- |
+| [`java_messaging.md`](.agents/rules/java_messaging.md) + [`java-messaging`](.agents/skills/java-messaging/SKILL.md) | Доставка, идемпотентность, Inbox/Outbox, порядок, повтор и карантин | `java-concurrency` |
+| [`java_kafka.md`](.agents/rules/java_kafka.md) + [`java-kafka`](.agents/skills/java-kafka/SKILL.md) | Apache Kafka, producer, consumer, партиции, смещения, ребалансировка и транзакции | `java-messaging` |
+| [`spring_kafka.md`](.agents/rules/spring_kafka.md) + [`spring-kafka`](.agents/skills/spring-kafka/SKILL.md) | Spring Kafka, контейнеры, asyncAcks, повторные попытки, DLT и транзакции | `java-kafka`, `spring-framework` |
+| [`java_nats_jetstream.md`](.agents/rules/java_nats_jetstream.md) + [`java-nats-jetstream`](.agents/skills/java-nats-jetstream/SKILL.md) | Core NATS, JetStream, jnats, pull, ACK/NAK, MaxDeliver и восстановление | `java-messaging` |
+
+### Устойчивость, эксплуатация и S3
+
+| Правило и навык | Когда применять | Обязательные базовые пары |
+| --- | --- | --- |
+| [`java_resilience.md`](.agents/rules/java_resilience.md) + [`java-resilience`](.agents/skills/java-resilience/SKILL.md) | SmallRye Fault Tolerance, Spring 7, Circuit Breaker, Bulkhead и бюджет повторов | `java-core` |
+| [`java_observability.md`](.agents/rules/java_observability.md) + [`java-observability`](.agents/skills/java-observability/SKILL.md) | Micrometer, Actuator, Prometheus, SLF4J, Logback, Loki, GELF и OpenTelemetry | `java-core` |
+| [`java_s3.md`](.agents/rules/java_s3.md) + [`java-s3`](.agents/skills/java-s3/SKILL.md) | S3 API, AWS SDK for Java 2.x, потоковая загрузка, multipart и контроль целостности | `java-core` |
+
+### Выбор материалов для проекта
+
+- Для библиотеки на Java 21 с Gradle нужны `java-core`, `gradle-core` и `java-gradle` с правилами. Для проверки публичного API и публикации добавьте `java-library-api` и `gradle-publishing`. Профиль `java-25` выбирайте для работы с JDK 25, в том числе при сохранении выпуска для Java 21. Отдельно проверяйте `--release`, метаданные, транзитивные зависимости и запуск у потребителя.
+- Для Boot 4.1.x на Spring MVC выберите `java-core`, `spring-framework`, `spring-boot` и `spring-mvc`. Для WebFlux выберите `spring-webflux` и `java-concurrency` с их базовыми парами. Вызовы через WebClient сами по себе не требуют реактивного сервера. Для тестов Boot включите `java-testing` и `spring-boot-testing` вместе с основой Boot.
+- Для обработчика JetStream достаточно цепочки `java-core` → `java-concurrency` → `java-messaging` → `java-nats-jetstream`. Для Spring Kafka к общей цепочке до `java-messaging` добавьте `java-kafka`, `spring-framework` и `spring-kafka`. Проверяйте повторную доставку при сбое после фиксации эффекта и до подтверждения сообщения.
+- Для JVM без Java-исходников можно отдельно выбрать `jvm-diagnostics`, `gradle-core` или `jvm-proguard` с соответствующими правилами. ProGuard подключайте только при явной задаче обработки JVM-артефакта. Поддержку версии байткода, совместимость с Gradle и запуск итогового JAR проверяйте раздельно.
+- **При обновлении Android Gradle** скопируйте и независимо активируйте `gradle_core.md + gradle-core` вместе с `android_gradle.md + android-gradle`. Общие настройки перенесены в Gradle Core Profile. Сохраните совместимость Wrapper с фактическим AGP. Для R8 не требуется профиль ProGuard.
+
+### Приоритет библиотек и проверка версий
+
+Сначала учитывайте контракт модуля, ограничения безопасности и уже одобренные зависимости. Для новой задачи проверьте средства целевой JDK, затем подключённого фреймворка, официальный SDK и специализированные библиотеки. Собственную реализацию обоснуйте конкретным пробелом. Сравните поддержку, лицензию, транзитивные изменения, модель потоков и стоимость эксплуатации. Выбор материалов не разрешает установку, обновление или публикацию.
+
+Приоритет выбора библиотеки и разрешение версий в сборке — разные решения. Для каждого графа установите источник версий, проверьте ограничения платформы, BOM, переопределения, блокировки и фактический результат разрешения. В каталоге версий хранится запрошенная версия. Порядок перечисления пакетов в таблицах не определяет победителя конфликта.
+
+В каждом пакете есть тематические материалы и `references/official-sources.md`. Для проверки версий используйте [матрицу Gradle](https://docs.gradle.org/current/userguide/compatibility.html), [требования Boot 4.1](https://docs.spring.io/spring-boot/4.1/system-requirements.html), [руководство по миграции JDK 25](https://docs.oracle.com/en/java/javase/25/migrate/) и [историю ProGuard](https://www.guardsquare.com/manual/releasenotes). Указывайте фактические версии и доступные проверки целевого проекта. Для обязательных проверок без подтверждения укажите `NOT VERIFIED`.
+
 ## Kotlin — переносимые языковые и асинхронные профили
 
 - `kotlin_core.md + kotlin-core` — основа языка: идиоматический Kotlin, типизация/null safety, моделирование состояния, API/архитектура, Java interop (только JVM/Android), владение ресурсами, версии и диагностика. Не требует kotlinx.coroutines или Android.
@@ -385,7 +488,7 @@ Android-профили дополняют языковые материалы и
 | Rule + skill | Предметная область | Обязательные материалы |
 | --- | --- | --- |
 | `android_core.md + android-core` | SDK, Activity/Fragment/Service, lifecycle, ViewModel, Hilt, Room, DataStore, permissions, state, connectivity | `kotlin_core.md + kotlin-core` |
-| `android_gradle.md + android-gradle` | AGP, Kotlin DSL, built-in Kotlin, catalogs/BOM, locking/verification, variants, R8, APK/AAB, CI | Нет |
+| `android_gradle.md + android-gradle` | AGP, built-in Kotlin, варианты, R8, APK/AAB, CI | `gradle_core.md + gradle-core` |
 | `android_compose.md + android-compose` | Compose/Material 3, UDF, hoisting, effects, stability, navigation, adaptive layouts, accessibility | `android_core.md + android-core` |
 | `android_ui_ux.md + android-ui-ux` | Дизайн, UX, Material 3/Expressive, доступность, адаптивность, дизайн-токены, адаптация HIG | `apple-hig-design` (только skill) |
 | `android_testing.md + android-testing` | Unit/instrumentation, Compose/Espresso, UI Automator, ADB, эмуляторы, Logcat, физические устройства | `android_core.md + android-core`, `kotlin_testing.md + kotlin-testing` |
@@ -653,9 +756,9 @@ CQRS, Event Sourcing и Competing Consumers относятся к иным ас�
 | СУБД | Общая работа с архитектурой и ORM | Специализированное покрытие в репозитории |
 | --- | --- | --- |
 | SQLite | `database_architect`, `python-sqlalchemy-core`, `go-gorm` по активному стеку | `python-sqlalchemy-sqlite`, `go-gorm-sqlite-goose` (при точном совпадении стека) |
-| MySQL | То же для выбранного стека | `python-sqlalchemy-mysql` только через SQLAlchemy 2.x + `aiomysql` |
-| PostgreSQL | `database_architect`, `python-sqlalchemy-core` / `go-gorm` по активному стеку | Нет отдельного backend-specific скилла |
-| Microsoft SQL Server | `database_architect`, `python-sqlalchemy-core` / `go-gorm` по активному стеку | Нет отдельного backend-specific скилла |
+| MySQL | То же для выбранного стека | `python-sqlalchemy-mysql` через SQLAlchemy 2.x + `aiomysql`, [MySQL и InnoDB](.agents/skills/java-sql/references/mysql.md) через `java-sql` |
+| PostgreSQL | `database_architect`, `python-sqlalchemy-core`, `go-gorm` или `java-sql` по активному стеку | [Материал для JDBC](.agents/skills/java-sql/references/postgresql.md) в `java-sql` |
+| Microsoft SQL Server | `database_architect`, `python-sqlalchemy-core`, `go-gorm` или `java-sql` по активному стеку | [Материал для JDBC](.agents/skills/java-sql/references/sql-server.md) в `java-sql` |
 | MariaDB и другие | Общие материалы только при подходящем активном стеке | Отдельная совместимость не заявлена |
 
 Если специального скилла нет, агент устанавливает точные СУБД/версию/редакцию, драйвер и фактическую конфигурацию, затем проверяет значимые гарантии по документации производителя и разрешённым интеграционным испытаниям. Приёмы, описанные для MySQL, SQLite или другого SQL-диалекта, можно рассматривать как варианты решения и для PostgreSQL, Microsoft SQL Server и других СУБД. Агент самостоятельно сравнивает их с альтернативами по корректности, фактической поддержке, SQL-синтаксису, транзакционным и блокировочным гарантиям, стоимости эксплуатации и сложности. Выбор и перенос приёма основаны на подтверждённых свойствах целевого стека, а не на совпадении названия технологии; активация специализированного скилла определяется профилем проекта отдельно. Непроверенное поведение обозначается как неизвестное; новый скилл или зависимость автоматически не создаётся.
