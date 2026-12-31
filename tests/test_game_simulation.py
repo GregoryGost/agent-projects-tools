@@ -170,6 +170,16 @@ class DelegatedReview(unittest.TestCase):
             self.assertIn("isolated control builds", read(path))
             self.assertIn("Exclude prior conclusions", read(path))
 
+    def test_control_build_checks_content_loaded_before_the_assignment(self):
+        trial = section(COORDINATION, "Controlled reconstruction from delivered documentation")
+        preflight = trial.split("| Reconstruction inputs |")[0]
+        for marker in ("before dispatch", "`AGENTS.md`", "`AGENT_PROJECT.md`",
+                       "mandatory project file", "block that claim", "Never skip"):
+            self.assertIn(marker, preflight)
+        self.assertIn("automatically loaded context", read(".agents/roles/modeler_3d.md"))
+        self.assertIn("A-derived values", section(PROFILE, "Independent Asset Validation"))
+        self.assertLess(trial.index("freeze B"), trial.index("provide the comparison criteria"))
+
     def test_control_build_requires_isolation_and_separate_permission(self):
         inputs = table(COORDINATION, "Reconstruction inputs")
         self.assertEqual({name: row[:3] for name, row in inputs.items()}, {
