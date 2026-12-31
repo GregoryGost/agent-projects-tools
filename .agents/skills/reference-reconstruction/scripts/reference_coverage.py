@@ -73,7 +73,8 @@ def compare(data):
 
     pairs = set()
     linked = {"observation": set(), "feature": set()}
-    fitted, checked = set(), set()
+    fitted, checked, confirmed = set(), set(), set()
+    obscured = []
     for link in rows(data, "links", {"observation", "feature", "result", "revision"}):
         obs, feature = link["observation"], link["feature"]
         if obs not in observations or feature not in features:
@@ -91,17 +92,23 @@ def compare(data):
         elif source["property"] != features[feature]["property"]:
             issues.append({"issue": "different_property", **link})
         elif source["use"] == "unknown":
-            issues.append({"issue": "unverified_observation", **link})
+            obscured.append(link)
         else:
-            # A contradictory check is evidence of a problem, not an absent check.
+            # A contradictory check still took place but cannot confirm the property.
             if source["use"] == "check" and source["origin"] not in fitted_origins:
                 checked.add(feature)
+                if link["result"] == "match":
+                    confirmed.add(feature)
             if link["result"] != "match":
                 issues.append({"issue": link["result"], **link})
             elif source["use"] == "fit":
                 fitted.add(feature)
 
-    # A valid check must address the same modeled property as the fit.
+    # One view may hide a property that a separate section establishes.
+    for link in obscured:
+        if link["result"] != "unresolved" or link["feature"] not in confirmed:
+            issues.append({"issue": "unverified_observation", **link})
+
     for feature in sorted(fitted - checked):
         issues.append({"issue": "fit_only", "feature": feature})
 

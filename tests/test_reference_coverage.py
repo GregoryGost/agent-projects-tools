@@ -113,6 +113,35 @@ class CoverageTests(unittest.TestCase):
         self.data.update(links=[], features=[])
         self.assertEqual(self.issues(), ["unverified_observation"])
 
+    def test_occluded_view_and_confirming_section_in_either_order(self):
+        self.obs["use"] = "unknown"
+        self.link["result"] = "unresolved"
+        self.data["observations"].append(dict(self.obs, id="s", origin="section/1", use="check"))
+        self.data["links"].append(dict(self.link, observation="s", result="match"))
+        for _ in range(2):
+            report = self.check(0)
+            self.assertEqual(report["unknown_observations"], ["o"])
+            self.data["links"].reverse()
+        for state in ("match", "mismatch"):
+            self.link["result"] = state
+            self.assertEqual(self.issues(), ["unverified_observation"])
+
+    def test_occlusion_requires_a_current_independent_match_to_that_feature(self):
+        self.obs["use"] = "unknown"
+        self.link["result"] = "unresolved"
+        for use, change in (("fit", {}), ("check", {"revision": "A"}),
+                            ("check", {"result": "mismatch"}), ("check", {"result": "unresolved"}),
+                            ("check", {"feature": "another"})):
+            with self.subTest(use=use, change=change):
+                self.data["observations"] = [self.obs, dict(self.obs, id="s", origin="section/2", use=use)]
+                section = dict(observation="s", feature="f", revision="B", result="match")
+                section.update(change)
+                self.data["links"] = [self.link, section]
+                self.data["features"] = [self.feature]
+                if "feature" in change:
+                    self.data["features"].append(dict(self.feature, id="another"))
+                self.assertIn("unverified_observation", self.issues())
+
     def test_approved_feature_stays_separate_and_can_expire(self):
         self.data["features"].append(dict(id="стык", property="joint"))
         decision = dict(side="feature", id="стык", revision="B", decision="LOD brief §3",
