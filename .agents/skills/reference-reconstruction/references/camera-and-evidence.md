@@ -20,6 +20,14 @@ Keep an original ID, reliable date or range, archive/page or file locator, insta
 5. For a registered scan record scale, alignment primitives, overlap, discarded regions and point-to-surface errors near interfaces. A freely fitted similarity transform can hide scale drift. A nearest-surface metric can miss a shifted repeated hole. Check named features separately.
 6. Fit coarse forms first. Test a mirrored or alternate variant against the most informative unfit feature. Vary plausible line picks, scale and camera settings and report the resulting sensitivity range. Never convert pixel error to uniform millimetres across different depths.
 
+## Choosing a check that can change the conclusion
+
+For each ambiguous property, predict how the competing shapes would appear in a different view. An oblique photograph can separate the edges of a raised pad from a painted boundary. A section through a pocket can distinguish a floor from an exit. A second frontal crop may do neither. Use the same variant, pose and projected region. If both alternatives still fit within uncertainty, report both and the missing observation.
+
+Trace a measurement back through crops, mirrors, rescans and indirect calibration to its original image and landmark. A renamed point on a crop is still the fitted observation. A withheld corner on that photograph can check a local prediction but shares the same camera errors. State this limitation. Do not equate identical pixel coordinates across different images with a common observation.
+
+Check whether the surface should have been visible at the original resolution, contrast and viewing angle. Where a dark stripe could be dirt or a shadow, seek parallax, a changing occlusion boundary, a section or a direct measurement before cutting a groove. Lighting on a candidate tests its appearance and cannot supply missing historical evidence.
+
 ## Diagnostic
 
 For a 400 × 100 face with a Ø20 through-hole displaced by 10, the outer contour still matches perfectly. Even mask overlap including the hole is about 99%. The bolt axis is still displaced by 10. Include signed axis offsets, local contours and at least one section where visible.
@@ -34,6 +42,8 @@ The optional Python 3 helper takes UTF-8 JSON on standard input and writes JSON.
 ```
 
 Run `python3 scripts/reference_comparison.py` from this skill directory with the data on stdin. The example yields 0 px fit RMS and 5 px check RMS. For absent checks expect no independent result.
+
+Use [feature coverage](feature-coverage.md) to check which properties were omitted from the pairs and to reconcile the actual result with the originals.
 
 ## Method references
 

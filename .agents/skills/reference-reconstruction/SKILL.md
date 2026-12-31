@@ -1,6 +1,6 @@
 ---
 name: reference-reconstruction
-description: "Reconstruct machinery from photographs, partial drawings and measurements using camera matching, independent views and uncertainty bounds."
+description: "Reconstruct objects and scenes from photographs, drawings and measurements. Check coverage, camera fit, local shape, independent evidence and uncertainty."
 ---
 
 # Reference Reconstruction
@@ -20,8 +20,10 @@ The mutual `reference_reconstruction.md ↔ reference-reconstruction` pair is in
 
 ## Workflow
 
-1. Form a source inventory indexed by subject, date, side and view. Resolve variants before pooling photos. Choose the most discriminating view for every uncertain feature.
-2. Select an appropriate camera or scan method in `references/camera-and-evidence.md`. Estimate poses with a stable set of anchors and retain other observations for verification.
-3. Construct the envelope, interfaces, axes, patterns, section changes and only then small features. Back-project into each usable original view at matching resolution and crop.
-4. Report signed residuals per feature, separate fitted and withheld evidence and test plausible changes in picking, distortion and scale. The optional `scripts/reference_comparison.py` summarizes already corresponding projected and observed image points.
-5. Preserve alternate hypotheses for occluded construction. Return the register and next discriminating measurement. Choose mesh, CAD, assembly or drawing workflows only under selected profiles.
+1. Establish use, subject, variant, side, date, state and source priority. Separate incompatible views. For machinery, equipment, furniture, props or environments, identify the features that matter at the intended scale.
+2. Before looking at the proposed shape, inventory the original regions and their observable properties using [feature coverage](references/feature-coverage.md). Keep a record of what is hidden or unexamined. Independent reviewers make their own selection.
+3. Use [camera and evidence checks](references/camera-and-evidence.md) to choose constraints and reserve checks. Test plausible alternatives for uncertain boundaries. Record what a further view could distinguish.
+4. For authorized construction, verify the envelope, interfaces, axes, patterns and section changes before fine detail. Back-project into each usable original at matching resolution and crop. Test sensitivity to picking, distortion and scale.
+5. Account for the original properties in the result. Inspect the result afresh for unsubstantiated forms and missing space. Compare affected properties again after changes. Report local signed errors, decisions, dependencies, unresolved alternatives and the next discriminating measurement.
+
+Use the existing report or register. The optional `scripts/reference_comparison.py` measures already paired points. The optional `scripts/reference_coverage.py` checks declared correspondences and their provenance. Neither judges the images. Use mesh, CAD, assembly and drawing workflows only where active.

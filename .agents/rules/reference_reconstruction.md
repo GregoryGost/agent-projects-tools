@@ -25,3 +25,10 @@ The mutual `reference_reconstruction.md ↔ reference-reconstruction` pair is in
 ## Scope of reconstruction
 
 Preserve incompatible alternatives until evidence or a disclosed project decision selects one. Use the least speculative detail sufficient for the authorized output. Identify what can be reconstructed for visualization and which additional evidence is needed for interface or manufacturing claims.
+
+## Coverage of the original and the result
+
+- For reconstruction of a physical object or scene, agree the intended use, variant, required accuracy, relevant regions and permitted departures. Before inspecting a candidate, survey the originals by region. Record boundaries, contacts, holes, visible empty space, counts and exceptions. Account for obscured, ambiguous and unexamined regions separately. An object list from the scene cannot define the scope of this survey.
+- Separate the observation, possible interpretations and selected geometry. Test whether a line could be a shadow, highlight, stain or paint edge. For each disputed property explain which alternative a view, section or measurement rules out. Treat copies, crops and indirectly fitted observations according to their origin. More views of the same ambiguity cannot resolve it.
+- Check each significant property independently. A visible mouth does not establish a recess's depth, floor or exit. Trace each observation to the actual result, then independently inventory the result and justify each significant form against the originals, a supported deduction or an approved decision. Flag omissions, contradictions, unsupported additions and unresolved properties separately. Absence requires a view in which the feature would have been distinguishable.
+- After a change, compare revisions for added, removed and altered material, adjoining features and lost openings. Recheck both directions for the affected scope and its derivatives. Report limits on the same revision. A clean list of paired measurements cannot establish completeness.

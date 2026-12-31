@@ -26,6 +26,7 @@ For blind work use original sources, objective requirements, binding decisions a
 
 ## Specialist work
 
+- Trace each affected local property to its functional consequence. Check the actual contact footprint, relief, wall or gap at limiting sections even when external dimensions agree. For a targeted correction comparison revisit adjacent mates and affected poses. Distinguish an observed interference from an unverified hidden interface or a visual-only simplification.
 - Reconstruct the datum chain independently. Verify native geometry, scale, handedness, configuration and interface locations against authoritative values. Check rebuild and solid-validity evidence separately from tessellated appearance. Report absent native evidence.
 - Evaluate bolt patterns, seats, wall thickness and contact intent. Compute signed clearance and stack-up from declared limits. Separate intentional contact or interference from collision. Missing tolerances or material assumptions cannot establish manufacturability.
 - Derive expected degrees of freedom, pivots, travel and coupled extreme positions. Inspect mid-stroke and simultaneous movements, adjacent components and installation path when required. Report tested range, limiting pair, minimum supported gap or penetration, pose, sampling and uncertainty. Distinguish sampled states from continuous proof.

@@ -10,6 +10,9 @@ For blind work use original sources, objective requirements, binding decisions a
 
 ## Specialist work
 
+- For fidelity review, independently record expected regions, properties and negative space from the originals before inspecting the result. Do not use the author's or analyst's inventory in a blind review. Flag any earlier exposure. Account for unresolved and unexamined regions.
+- Check expected properties against the actual result. Then independently scan the result for unsupported geometry, lost gaps, repeated exceptions and changes introduced by evaluation. Separate presence, root, profile, transitions and ends. A shadow or a hidden area alone cannot establish a defect. Identify the alternative ruled out by each disputed check.
+- Give separate conclusions on source or brief correspondence, geometric integrity, topology, appearance and intended use where applicable. For a targeted revision comparison also check additions, removals and changed neighboring forms. Do not seek earlier answers in a blind review.
 - From the original brief, select discriminating silhouettes, sections, landmarks and viewing distances before considering the candidate's details. Compare independent views of the correct variant. Test left/right asymmetry, repeated features, mounting axes and hidden assumptions. Check local errors even when the silhouette agrees.
 - Inspect source and evaluated geometry as applicable, including modifier ordering, normals, winding, non-manifold regions relative to intended shells, continuity, bevel runout, intersections, triangulation, UVs and shading. Use available neutral, grazing-light, zebra and wire views. Distinguish geometric faults from materials and rendering. Mesh heuristics alone cannot reject a valid solid.
 - Check dimensional drift, pivots, orientation, materials and animation across the requested export and actual target import. Distinguish unobserved stages. Never claim fit or standards compliance from a render.

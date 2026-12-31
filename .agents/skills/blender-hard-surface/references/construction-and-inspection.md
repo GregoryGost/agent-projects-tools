@@ -12,6 +12,18 @@
 
 These are construction hypotheses until documented. Casting draft, shrinkage, bend allowance, cutter access and internal ribs cannot be read from surface finish alone.
 
+## Choose local checks for the asset
+
+| Asset | Check before detailing | Recheck after evaluation |
+| --- | --- | --- |
+| Machinery | Cast rib roots and ends, flange seats, section changes and openings | Offset sections at blends, seat contact and gaps around the root |
+| Equipment | Panel breaks, cover lips, vents and control cutouts | Reveal width at corners, panel clearance and interrupted repeats |
+| Game props including weapon props | Exterior silhouette, characteristic visible planes and proportions at the intended distance | Verify the profile and visible recesses in the gameplay view with and without surface detail |
+| Furniture | Board thickness, edge profiles, joints, supports and floor contacts | Corner terminations, gaps around doors and support contact on the intended plane |
+| Modular environments | Scale, grid, interface planes and opening widths | Place adjacent modules virtually or inspect an authorized assembly for seams, intrusions and repeated exceptions |
+
+Choose a representative difficult junction first. Inspect the base, an intermediate section and the end wherever their forms differ. Also inspect the empty side of the contour. A cut can survive at its mouth while an added wall seals the space behind it.
+
 ## Stack decisions
 
 - Test rotation, parent scale, shear and negative determinants before choosing numeric widths. Do not apply transforms blindly to instances, constraints, animation or linked data.
@@ -20,6 +32,8 @@ These are construction hypotheses until documented. Casting draft, shrinkage, be
 - Decide whether a fillet precedes a cut or follows it by the resulting intersections. Bevel width mode, angle, segments, profile, miter and overlap clamping affect realized geometry. Measure the evaluated section. A width field alone does not establish a circular radius. Solidify can vary at tight concave corners. Check both wall sides.
 - Use support loops or creases where subdivision controls the form. Inspect limit-shape shrinkage, poles and dense junctions. Planar n-gons can be acceptable for stable planar hard faces. Verify triangulation before baking or deformation. Avoid tiny triangles on curved transitions.
 - For CAD-derived surfaces preserve trusted split normals where valid. Compare retopologized sections to the original. Align intended sharp boundaries, UV splits and tangent convention with the target bake and import. Revalidate after any normal regeneration.
+
+Compare equivalent sections at the relevant stack stages. Check the last Array occurrence and any skipped positions, the Mirror seam and unmatched features, Boolean openings, Bevel runout and Solidify's inner clearance. Inspect the realized or instanced result required for delivery. During read-only review use available states and permitted in-memory inspection. Request missing diagnostics instead of changing the scene.
 
 ## Acceptance views
 
