@@ -82,6 +82,7 @@ Keep only when the target project enables delegation for one or more authorized 
 - Delegated clients: <explicit nonempty subset of Supported clients when enabled / none when disabled>. A supported client without delegation may perform only otherwise permitted work; it cannot waive required architecture/DBA/test/review gates. If a required assignment cannot run in the actual client, block the affected scope. Do not silently disable selected roles or the project-wide policy.
 - Delegation domains: <explicit subset of software / 3d-assets / mechanical-cad / engineering-drawings, or none>. Omission preserves software alone. A list replaces that default. Keep software for executable application/test-code implementation. Only selected asset domains permit scoped asset implementation and standalone read-only asset review. Ordinary documentation, comments and instructions remain excluded.
 - Independent asset checks when applicable: <scope, required specialists, evidence, candidate identity and acceptance criteria>. Follow the blind first-pass protocol in `subagent_coordination.md`. Every recheck uses a new no-history assignment. Standalone review always uses `in-session-only` with no writes.
+- For fidelity review when applicable: <source snapshot, critical regions, independent evidence and required outcomes>. Withhold proposed answers and other inventories during blind review. The primary reconciles omissions and additions after independent reports, including the effects of corrections.
 - Selected roles: <explicit stable role identifiers from the table / none>. A role is selected once, with a binding for each explicitly delegated client. Do not infer selection from installed files; no built-in substitute.
 - Model availability: confirm the selected client, actual role identity, model and effort/thinking contract against the executing runtime/account. Do not claim equivalent cross-vendor reasoning levels or silently substitute.
 - Kimi Code model policy (when delegated): <explicit pool aliases per role or explicit configured pool default / inherit-caller without a pool>; record actual verified thinking configuration. With a multi-entry pool use verified role aliases, or an explicitly selected verified default; with a single-entry pool omit model and verify its pinned default; without a pool omit model and verify the explicitly accepted inherited model/thinking. Recheck effective model and effort at each dispatch, including runtime configuration changes. See the runtime adapter for effort precedence and blocking conditions. There is no per-dispatch effort override in the documented Agent tool. Unresolved mandatory role bindings block affected work.
@@ -1790,6 +1791,7 @@ Keep only when `mechanical-geometry` is active. This pair has no required base p
 - Authoritative representation and use: `<project-specific / unknown / not applicable>`
 - Frames, datums, units and transformation checks: `<project-specific / unknown / not applicable>`
 - Dimension register, sources, revision policy and acceptance limits: `<project-specific / unknown / not applicable>`
+- Qualitative controls, contacts, clear spaces and affected derivatives: `<when applicable>`
 
 ## Reference Reconstruction Profile
 
@@ -1799,6 +1801,10 @@ Keep only when `reference-reconstruction` is active. Requires the active `mechan
 - Subject, date, accepted variants and source priority: `<project-specific / unknown / not applicable>`
 - Camera evidence, reference planes and reliable scale anchors: `<project-specific / unknown / not applicable>`
 - Withheld views, critical landmarks and discrepancy policy: `<project-specific / unknown / not applicable>`
+- Intended use and required fidelity by region or property: `<when applicable>`
+- Permitted departures from the original, including artistic or game simplifications, authority and scope: `<when applicable>`
+- Visibility limits, alternative interpretations and treatment of unknowns: `<when applicable>`
+- Evidence for both directions of comparison and for affected properties after changes: `<when applicable>`
 
 ## Blender Hard Surface Profile
 
@@ -1808,6 +1814,7 @@ Keep only when `blender-hard-surface` is active. Requires the active `blender_mo
 - Feature families, editable sources and required level of detail: `<project-specific / unknown / not applicable>`
 - Silhouette, section, shading and tessellation criteria: `<project-specific / unknown / not applicable>`
 - Approved evaluated mesh, bake and delivery checks: `<project-specific / unknown / not applicable>`
+- Critical roots, transitions, ends, openings, asymmetric details and repeat exceptions: `<when applicable>`
 
 ## Mechanical CAD Profile
 
@@ -1873,6 +1880,7 @@ Keep only when `blender-modeling` is active. This profile requires the active Bl
 - High/low/cage/collision naming policy: `<project-specific / none>`
 - Source LOD policy: `<authored / generated later / mixed / project-specific / none>`
 - Geometry Nodes export policy: `<realize/evaluate / source-only / project-specific / none>`
+- Review scope by stage for brief or source fidelity, geometry, topology, appearance and target use: `<when applicable>`
 - Active Blender modeling rule/skill: `<blender_modeling.md + blender-modeling / none>`
 
 ## Blender Materials And Texturing Profile

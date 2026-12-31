@@ -17,10 +17,12 @@ The mutual `blender_hard_surface.md ↔ blender-hard-surface` pair is intentiona
 
 ## Hard-surface construction
 
+- Work from the brief and applicable original views. Establish the envelope and characteristic sections before details. For each critical feature check its root, local profile, runout and adjoining clear space separately. For repeats inspect the exceptions and both sides of any assumed symmetry.
 - Identify feature intent, target distance and editable source. Preserve functional baselines and dimensions. Never transfer a render-only bevel, weighted normal, decal or bake into a claimed manufacturing dimension.
 - Select direct topology, modifiers, subdivision or a tessellated CAD derivative per region. Retain the authoritative source and its units. Do not prescribe an all-quad mesh, one modifier order or destructive application as a universal requirement.
 - Evaluate actual thickness, radii, planar drift and clearances at representative and limiting sections. Check scale, sign, mirrored asymmetry, boolean operands and downstream normal handling. A shading fix cannot close gaps or recover lost curvature.
 - Inspect silhouettes, cross-sections, untextured grazing highlights and the actual delivery triangulation. Check topology relative to intentional openings, seams, deformation and export. Verify both sides and repeated details before accepting a pattern.
+- After operations that change form, compare the affected region before and after evaluation. Look for added bridges, missing cuts, displaced edges and narrowed gaps even if the outer silhouette agrees. Check neutral geometry before interpreting a final surface treatment.
 
 ## Boundaries
 

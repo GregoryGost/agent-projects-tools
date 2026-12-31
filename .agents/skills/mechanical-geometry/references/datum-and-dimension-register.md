@@ -21,6 +21,19 @@ Use a table in the current report unless the project already maintains a registe
 
 For every controlled item include subject and variant, feature definition and endpoints, frame, units, value/range, method, source locator and date/revision, dependencies, uncertainty basis, decision owner where applicable, intended use and affected outputs. Add ANALOG_INFERRED for comparisons, CONFLICT for unresolved incompatible inputs. A DERIVED value retains its input classes and assumptions. Do not rank a dimension as reliable solely by number of agreeing derivative sources.
 
+## Properties without a dimension
+
+Use the same register, frame and revision. Split only properties that could change the decision independently. A row can cover equivalent repeats if the count, inspected range and exceptions are explicit. Preserve the source location, evidence class, uncertainty, method and downstream effect for each control. For example, on an illustrative casting at revision B:
+
+| Property | Expected from the original | Observed on the result | Consequence |
+| --- | --- | --- | --- |
+| Rib presence | Photo P1, upper left, one rib | One rib in the matching view | Presence supported |
+| Root footprint | Section A–A, rib ends before the seat | Evaluated section intersects the seat | Correct the root and recheck contact |
+| Tip profile | P1, tip hidden behind cover | Rounded tip in mesh | UNKNOWN, seek an end view before claiming the radius |
+| Gap beside rib | P2, continuous strip of visible background | Bridge after the fillet | Inspect the offset section and restore the gap if confirmed |
+
+For changes compare old and new sections on the same references. Preserve the distinction between an approved substitute for a particular output and the original property. A visual approximation at a hidden tip cannot settle the fit at the seat.
+
 ## Review decisions
 
 - Keep reported precision separate from storage precision, measurement uncertainty, modeling deviation and manufacturing limits. Do not add independent-looking errors in quadrature without a justified error model. Remeasure against independent anchors where a shared scale bias could cancel in ratios.

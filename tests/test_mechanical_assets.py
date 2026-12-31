@@ -22,6 +22,8 @@ class ProfileTests(unittest.TestCase):
             "mechanical-cad": "mechanical-geometry",
             "mechanical-assemblies": "mechanical-geometry",
             "eskd-drawings": None,
+            "blender-core": None,
+            "blender-modeling": "blender-core",
             "blender-hard-surface": "blender-modeling",
             "blender-mcp": None,
         }.items():
@@ -80,6 +82,23 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(summary["front"]["check"]["rms_px"], 5)
         self.assertEqual(summary["front"]["check"]["points"][0]["dy_px"], -4)
         self.assertIsNone(summary["side"]["check"]["rms_px"])
+
+    def test_pocket_mouth_cannot_validate_an_inner_step(self):
+        # Orthographic plan at 10 px/mm. Move only the inner square 3 mm right.
+        def measure(name, half_width, dx):
+            points = []
+            for i, (u, v) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
+                x, y = 50 + u * half_width, 30 + v * half_width
+                points.append(dict(view="plan", id=f"{name}-{i}", group="check",
+                                   observed=[10 * x, 10 * y], projected=[10 * (x + dx), 10 * y]))
+            result = self.compare(points)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return json.loads(result.stdout)["plan"]["check"]
+
+        self.assertEqual(measure("mouth", 10, 0)["rms_px"], 0)
+        step = measure("step", 5, 3)
+        self.assertEqual(step["rms_px"], 30)
+        self.assertEqual([p["dx_px"] for p in step["points"]], [30] * 4)
 
     def test_cyrillic_fit_and_escaped_duplicate_on_legacy_console(self):
         fit = json.dumps(dict(self.fit, id="ось"), ensure_ascii=False)

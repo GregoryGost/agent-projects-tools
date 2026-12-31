@@ -22,19 +22,18 @@ The mutual `blender_modeling.md ↔ blender-modeling` pair is intentional.
 
 ## Workflow
 
-1. Match the exact patch and execution target to the active `blender-core` profile.
+1. Match the exact patch and execution target to the active `blender-core` profile. Establish the intended use and scope. Where fidelity matters, record expected features and empty regions from the brief and originals before inspecting the candidate.
 2. Inspect dimensions/transforms, topology, modifier stack, normals/smoothing, UV layers, materials, Shape Keys, vertex groups, and rig dependencies.
 3. Read project budgets/naming/modular-grid/UV/LOD policies.
 4. Decide whether the requested result should remain procedural/non-destructive or become finalized geometry.
 5. Make the smallest topology/modifier/UV change that satisfies the asset intent.
-6. Validate source and evaluated mesh state, shading, UVs, dimensions, and dependent data.
-7. Apply optional material, rigging, MCP or engine profiles only when active.
+6. Compare source and evaluated states, including local sections and gaps across changed stages. Look both for missing expected properties and for unsupported additions. Recheck affected neighbors and dependent data.
+7. Report the separate conclusions in the [review checklist](references/review-checklist.md). Use reconstruction, hard-surface, material, rigging, MCP or engine profiles only when active.
 
 Load:
 
 - `references/topology-modifiers-and-transforms.md`.
 - `references/normals-uv-and-lod.md`.
-- `references/review-checklist.md`.
 - [Mechanical mesh checks](references/mechanical-assets.md).
 - `references/official-sources.md`.
 

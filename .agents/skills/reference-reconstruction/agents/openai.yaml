@@ -1,4 +1,4 @@
 interface:
   display_name: "Reference Reconstruction"
-  short_description: "Reconstruct machinery from incomplete references"
-  default_prompt: "Use $reference-reconstruction to reconstruct machinery from photographs, partial drawings and measurements using camera matching, independent views and uncertainty bounds."
+  short_description: "Reconstruct objects and scenes and check feature coverage"
+  default_prompt: "Use $reference-reconstruction to inventory original evidence, reconstruct objects or scenes, and check local properties in both directions against independent evidence."

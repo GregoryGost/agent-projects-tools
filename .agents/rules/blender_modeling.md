@@ -21,7 +21,7 @@ The mutual `blender_modeling.md ↔ blender-modeling` pair is intentional.
 
 Before modeling work:
 
-1. Confirm the exact runtime patch against the active `blender-core` version and execution policy.
+1. Confirm the exact runtime patch against the active `blender-core` version and execution policy. Establish intended use and affected features from the brief. For source fidelity, identify significant regions and visible gaps on the originals before inspecting the candidate. Keep a local UV or topology task scoped to the edit and its effects.
 2. Inspect object dimensions/transforms, modifier stack, mesh topology, UV layers, normals/smoothing, vertex groups, shape keys, materials, and any armature/deformation dependencies.
 3. Read project-specific budgets, naming, modular-grid, UV, LOD, collision, and export policy from `AGENT_PROJECT.md` or project evidence.
 4. Do not introduce universal polygon, texture, texel-density, or LOD-reduction budgets when the project has not declared them.
@@ -75,6 +75,12 @@ Before modeling work:
 ## Mechanical mesh checks
 
 For a mechanical part validate the controlling planes, sections, axes and pattern positions on the evaluated result. Check instancing and triangulation across procedural changes, retopology and export. Preserve the editable master. Apply the hard-surface profile only when independently active.
+
+## Acceptance by purpose
+
+- Separately report correspondence to the brief and available originals, geometric integrity, topology, visual quality and fitness for the requested use. State what was observed, what remains unverified and what falls outside scope. A clean mesh or polished render cannot certify a shape.
+- For fidelity work compare expected properties to the evaluated result and account for significant result features in the opposite direction. Separate unsupported geometry from approved simplification. Identify the affected object, view, configuration, revision and stage.
+- Compare relevant sections, boundaries, contacts and negative space across shape-changing operations, including retopology, Geometry Nodes, reduction and triangulation. Revisit adjacent geometry and affected derivatives after fixes. Report unavailable stages without assuming equivalence.
 
 ## Review checklist
 
