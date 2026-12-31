@@ -23,6 +23,12 @@ Follow `.agents/rules/request_routing.md` for the actual effects of each operati
 2. Map each piece of state to creation, possession, unpossession, travel, teardown and restore. Check an existing project pattern first.
 3. Exercise the relevant spawn, replacement or restore transition, checking for duplicate input, stale state and missed events.
 
+## Mechanic and feedback ownership
+
+Follow one action from intent to predicted feedback, authorization, cost, committed change and visible outcome. Try rejection, a repeated input, interruption, possession change and reload. Check that rollback removes provisional rewards and cues without removing a later valid outcome.
+
+For an active `game-design` or `game-economy` profile compare the resulting decision and ledger with the declared player rules. Confirm that changing a cosmetic component alone cannot grant an action or duplicate a reward.
+
 ## References
 
 Read the relevant procedure before acting. Check the installed version for API and tool details.

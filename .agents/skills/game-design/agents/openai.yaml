@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Design"
+  short_description: "Player goals, system interactions and progression"
+  default_prompt: "Use $game-design to design and review player decisions, core loops, interacting mechanics, progression and feedback. Report evidence and unverified assumptions."

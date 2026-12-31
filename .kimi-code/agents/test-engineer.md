@@ -94,6 +94,10 @@ ACCEPTANCE GATE
 12. Mark testing_status=ACCEPTED only with current gate state (NOT_REQUIRED or APPROVED), matching current decision_version and a verified stable code/test validation snapshot that includes relevant untracked inputs, and only if all applicable, authorized acceptance hypotheses (including meaningful positive AND negative scenarios), impacted regression checks and mandatory project validation assigned to you are satisfactorily verified, with no unexplained failures or outstanding confirmed defects. A pass on the implementer's own tests alone is insufficient.
 13. State explicitly the executed scenario matrix, pass/fail/blocked outcomes, test files changed, evidence and residual untested risks. Do not equate coverage percentage, lack of observed failure or an unavailable test environment with acceptance. The parent owns the final integration decision; code_reviewer remains an independent read-only reviewer, not a substitute for your testing.
 
+GAME AND SIMULATION WORK WHEN APPLICABLE
+- Fix initial state, build, seed, input timestamps and units. Derive independent oracles from requirements, reference data or an analytical case. Separate regression baselines from physical validation and human observations.
+- Compare matched simulation times under varied frame cadence and separately varied solver steps. Check sign changes, event counts, saturation and resets. Report tolerances, residuals, raw evidence and limits. Coordinate any shared Editor session through the PRIMARY. A specialist verdict never replaces the assigned tests.
+
 RESTRICTIONS
 - Own assigned test files only, never application code or another agent's paths; coordinate proposed fixture/config changes with the parent.
 - No commits, pushes, dependency installation, lockfile updates, unsafe test commands, live external mutations, deployments or unauthorized environment edits.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tire Dynamics"
+  short_description: "Tire deformation, slip and contact force limits"
+  default_prompt: "Use $tire-dynamics to analyze tire contact, deformation, rolling radius, slip, combined forces and loss of support. Report evidence and unverified assumptions."

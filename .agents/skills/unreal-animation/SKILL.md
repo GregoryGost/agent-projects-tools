@@ -23,6 +23,12 @@ Follow `.agents/rules/request_routing.md` for the actual effects of each operati
 2. Trace a problematic frame through state selection, blending, retargeting, procedural changes, deformation and final world movement.
 3. Compare representative transitions, interruptions and contacts in motion on the target rig and relevant LODs.
 
+## Animation driven by simulation
+
+Trace the source sample time, frame conversion, parent transform, local bone update and final displayed pose. Compare rest, maximum travel, reversal and a paused frame. Recheck a mirrored part and a reduced bone set. Interpolation should follow the intended state without modifying physics.
+
+After interruption, possession change or LOD transition, inspect stale samples, discontinuities and duplicate effects. Match a contact cue to its actual event before changing animation timing.
+
 ## References
 
 Read the relevant procedure before acting. Check the installed version for API and tool details.

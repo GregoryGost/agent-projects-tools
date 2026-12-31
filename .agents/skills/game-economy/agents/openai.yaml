@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Economy"
+  short_description: "Resource flows, production chains and balance"
+  default_prompt: "Use $game-economy to model game resources, production, prices, progression costs, feedback, inflation and repeatable exploits. Report evidence and unverified assumptions."

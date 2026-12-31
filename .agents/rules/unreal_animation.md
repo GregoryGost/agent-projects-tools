@@ -18,6 +18,10 @@ The mutual dependency between `unreal_animation.md` and `unreal-animation` is in
 - Restrict worker evaluation to supported thread-safe data access. Check update versus evaluation timing and animation instance replacement during mesh changes.
 - Validate visible motion and gameplay timing with actual compression, LOD and update policy. Do not infer runtime results solely from a preview pose.
 
+## Animation driven by simulation
+
+Declare which system owns each simulated transform and which pose is presentation-only. Avoid applying parent motion, root motion or wheel travel a second time.
+
 ## Verification
 
 Compare representative transitions, interruptions and contacts in motion on the target rig and relevant LODs. Use the project’s approved checks. Identify the tested build and scope, and mark missing required evidence `NOT VERIFIED`.

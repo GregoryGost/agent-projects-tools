@@ -23,6 +23,12 @@ Follow `.agents/rules/request_routing.md` for the actual effects of each operati
 2. Trace focus, input consumption, activation, updates and removal across one complete interaction. Compare the actual device paths.
 3. Verify visual layout and actionable behavior at the required sizes, including repeated open, dismissal and focus recovery.
 
+## Access to gameplay information
+
+Exercise first launch, settings, remapping, pause, failure and return using one supported device at a time. Verify prompts after rebinding, localized text at target scale, subtitle overlap, focus restoration and input leakage when a modal closes.
+
+With `game-accessibility` active, repeat a time-sensitive task with audio muted and reduced motion. Check whether a durable cue still carries urgency and direction. Report which observations came from navigation tests and which require player evidence.
+
 ## References
 
 Read the relevant procedure before acting. Check the installed version for API and tool details.

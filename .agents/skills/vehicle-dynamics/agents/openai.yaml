@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vehicle Dynamics"
+  short_description: "Vehicle balance, steering, suspension and braking"
+  default_prompt: "Use $vehicle-dynamics to analyze vehicle forces, axle loads, suspension, steering, braking and coupled motion. Report evidence and unverified assumptions."

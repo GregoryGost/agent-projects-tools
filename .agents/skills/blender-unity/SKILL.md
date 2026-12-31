@@ -60,6 +60,12 @@ Unity owns importer settings, runtime materials/shaders, Avatar/AnimationClip im
 
 Apply `unity-editor` or `unity-cli` only when those profiles are active; they are optional coordination, not hard dependencies of this Blender integration profile.
 
+## Transfer to the game asset owner
+
+Record source revision, exported file, effective scale and axis conversion, named nodes, clip boundaries and intended attachment transforms. Give the recipient one known span and one off-center pivot for a round-trip check. Mark unsupported mappings explicitly.
+
+Compare imported model, prefab and placed instance separately after authorized reimport. Inspect a nested override, a changed clip and an unaffected sibling. Distinguish an export error from an importer setting or instance override. Keep the existing Unity editing and validation policy.
+
 ## Guardrails
 
 - No direct `.blend` import as a portable default.

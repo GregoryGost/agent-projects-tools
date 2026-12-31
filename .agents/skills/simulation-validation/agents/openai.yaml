@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simulation Validation"
+  short_description: "Verification, convergence and physical validation"
+  default_prompt: "Use $simulation-validation to verify numerical implementation and validate simulation predictions against independent evidence. Report evidence and unverified assumptions."

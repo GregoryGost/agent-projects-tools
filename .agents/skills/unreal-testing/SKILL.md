@@ -24,6 +24,12 @@ Follow `.agents/rules/request_routing.md` for the actual effects of each operati
 3. Collect per-test results and logs, verify cleanup and run any required broader suite after the focused check.
 4. Reconcile expected tests with fresh results, failures, exclusions and outstanding target-specific checks.
 
+## Reproducible gameplay and simulation evidence
+
+Record map, actor configuration, relevant asset and build revisions, seed, input timing and control ownership. Compare raw tick results with a preselected oracle at aligned times. Exercise a reset and ensure prior timers, spawns and state cannot influence the next case.
+
+For an active `simulation-validation` study vary the integration and rendering clocks independently. For `game-playtesting` use a replay to reproduce an observed issue and preserve the original observation separately. Mark unavailable runtime or participant evidence explicitly.
+
 ## References
 
 Read the relevant procedure before acting. Check the installed version for API and tool details.

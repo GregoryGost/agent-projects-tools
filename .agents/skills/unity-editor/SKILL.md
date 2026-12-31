@@ -37,6 +37,12 @@ Load:
 - `references/review-checklist.md`.
 - `references/official-sources.md`.
 
+## Prefab and scene assembly
+
+Resolve which layer owns a change before applying it. Compare a source prefab, a variant and an instance with an intentional override. Check the target after authorized Undo, redo and reload, leaving other instances and references intact. Avoid applying all overrides to repair one binding.
+
+For imported assets compare subasset identity, nested prefab links, colliders, clips and material overrides after reimport. Inspect missing references and duplicated callbacks on a fresh instance where permitted. Report untested player-build behavior separately from Editor inspection.
+
 ## Guardrails
 
 - No `UnityEditor` in runtime assemblies.

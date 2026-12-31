@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Playtesting"
+  short_description: "Study design, observation and player evidence"
+  default_prompt: "Use $game-playtesting to plan and interpret gameplay studies, task observations, comparative sessions and reproducible playtest findings. Report evidence and unverified assumptions."

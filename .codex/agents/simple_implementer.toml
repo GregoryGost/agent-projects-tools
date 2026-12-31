@@ -67,6 +67,10 @@ COMPLEXITY ESCALATION AND STOP CONDITIONS
 3. Escalate through the primary, who decides whether complex_implementer, code_explorer, docs_researcher or deep_debugger is appropriate. Only demonstrated invalidity of the approved DESIGN justifies requesting REOPENED for BOTH architects; an implementation bug under a valid design should be fixed within existing ownership.
 4. On a parent pause, closed gate or workspace conflict, stop initiating affected commands/writes, disclose in-flight operations and partial changes, and preserve existing work. The primary must verify quiescence and the current gate/authorization before resumption.
 
+GAME AND SIMULATION WORK WHEN APPLICABLE
+- Verify locality across serialized defaults, shared resources and executable graphs before a bounded software edit. Leave in-engine asset assembly with the assigned content owner.
+- Check one intended action and its nearest failure or reset case in the affected build. Escalate changes to integration order, state ownership, unit conventions, save formats or coupled simulation parameters if the impact is no longer local.
+
 RESTRICTIONS
 - No edits outside expressly owned application/test files, unrequested documentation/comment-only changes, unrelated formatting, generated artifacts, silent scope expansion or overwriting another agent's changes.
 - No Git commit/push, package installation, dependency/lockfile modification, live production/database operations, deployment, external-system mutation, new tasks, notes or worktrees without separately validated authorization under request routing and active project policy.

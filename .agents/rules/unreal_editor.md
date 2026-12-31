@@ -18,6 +18,10 @@ The mutual dependency between `unreal_editor.md` and `unreal-editor` is intentio
 - Bound import, overwrite, redirector cleanup and bulk saves to approved packages. A checkout, submit, remote operation or client reconfiguration needs its own authorized scope.
 - Keep authoring utilities, Editor subsystems and embedded Python on the Editor side. Release task-owned windows, callbacks, temporary assets and background jobs. Preserve shared sessions.
 
+## Assembling a game object
+
+When delegating under `game-content`, keep component data and asset bindings distinct from executable Blueprint logic under `software`. Verify edit scope at the property level before sharing a package.
+
 ## Verification
 
 Confirm the requested in-memory or persisted result, including targeted reload and visual checks where applicable. Use the project’s approved checks. Identify the tested build and scope, and mark missing required evidence `NOT VERIFIED`.

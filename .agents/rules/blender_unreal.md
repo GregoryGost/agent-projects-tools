@@ -23,6 +23,10 @@ The mutual dependency between `blender_unreal.md` and `blender-unreal` is intent
 
 For machinery verify the measured span, orientation, pivot axes, hierarchy, material bindings and collision representation through the actual UE import and reimport. Distinguish Blender exports from direct CAD ingestion. Keep runtime deformation and physics checks in the selected destination workflow.
 
+## Transfer to the game asset owner
+
+Distinguish Blender source, exchange artifact and Unreal package revisions. An export assignment never grants ownership of engine packages or executable graphs.
+
 ## Verification
 
 Report Blender, exported-file and Unreal verification separately, including any unavailable destination checks. Use the project’s approved checks. Identify the tested build and scope, and mark missing required evidence `NOT VERIFIED`.

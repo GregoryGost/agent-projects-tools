@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Level Design"
+  short_description: "Blockouts, traversal, wayfinding and world scale"
+  default_prompt: "Use $game-level-design to plan and assess playable spaces, traversal metrics, blockouts, routes, sightlines and recovery. Report evidence and unverified assumptions."

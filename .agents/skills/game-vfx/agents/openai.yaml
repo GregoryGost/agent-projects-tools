@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Visual Effects"
+  short_description: "Visual signals, effect lifetimes and scalability"
+  default_prompt: "Use $game-vfx to design and assess real-time effect lifecycles, visual feedback, scalability, visibility and rendering cost. Report evidence and unverified assumptions."

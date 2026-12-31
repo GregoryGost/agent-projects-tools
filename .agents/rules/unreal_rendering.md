@@ -18,6 +18,10 @@ The mutual dependency between `unreal_rendering.md` and `unreal-rendering` is in
 - Account for Nanite representation, lighting scene, shadow path, texture residency and post processing independently. Verify required fallbacks on each claimed target.
 - Separate initial shader or PSO preparation from steady-state cost. Avoid hiding stalls by discarding caches or reducing unrelated quality settings.
 
+## Dynamic meshes and effects
+
+Check displaced rendering, conservative bounds, shadows and collision as distinct representations. Evaluate gameplay cues at the supported quality and fallback paths.
+
 ## Verification
 
 Compare visual output and frame cost on the affected target, including cooked shader and fallback paths when required. Use the project’s approved checks. Identify the tested build and scope, and mark missing required evidence `NOT VERIFIED`.

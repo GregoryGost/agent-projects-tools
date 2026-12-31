@@ -18,6 +18,10 @@ The mutual dependency between `unreal_gameplay.md` and `unreal-gameplay` is inte
 - Use Tick for genuinely continuous work. Establish a timing or ordering need before replacing events or adding polling. Avoid rebuilding persistent state in construction scripts.
 - Save stable identifiers and versioned values. Preserve existing slots, respect platform identity and handle pending, missing, incompatible and failed saves.
 
+## Mechanic and feedback ownership
+
+Keep executable Blueprint behavior in `software`. Trace the authoritative action, presentation cue and persistent result separately, especially when an engine asset supplies defaults.
+
 ## Verification
 
 Exercise the relevant spawn, replacement or restore transition, checking for duplicate input, stale state and missed events. Use the project’s approved checks. Identify the tested build and scope, and mark missing required evidence `NOT VERIFIED`.

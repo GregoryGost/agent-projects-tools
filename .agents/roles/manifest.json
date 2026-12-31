@@ -110,6 +110,30 @@
       }
     },
     {
+      "id": "game_asset_integrator",
+      "description": "Scoped author of in-engine game assets, component bindings and assembly. No source geometry, executable logic or independent approval.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "high",
+        "disable_request_permissions_tool": false
+      },
+      "kimi": {
+        "name": "game-asset-integrator"
+      }
+    },
+    {
+      "id": "gameplay_reviewer",
+      "description": "Independent read-only assessment of player decisions, controls, feedback, progression, accessibility and balance from gameplay evidence.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "gameplay-reviewer"
+      }
+    },
+    {
       "id": "mechanical_reviewer",
       "description": "Independent read-only review of mechanical interfaces, CAD validity, dimensional chains and motion envelopes.",
       "codex": {
@@ -167,6 +191,18 @@
       },
       "kimi": {
         "name": "simple-implementer"
+      }
+    },
+    {
+      "id": "simulation_reviewer",
+      "description": "Independent read-only assessment of mathematical models, physical assumptions, numerical stability, convergence and validation evidence.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh",
+        "disable_request_permissions_tool": true
+      },
+      "kimi": {
+        "name": "simulation-reviewer"
       }
     },
     {

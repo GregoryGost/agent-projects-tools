@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Audio"
+  short_description: "Interactive cues, spatial sound and voice budgets"
+  default_prompt: "Use $game-audio to design and verify interactive audio events, spatial cues, transitions, voice limits and mixing. Report evidence and unverified assumptions."
