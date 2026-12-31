@@ -23,6 +23,12 @@ Follow `.agents/rules/request_routing.md` for the actual effects of each operati
 2. Compare query parameters, shape and channel responses with simulation and event generation. Trace all movement writers across the failing step.
 3. Verify event order and final motion within the declared tolerance across representative frame intervals.
 
+## Coupled simulation
+
+Replay a one-shot impulse and a sustained load separately. Compare the integrated momentum change with the known exchange, accounting for gravity and contacts. Check callback timing, sleeping, wake-up, separation and the first recontact. Trace any load carried across a reset.
+
+Vary solver steps with the same render cadence, then render cadence with unchanged physics. Inspect raw body state before interpolation. Use active `simulation-core` and `simulation-validation` for convergence and external validity, and selected vehicle profiles for subsystem probes.
+
 ## References
 
 Read the relevant procedure before acting. Check the installed version for API and tool details.

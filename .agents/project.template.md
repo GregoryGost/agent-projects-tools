@@ -80,7 +80,7 @@ Keep only when the target project enables delegation for one or more authorized 
 
 - Subagents enabled: <yes / no> (project-wide policy).
 - Delegated clients: <explicit nonempty subset of Supported clients when enabled / none when disabled>. A supported client without delegation may perform only otherwise permitted work; it cannot waive required architecture/DBA/test/review gates. If a required assignment cannot run in the actual client, block the affected scope. Do not silently disable selected roles or the project-wide policy.
-- Delegation domains: <explicit subset of software / 3d-assets / mechanical-cad / engineering-drawings, or none>. Omission preserves software alone. A list replaces that default. Keep software for executable application/test-code implementation. Only selected asset domains permit scoped asset implementation and standalone read-only asset review. Ordinary documentation, comments and instructions remain excluded.
+- Delegation domains: <explicit subset of software / 3d-assets / mechanical-cad / engineering-drawings / game-content, or none>. Omission preserves software alone. A list replaces that default. Keep software for executable application/test-code implementation. Only selected asset domains permit scoped asset implementation and standalone read-only asset review. Ordinary documentation, comments and instructions remain excluded.
 - Independent asset checks when applicable: <scope, required specialists, evidence, candidate identity and acceptance criteria>. Follow the blind first-pass protocol in `subagent_coordination.md`. Every recheck uses a new no-history assignment. Standalone review always uses `in-session-only` with no writes.
 - For fidelity review when applicable: <source snapshot, critical regions, independent evidence and required outcomes>. Withhold proposed answers and other inventories during blind review. The primary reconciles omissions and additions after independent reports, including the effects of corrections.
 - Selected roles: <explicit stable role identifiers from the table / none>. A role is selected once, with a binding for each explicitly delegated client. Do not infer selection from installed files; no built-in substitute.
@@ -107,14 +107,37 @@ Keep only when the target project enables delegation for one or more authorized 
 | model_reviewer_3d | .codex/agents/model_reviewer_3d.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/model-reviewer-3d.md | <verified binding / effort> |
 | mechanical_reviewer | .codex/agents/mechanical_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/mechanical-reviewer.md | <verified binding / effort> |
 | eskd_reviewer | .codex/agents/eskd_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/eskd-reviewer.md | <verified binding / effort> |
+| gameplay_reviewer | .codex/agents/gameplay_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/gameplay-reviewer.md | <verified binding / effort> |
+| simulation_reviewer | .codex/agents/simulation_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/simulation-reviewer.md | <verified binding / effort> |
+| game_asset_integrator | .codex/agents/game_asset_integrator.toml | gpt-6.2-sol / high | .kimi-code/agents/game-asset-integrator.md | <verified binding / effort> |
 
 Remove unused role rows and bindings for clients not explicitly in Delegated clients; retain a verified binding for each selected role in every client where delegation is enabled. Runtime adapter limitations are blockers, not permission to change selection.
+
+### Independent Asset Validation
+
+Optional. Keep the applicable fields only. Review depth may also be selected for software reviews. Without these selections retain the usual risk-based checks. For each scope use the minimum coverage and isolation rules in `subagent_coordination.md`. A count is a positive integer of independent assignments per applicable stage and revision. It cannot lower a depth minimum.
+
+- Review scope: `<deliverable, domain, stage, revision criteria, required roles and specific risks>`
+- Review depth: `<standard / enhanced / critical>`
+- Independent source analyses: `<count>`
+- Independent dimensional estimates: `<count>`
+- Independent full model reviews: `<count>`
+- Independent drawing reviews: `<count>`
+- Alternative verification methods: `<required where feasible / chosen methods and evidence>`
+- Reconstruction from delivered documentation: `<required / not required>`
+- Reconstruction inputs: `<drawings only / drawings and approved original references>`
+- Reconstruction isolation: `<required, specify verified boundary, permitted inputs and authorized B output>`
+- Comparison criteria: `<datums, required properties, tolerances, uncertainty and unresolved evidence policy>`
+- Maximum critical review rounds: `<positive integer, default 3, subject to user limit>`
+- Stop on clean review: `true`
+
+For a required reconstruction specify one input mode and isolation. Missing prerequisites block that claim. Never infer output permissions from these fields. Review depth controls independent coverage within a round. The round limit controls correction cycles.
 
 ### Delegation And Ownership
 
 - `.agents/rules/subagent_coordination.md` is mandatory when subagents are enabled, even if not listed in Active Rules. Load it before delegation; a missing copy blocks delegation. Send a bounded task packet with only permitted current evidence, excluding predecessor conclusions for independent asset reviews and always excluding parent chat. The primary verifies that copied roles, rules and this profile agree on the handoff contract before dispatch, assigns unique report paths only for authorized local publication; each subagent publishes its own completed report when local persistence applies, and the primary alone validates and indexes results and publishes canonical decisions.
 - Before delegating a scoped code-change workflow, the primary decides whether architecture is needed, records the Architecture Gate state and dependencies, determines required test/review roles based on risk and the active project policy, and verifies allowed side effects. Spawn only relevant agents. The gate applies to the PRIMARY as well as all downstream agents.
-- Every assignment contains original user requirements (the neutral excerpt under `request_routing.md` for blind asset assessments), authorized scope, verified baseline, applicable project rules/skills, selected model/effort and verified client/native role binding, unique task/assignment/stage/logical report identity, effective persistence mode/authorization, file ownership, safe commands and expected result. The identity is independent of the transport; only authorized local publication gets an assigned disk path. Both returned full reports and publication receipts echo the assigned identity and actual mode per subagent_coordination.md. When architects are selected, downstream assignments additionally require the current approved Architecture Handoff. For blind asset inspection only, the PRIMARY verifies the complete handoff and any required DBA evidence and transmits just the verified gate details and binding contracts specified by `subagent_coordination.md`. Do not send the approval documents to that inspector. No role file or subagent delegation can widen request_routing.md permissions.
+- Every assignment contains original user requirements (the neutral excerpt under `request_routing.md` for blind assessments and isolated control builds), authorized scope, verified baseline, applicable project rules/skills, selected model/effort and verified client/native role binding, unique task/assignment/stage/logical report identity, effective persistence mode/authorization, file ownership, safe commands and expected result. The identity is independent of the transport; only authorized local publication gets an assigned disk path. Both returned full reports and publication receipts echo the assigned identity and actual mode per subagent_coordination.md. When architects are selected, downstream assignments additionally require the current approved Architecture Handoff. For blind asset assessments, domain reviews and isolated control builds only, the PRIMARY verifies the complete handoff and any required DBA evidence and transmits just the verified gate details and binding contracts specified by `subagent_coordination.md`. Do not send the approval documents to those specialists. No role file or subagent delegation can widen request_routing.md permissions.
 - The PRIMARY distinguishes requested behavior, necessary safeguards for verified requirements/contracts/invariants, and optional enhancements. Trace material requested behavior to the user's request; require a credible failure and examination of the smallest sufficient alternative only for additional behavior claimed necessary. Do not turn risk analysis or a subagent recommendation into an authorized feature. This check applies with Architecture Gate NOT_REQUIRED as well as APPROVED.
 - Read-only codebase/docs research and neutral diagnosis may support architects while the gate is closed. No downstream implementation plan, test scenario matrix, prototype, code/test change or acceptance can be initiated before APPROVED for the affected scope.
 - Implementation and test file ownership must be disjoint where agents work concurrently. Read-only role instructions are not independent technical sandboxes; stop conflicting writers and verify workspace state.
@@ -153,7 +176,7 @@ Architecture Gate is an instruction-level ordering policy, not a built-in client
 2. Architects independently study the SAME verified request before viewing each other's designs. After exchanging critiques, the primary circulates one identical, canonical final design revision (exact content and revision identifier) to both. Require explicit endorsement of that specific revision by EACH architect. Different drafts, silence or the deep_debugger's opinion cannot substitute for both approvals.
 3. Before that approval, when a mandatory DBA assessment applies, verify CLEAR refers to the identical canonical final candidate and still-matching data baseline; an initial assessment or DBA CLEAR for another revision is insufficient. Before marking APPROVED, the primary also checks the canonical candidate for material new behavior without requirement/contract provenance or a justified necessary safeguard. If any addition is ungrounded, withhold approval: obtain an explicit user scope decision, or remove the addition and obtain BOTH architects' endorsements of the NEW canonical revision (and a matching DBA CLEAR where mandatory). Only then may the primary independently verify scope, evidence, user request and active policies, mark APPROVED, and issue an Architecture Handoff with task_scope_id; unique decision_version for the scoped task; relevant requirement and repository baseline; immutable final design and both endorsements; primary approval; contracts, ownership boundaries and invariants; known risks/alternatives; mandatory validation/review obligations; and affected paths, fixtures, state and resource dependencies. A revised handoff identifies which decision_version it supersedes.
 4. The primary maintains exactly one authoritative CURRENT architecture state per scoped task and, only when APPROVED, a current approved handoff in the active task/session context or an already authorized persistent context, with recoverable references. This requirement does NOT itself authorize new repo files, Obsidian records or remote updates; use only the separately resolved local handoff surface where applicable. After context compression/resumption, independently recover current gate state and scope; for APPROVED also recover the applicable canonical decision, both endorsements, primary approval and decision_version. For NOT_REQUIRED verify only the explicit no-architect decision and ongoing authorization, not a nonexistent handoff. If they cannot be verified, stop and reacquire evidence/approval, never manufacture it.
-5. Scope-level parallel work is allowed only after verifying that files, tests, fixtures, internal/public contracts and external state/resource ownership do not overlap. Splitting or renaming tasks does not bypass a closed gate. On any uncertain shared boundary, pause all affected writers but allow unrelated verified-independent work under original authorization.
+5. Within a single authorized review scope, independent readers may inspect the same frozen inputs concurrently when the adapter permits it, no operation mutates shared state and reports are isolated. Serialize live inspection. Scope-level parallel work is allowed only after verifying that files, tests, fixtures, internal/public contracts and external state/resource ownership do not overlap. Splitting or renaming tasks does not bypass a closed gate. On any uncertain shared boundary, pause all affected writers but allow unrelated verified-independent work under original authorization.
 
 **Defects, status separation and reopening**
 
@@ -299,6 +322,19 @@ Selection examples:
 - `unity-editor`
 - `unity-testing`
 - `unity-cli`
+- `game-design`
+- `game-economy`
+- `game-level-design`
+- `game-playtesting`
+- `game-accessibility`
+- `game-audio`
+- `game-vfx`
+- `simulation-core`
+- `simulation-validation`
+- `vehicle-dynamics`
+- `tire-dynamics`
+- `powertrain-simulation`
+- `terrain-simulation`
 - `unreal-core`
 - `unreal-build`
 - `unreal-cpp`
@@ -395,6 +431,8 @@ List only additional rule files active in this project.
 - Network rules: `<network_core.md / network_dataplane.md / ipsec_strongswan.md / lwip_expert.md / wireguard_go.md / network_bgp.md / gvisor_netstack.md / network_dns.md / network_testing.md / none>`
 - Language rules: `<csharp_core.md / typescript_core.md / typescript_jest_testing.md / none / other>`
 - Game/engine rules: `<unity_core.md / unity_editor.md / unity_testing.md / unity_cli.md / none>`
+- Game development rules: `<game_design.md / game_economy.md / game_level_design.md / game_playtesting.md / game_accessibility.md / game_audio.md / game_vfx.md / none>`
+- Simulation rules: `<simulation_core.md / simulation_validation.md / vehicle_dynamics.md / tire_dynamics.md / powertrain_simulation.md / terrain_simulation.md / none>`
 - Unreal Engine rules: `<unreal_core.md / unreal_build.md / unreal_cpp.md / unreal_gameplay.md / unreal_editor.md / unreal_blueprints.md / unreal_testing.md / unreal_mcp.md / unreal_networking.md / unreal_gas.md / unreal_ui.md / unreal_rendering.md / unreal_animation.md / unreal_physics.md / unreal_ai.md / unreal_world.md / unreal_performance.md / none>`
 - DCC/asset rules: `<blender_core.md / blender_modeling.md / blender_materials_texturing.md / blender_rigging_animation.md / blender_mcp.md / blender_unity.md / blender_unreal.md / none>`
 - Mechanical and drawing rules: `<mechanical_geometry.md / reference_reconstruction.md / blender_hard_surface.md / mechanical_cad.md / mechanical_assemblies.md / eskd_drawings.md / none>`
@@ -433,6 +471,8 @@ List only reusable skills active in this project.
 - Language skills: `<csharp-core / typescript-core / typescript-jest-testing / none / other>`
 - Formatting/linting skills: `<csharp-style / prettier-formatting / eslint-typescript / none>`
 - Game/engine skills: `<unity-core / unity-editor / unity-testing / unity-cli / none>`
+- Game development skills: `<game-design / game-economy / game-level-design / game-playtesting / game-accessibility / game-audio / game-vfx / none>`
+- Simulation skills: `<simulation-core / simulation-validation / vehicle-dynamics / tire-dynamics / powertrain-simulation / terrain-simulation / none>`
 - Unreal Engine skills: `<unreal-core / unreal-build / unreal-cpp / unreal-gameplay / unreal-editor / unreal-blueprints / unreal-testing / unreal-mcp / unreal-networking / unreal-gas / unreal-ui / unreal-rendering / unreal-animation / unreal-physics / unreal-ai / unreal-world / unreal-performance / none>`
 - DCC/asset skills: `<blender-core / blender-modeling / blender-materials-texturing / blender-rigging-animation / blender-mcp / blender-unity / blender-unreal / none>`
 - Mechanical and drawing skills: `<mechanical-geometry / reference-reconstruction / blender-hard-surface / mechanical-cad / mechanical-assemblies / eskd-drawings / none>`
@@ -534,6 +574,9 @@ Use only project-declared commands.
 - Unity build: `<command or none>`
 - UE native or plugin build: `<approved UBT/UHT route, target, configuration, SDK and diagnostics / none>`
 - UE cook, stage and package: `<UAT or BuildGraph command, map and platform scope, artifacts and allowed stages / none>`
+- Game content checks: `<assigned package, component references, permitted persistence checks, representative runtime or none>`
+- Player evidence: `<goals, builds, controls, approved playtest process and data limits or none>`
+- Simulation checks: `<approved scenarios, reference data, step and cadence sweeps, observables, limits and outputs or none>`
 - UE asset and Blueprint checks: `<compile and dependency checks, validators, save and reload boundary / none>`
 - UE live Editor operations: `<approved session identification, tool discovery, checks and permitted effects / none>`
 - UE Low-Level Tests and Automation: `<command or Editor workflow, filter, expected scope, timeout and report / none>`
@@ -1595,6 +1638,127 @@ Keep only when the official Unity CLI is active. This profile does not apply to 
 - Eval policy: `<fallback-only / forbidden / project-specific>`
 - Self-update/install/module/plugin/MCP mutation policy: `<explicit local-environment authorization only / project-specific>`
 - Active Unity CLI rule/skill: `<unity_cli.md + unity-cli / none>`
+
+## Game and simulation selection
+
+Keep only applicable profiles. These pairs are independent of engine choice. Select engine, DCC, test and integration materials separately for their own operations. The game profiles do not require one another. Each simulation specialization below uses the Simulation Core pair. No selection enables delegation, data collection, output generation or tool installation.
+
+## Game Design Profile
+
+Keep only when `game-design` is active.
+
+- Active rule/skill: `game_design.md + game-design`
+- Player goal, intended audience and experience: `<project evidence, scope or unknown>`
+- Core decisions, constraints, state transitions and recovery: `<project evidence, scope or unknown>`
+- Progression, difficulty curve and evidence of learning: `<project evidence, scope or unknown>`
+
+## Game Economy Profile
+
+Keep only when `game-economy` is active.
+
+- Active rule/skill: `game_economy.md + game-economy`
+- Resource units, ownership, stores, capacities and clocks: `<project evidence, scope or unknown>`
+- Production rules, exchanges, prices, rounding and sinks: `<project evidence, scope or unknown>`
+- Target scenarios, progression costs and balance limits: `<project evidence, scope or unknown>`
+
+## Game Level Design Profile
+
+Keep only when `game-level-design` is active.
+
+- Active rule/skill: `game_level_design.md + game-level-design`
+- Movement modes, camera, scale and collision envelopes: `<project evidence, scope or unknown>`
+- Objectives, routes, landmarks, boundaries and recovery: `<project evidence, scope or unknown>`
+- Traversal scenarios, streaming constraints and measurements: `<project evidence, scope or unknown>`
+
+## Game Playtesting Profile
+
+Keep only when `game-playtesting` is active.
+
+- Active rule/skill: `game_playtesting.md + game-playtesting`
+- Study question, participant criteria and comparison conditions: `<project evidence, scope or unknown>`
+- Build, starting state, tasks, assistance and stop conditions: `<project evidence, scope or unknown>`
+- Approved collection, consent, retention and reporting limits: `<project evidence, scope or unknown>`
+
+## Game Accessibility Profile
+
+Keep only when `game-accessibility` is active.
+
+- Active rule/skill: `game_accessibility.md + game-accessibility`
+- Supported inputs, remapping, alternative actions and assist settings: `<project evidence, scope or unknown>`
+- Critical information, equivalent cues, localization and text sizing: `<project evidence, scope or unknown>`
+- Target guidance, test scenarios and participant evidence: `<project evidence, scope or unknown>`
+
+## Game Audio Profile
+
+Keep only when `game-audio` is active.
+
+- Active rule/skill: `game_audio.md + game-audio`
+- Approved assets, events, emitters, listeners and spatial mapping: `<project evidence, scope or unknown>`
+- Bus routing, transitions, voice policy and performance budget: `<project evidence, scope or unknown>`
+- Output configurations, fallback cues and device tests: `<project evidence, scope or unknown>`
+
+## Game Visual Effects Profile
+
+Keep only when `game-vfx` is active.
+
+- Active rule/skill: `game_vfx.md + game-vfx`
+- Event source, transforms, attachment and timing: `<project evidence, scope or unknown>`
+- Visibility, quality tiers, fallback and reduced motion: `<project evidence, scope or unknown>`
+- Workload, target hardware, resource budgets and capture method: `<project evidence, scope or unknown>`
+
+## Simulation Core Profile
+
+Keep only when `simulation-core` is active.
+
+- Active rule/skill: `simulation_core.md + simulation-core`
+- Intended use, valid regime, governing equations and simplifications: `<project evidence, scope or unknown>`
+- State owners, units, frames, initial and boundary conditions: `<project evidence, scope or unknown>`
+- Integration, step sizes, event order, precision and error budgets: `<project evidence, scope or unknown>`
+
+## Simulation Validation Profile
+
+Keep only when `simulation-validation` is active. Requires the active `simulation_core.md + simulation-core` pair.
+
+- Active rule/skill: `simulation_validation.md + simulation-validation`
+- Decision, observables, operating envelope and acceptance criteria: `<project evidence, scope or unknown>`
+- Independent datasets, calibration history and uncertainty: `<project evidence, scope or unknown>`
+- Reference solutions, convergence experiments and repeatability: `<project evidence, scope or unknown>`
+
+## Vehicle Dynamics Profile
+
+Keep only when `vehicle-dynamics` is active. Requires the active `simulation_core.md + simulation-core` pair.
+
+- Active rule/skill: `vehicle_dynamics.md + vehicle-dynamics`
+- Vehicle configuration, mass, inertia, center of mass and axle geometry: `<project evidence, scope or unknown>`
+- Suspension, steering, constraints, braking and attached loads: `<project evidence, scope or unknown>`
+- Maneuvers, sensor locations, load cases and comparison data: `<project evidence, scope or unknown>`
+
+## Tire Dynamics Profile
+
+Keep only when `tire-dynamics` is active. Requires the active `simulation_core.md + simulation-core` pair.
+
+- Active rule/skill: `tire_dynamics.md + tire-dynamics`
+- Tire construction, pressure, load, surface, temperature and data sources: `<project evidence, scope or unknown>`
+- Radius definitions, contact frames, normal and tangential force models: `<project evidence, scope or unknown>`
+- Slip conventions, low-speed treatment and validation sweeps: `<project evidence, scope or unknown>`
+
+## Powertrain Simulation Profile
+
+Keep only when `powertrain-simulation` is active. Requires the active `simulation_core.md + simulation-core` pair.
+
+- Active rule/skill: `powertrain_simulation.md + powertrain-simulation`
+- Torque and loss maps, speed units, inertia, load paths and bounds: `<project evidence, scope or unknown>`
+- Drive and backdrive conventions, ratios, clutch and differential states: `<project evidence, scope or unknown>`
+- Transitions, shaft observations and energy checks: `<project evidence, scope or unknown>`
+
+## Terrain Simulation Profile
+
+Keep only when `terrain-simulation` is active. Requires the active `simulation_core.md + simulation-core` pair.
+
+- Active rule/skill: `terrain_simulation.md + terrain-simulation`
+- Surface representation, soil state, spatial resolution and boundary conditions: `<project evidence, scope or unknown>`
+- Normal and shear response, history, calibration and contact ownership: `<project evidence, scope or unknown>`
+- Persistence, streaming, repeated passes and acceptance data: `<project evidence, scope or unknown>`
 
 ## Unreal Engine Core Profile
 

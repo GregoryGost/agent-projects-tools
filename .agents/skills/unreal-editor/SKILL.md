@@ -24,6 +24,12 @@ Follow `.agents/rules/request_routing.md` for the actual effects of each operati
 3. Compare the resulting package set and dependency graph with the intended change. Stop on unexpected writes or conflicting user work.
 4. Confirm the requested in-memory or persisted result, including targeted reload and visual checks where applicable.
 
+## Assembling a game object
+
+Map each requested property to the owning asset, component template, placed instance or external actor. Check inherited defaults and overrides on an intended instance and an unaffected sibling. Compare dependencies and dirty packages before and after the edit. Stop if recompilation, construction or reimport changes unassigned behavior.
+
+For an authorized persistence check, reload only the intended saved state, then compare mesh, material slots, sockets, collision, prepared effects and sound bindings. Distinguish an Editor preview from a spawned instance and a cooked result. Hand off unresolved runtime checks with exact package revisions.
+
 ## References
 
 Read the relevant procedure before acting. Check the installed version for API and tool details.

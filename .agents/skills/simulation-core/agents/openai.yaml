@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simulation Core"
+  short_description: "Simulation clocks, state and numerical integration"
+  default_prompt: "Use $simulation-core to define mathematical state, integration, clock ownership, stability and numerical error in simulations. Report evidence and unverified assumptions."

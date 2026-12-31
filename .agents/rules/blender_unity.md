@@ -93,6 +93,10 @@ Use the narrowest validation that proves the change:
 
 Re-import FBX into Blender as a diagnostic when changing exporter presets or investigating scale/axis/rig/animation/data-loss problems. Do not require a full round trip for every ordinary asset edit.
 
+## Transfer to the game asset owner
+
+Keep exported meshes and clips separate from Unity-owned prefab bindings, collider setup and executable scripts. A source change cannot authorize modifying the receiving project.
+
 ## Optional coordination
 
 - `blender-modeling`, `blender-materials-texturing`, and `blender-rigging-animation` for their authoring domains.

@@ -18,6 +18,10 @@ The mutual dependency between `unreal_world.md` and `unreal-world` is intentiona
 - Separate authored content from generated HLOD and PCG results. Define generation ownership, deterministic inputs where supported, cancellation and cleanup before a rebuild.
 - Preserve Large World Coordinates precision through conversions and validate distant locations when relevant. Bound generation and runtime streaming costs on target hardware.
 
+## Traversable streamed worlds
+
+Treat visual terrain, traversable collision, persistent physical state and decorative effects as separate evidence. Preserve the authoritative state of edited terrain across streaming transitions.
+
 ## Verification
 
 Compare visible and collision state across the affected boundary, including reload and cooked behavior where required. Use the project’s approved checks. Identify the tested build and scope, and mark missing required evidence `NOT VERIFIED`.

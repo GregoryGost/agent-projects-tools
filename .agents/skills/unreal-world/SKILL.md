@@ -23,6 +23,12 @@ Follow `.agents/rules/request_routing.md` for the actual effects of each operati
 2. Trace one cell or instance through loading, activation, representation changes, unload and return. Check generated dependencies before changing source data.
 3. Compare visible and collision state across the affected boundary, including reload and cooked behavior where required.
 
+## Traversable streamed worlds
+
+Cross a cell boundary at the fastest supported approach with the relevant camera and attachment envelope. Trace when the surface becomes visible, collidable and available to gameplay. Repeat after unload, reverse traversal and restore. Check gaps, duplicate contacts or late interaction prompts.
+
+With `terrain-simulation` active, compare the affected world-space samples and history before and after streaming. With `game-level-design` active, verify route cues and recovery in the loaded world, including the lowest supported representation.
+
 ## References
 
 Read the relevant procedure before acting. Check the installed version for API and tool details.

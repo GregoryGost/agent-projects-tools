@@ -18,6 +18,10 @@ The mutual dependency between `unreal_ui.md` and `unreal-ui` is intentional. Val
 - Verify DPI scaling, safe zones, long translations, text size, contrast, accessible names and navigation. Do not rely on color alone for essential state.
 - Measure invalidation, layout, paint, bindings and animation cost before introducing caching or Retainer Panels. Preserve freshness and input responsiveness.
 
+## Access to gameplay information
+
+Trace critical information from authoritative state through each supported presentation channel. Preserve the ability to configure controls and recover focus before relying on an accessibility option.
+
 ## Verification
 
 Verify visual layout and actionable behavior at the required sizes, including repeated open, dismissal and focus recovery. Use the project’s approved checks. Identify the tested build and scope, and mark missing required evidence `NOT VERIFIED`.

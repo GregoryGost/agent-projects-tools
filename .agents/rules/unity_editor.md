@@ -75,6 +75,10 @@ Before changing Editor tooling:
 - Preserve existing dirty scenes and user state when automation can avoid destructive changes.
 - Never assume a headless/batch workflow has the same interactive context as an open Editor.
 
+## Prefab and scene assembly
+
+Bound delegated `game-content` edits to the selected prefab, variant or scene instance. Changes to component scripts, executable behavior or project settings require their own scope.
+
 ## Optional coordination
 
 - `csharp-style` for Editor C# style.

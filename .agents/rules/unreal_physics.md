@@ -18,6 +18,10 @@ The mutual dependency between `unreal_physics.md` and `unreal-physics` is intent
 - Allow for multiple ordered collision callbacks within a frame under sub-stepping. Preserve meaningful transitions. Avoid blanket frame-based suppression or assuming one callback per pair.
 - Use evidence before enabling continuous collision detection (CCD), changing global solver settings or increasing substeps. Check cost and behavior across supported frame rates.
 
+## Coupled simulation
+
+Identify which solver supplies each contact impulse and constraint. Keep a custom force model from duplicating engine support or friction. Describe every handoff between physics and presentation in a declared frame and unit system.
+
 ## Verification
 
 Verify event order and final motion within the declared tolerance across representative frame intervals. Use the project’s approved checks. Identify the tested build and scope, and mark missing required evidence `NOT VERIFIED`.

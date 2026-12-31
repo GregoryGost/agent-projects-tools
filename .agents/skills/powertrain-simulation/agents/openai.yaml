@@ -1,0 +1,4 @@
+interface:
+  display_name: "Powertrain Simulation"
+  short_description: "Power flow, driveline constraints and transitions"
+  default_prompt: "Use $powertrain-simulation to trace torque, speed, energy and transitions through propulsion, clutches, gearboxes and differentials. Report evidence and unverified assumptions."

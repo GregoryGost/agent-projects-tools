@@ -23,6 +23,12 @@ Follow `.agents/rules/request_routing.md` for the actual effects of each operati
 2. Isolate geometry, shading, lighting, texture residency and composition with supported views or captures. Inspect pass dependencies for native rendering changes.
 3. Compare visual output and frame cost on the affected target, including cooked shader and fallback paths when required.
 
+## Dynamic meshes and effects
+
+Use the same pose and camera before and after displacement. Probe extreme travel, silhouette, shadow, motion and screen-edge culling. Compare material parameters with the physical sample time and inspect both render and actual contact surfaces.
+
+For overlapping effects follow one cue at target resolution through translucency, exposure and post-processing. Compare coverage and lifetime with performance traces. Use `game-vfx` when active for cancellation, pooling and alternative visual signals.
+
 ## References
 
 Read the relevant procedure before acting. Check the installed version for API and tool details.

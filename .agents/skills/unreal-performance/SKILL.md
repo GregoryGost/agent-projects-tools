@@ -24,6 +24,12 @@ Follow `.agents/rules/request_routing.md` for the actual effects of each operati
 3. Repeat under comparable conditions and inspect outliers, memory and visual or gameplay tradeoffs.
 4. Report before and after measurements, build, device, variability and any unresolved cause or regression.
 
+## Cost of a simulated world
+
+Use a fixed input trace and repeat the same route at controlled population and contact density. Record simulated seconds per wall second, missed steps, catch-up bursts, active bodies, effects and streaming load. Compare CPU, GPU and waits around the first slow frame.
+
+Measure distributions for steady travel and bursts separately. Match output trajectories, input latency and essential feedback against acceptance limits before claiming a gain. Use active `simulation-core` for time accounting and `game-vfx` for effect budgets.
+
 ## References
 
 Read the relevant procedure before acting. Check the installed version for API and tool details.

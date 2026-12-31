@@ -24,6 +24,12 @@ Follow `.agents/rules/request_routing.md` for the actual effects of each operati
 3. Inspect the approved target import or reimport for overrides, deformation, collision and rendering. Isolate losses at source, interchange or importer.
 4. Report Blender, exported-file and Unreal verification separately, including any unavailable destination checks.
 
+## Transfer to the game asset owner
+
+Hand off object and occurrence identities, units, axis conversion, assembly hierarchy, pivots, collision intent, slot names, rest pose and clip ranges. Identify which data may be regenerated and which bindings belong to the recipient. Choose an asymmetric landmark and an articulated part for comparison.
+
+Have the authorized recipient check the same controls after import, component assembly and repeat import. Report the first divergent representation. Trace visible deformation separately from the contact surface and avoid compensating for an export error with a hidden instance offset.
+
 ## References
 
 Read the relevant procedure before acting. Check the installed version for API and tool details.

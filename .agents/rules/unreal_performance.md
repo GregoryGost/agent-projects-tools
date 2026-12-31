@@ -18,6 +18,10 @@ The mutual dependency between `unreal_performance.md` and `unreal-performance` i
 - Distinguish retained objects, allocation churn, reserved memory, streaming pools and GPU residency. Match channels and symbol availability to the question.
 - Treat trace capture, storage and analysis as separate operations. Bound cost and sensitive data. Use the actual authorized server and stop only task-owned captures.
 
+## Cost of a simulated world
+
+Pair frame measurements with completed simulation time, workload and output quality. Do not count dropped steps, skipped interactions or missing effects as equivalent work.
+
 ## Verification
 
 Report before and after measurements, build, device, variability and any unresolved cause or regression. Use the project’s approved checks. Identify the tested build and scope, and mark missing required evidence `NOT VERIFIED`.

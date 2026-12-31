@@ -1,0 +1,4 @@
+interface:
+  display_name: "Terrain Simulation"
+  short_description: "Ground contact, soil response and persistent state"
+  default_prompt: "Use $terrain-simulation to model surface response, soil deformation, contact forces, persistent tracks and resolution sensitivity. Report evidence and unverified assumptions."

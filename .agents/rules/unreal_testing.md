@@ -18,6 +18,10 @@ The mutual dependency between `unreal_testing.md` and `unreal-testing` is intent
 - Check discovery, executed names, expected count or scope, skipped and failed tests against a current report. An expected suite with zero matches provides no pass evidence.
 - Keep Editor, standalone, packaged, device and multiplayer claims distinct. Identify validators that actually ran. Preserve logs on failure and stop only processes launched and exclusively owned by this task.
 
+## Reproducible gameplay and simulation evidence
+
+Keep engine assertions, numerical verification, measured physical validity and player observations separate. A scripted success cannot establish discoverability or a perceptual outcome.
+
 ## Verification
 
 Reconcile expected tests with fresh results, failures, exclusions and outstanding target-specific checks. Use the project’s approved checks. Identify the tested build and scope, and mark missing required evidence `NOT VERIFIED`.

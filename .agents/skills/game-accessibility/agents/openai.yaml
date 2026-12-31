@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Accessibility"
+  short_description: "Accessible controls, information and interaction"
+  default_prompt: "Use $game-accessibility to check game access across controls, sensory channels, navigation, comprehension and adjustable difficulty. Report evidence and unverified assumptions."
