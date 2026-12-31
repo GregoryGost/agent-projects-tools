@@ -61,11 +61,14 @@ def compare(data):
             unknown.append(key)
         origins.setdefault(row["origin"], []).append(key)
 
-    # A renamed crop of a fitted landmark cannot become a withheld check.
-    reused = set()
+    # One corner can constrain X and Y, but both share the same fit history.
+    fitted_origins = set()
     for origin, ids in origins.items():
-        if len(ids) > 1:
-            reused.update(ids)
+        uses = {observations[key]["use"] for key in ids}
+        properties = {observations[key]["property"] for key in ids}
+        if "fit" in uses:
+            fitted_origins.add(origin)
+        if len(properties) < len(ids) or {"fit", "check"} <= uses:
             issues.append({"issue": "reused_origin", "origin": origin, "observations": ids})
 
     pairs = set()
@@ -89,12 +92,14 @@ def compare(data):
             issues.append({"issue": "different_property", **link})
         elif source["use"] == "unknown":
             issues.append({"issue": "unverified_observation", **link})
-        elif link["result"] != "match":
-            issues.append({"issue": link["result"], **link})
-        elif source["use"] == "fit":
-            fitted.add(feature)
-        elif obs not in reused:
-            checked.add(feature)
+        else:
+            # A contradictory check is evidence of a problem, not an absent check.
+            if source["use"] == "check" and source["origin"] not in fitted_origins:
+                checked.add(feature)
+            if link["result"] != "match":
+                issues.append({"issue": link["result"], **link})
+            elif source["use"] == "fit":
+                fitted.add(feature)
 
     # A valid check must address the same modeled property as the fit.
     for feature in sorted(fitted - checked):

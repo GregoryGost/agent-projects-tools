@@ -69,6 +69,20 @@ class CoverageTests(unittest.TestCase):
         self.data["links"].append(dict(self.link, observation="crop"))
         self.assertEqual(self.issues(), ["reused_origin", "fit_only"])
 
+    def test_one_withheld_corner_can_check_two_properties_but_not_fit_and_check(self):
+        self.obs["property"] = self.feature["property"] = "corner.x"
+        self.data["observations"].append(dict(self.obs, id="y", property="corner.y"))
+        self.data["features"].append(dict(id="fy", property="corner.y"))
+        self.data["links"].append(dict(self.link, observation="y", feature="fy"))
+        self.check(0)
+        self.obs["use"] = "fit"
+        self.assertEqual(self.issues(), ["reused_origin", "fit_only"])
+
+    def test_duplicate_check_does_not_count_twice(self):
+        self.data["observations"].append(dict(self.obs, id="mirror"))
+        self.data["links"].append(dict(self.link, observation="mirror"))
+        self.assertEqual(self.issues(), ["reused_origin"])
+
     def test_independent_checks_are_per_feature_and_allow_multiple_links(self):
         self.obs["use"] = "fit"
         self.data["observations"].append(dict(self.obs, id="b", origin="side/2", use="check"))
@@ -84,6 +98,12 @@ class CoverageTests(unittest.TestCase):
         for state in ("mismatch", "unresolved"):
             self.data["links"] = [self.link, dict(self.link, observation="b", result=state)]
             self.assertEqual(self.issues(), [state])
+
+    def test_contradictory_check_is_not_missing(self):
+        self.obs["use"] = "fit"
+        self.data["observations"].append(dict(self.obs, id="b", origin="side/2", use="check"))
+        self.data["links"].append(dict(self.link, observation="b", result="mismatch"))
+        self.assertEqual(self.issues(), ["mismatch"])
 
     def test_unknown_never_confirms_or_disproves_a_feature(self):
         self.obs["use"] = "unknown"
