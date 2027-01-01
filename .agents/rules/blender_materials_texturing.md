@@ -82,6 +82,8 @@ Before material/texture work:
 
 Separate geometric evidence from paint, finish, wear and lighting assumptions. Check physical texture scale, coating coverage and material transitions at the actual target distance. Never infer a hidden construction feature or a measured surface finish from a baked highlight.
 
+For projected photos verify visibility and registration before blending. Track source patches, gaps and synthetic fills. Separate baked lighting from base colour and check geometry independently of texture under neutral lighting where available.
+
 ## Review checklist
 
 - [ ] Image semantic role and color-space treatment are explicit.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Blender Hard Surface"
   short_description: "Hard-surface workflows and evaluated geometry checks"
-  default_prompt: "Use $blender-hard-surface to model and review hard-surface parts in Blender 5.2 LTS or 5.3 using editable booleans, bevels, subdivision and controlled shading."
+  default_prompt: "Use $blender-hard-surface to build or inspect editable profiles, recovered sections and hard-surface parts in Blender 5.2 LTS or 5.3 and check evaluated geometry."

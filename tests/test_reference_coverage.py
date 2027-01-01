@@ -44,6 +44,55 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(report["unknown_observations"], ["c"])
         self.assertEqual(report["exceptions"], json.loads(example)["exceptions"])
 
+    def source_example(self):
+        doc = (SKILL / "references/source-lineage.md").read_text(encoding="utf-8")
+        self.data = json.loads(doc.split("```json\n", 1)[1].split("```", 1)[0])
+        return self.data["provenance"]
+
+    def test_joint_prediction_reuses_a_different_origin_in_either_order(self):
+        provenance = self.source_example()
+        for _ in range(2):
+            self.assertEqual(self.check(1)["issues"], [
+                dict(issue="shared_fit_source", origin="B/pad", sources=["B"]),
+                dict(issue="fit_only", feature="f"),
+            ])
+            self.data["observations"].reverse()
+        provenance["origins"]["depth-A"]["sources"] = ["A"]
+        self.check(0)
+        provenance["fit_inputs"].append("B")
+        self.assertEqual(self.issues(), ["shared_fit_source", "fit_only"])
+
+    def test_predictions_and_virtual_observations_cannot_validate_depth(self):
+        provenance = self.source_example()
+        self.data["observations"].append(dict(id="hidden", property="pad.offset",
+                                               origin="rear", use="unknown"))
+        self.data["links"].append(dict(self.data["links"][0], observation="hidden",
+                                        result="unresolved"))
+        provenance["origins"]["rear"] = dict(kind="observed", sources=["D"])
+        for kind in ("predicted", "virtual", "synthetic"):
+            provenance["origins"]["B/pad"] = dict(kind=kind, sources=["C"])
+            self.assertEqual(self.issues(), ["indirect_check", "unverified_observation", "fit_only"])
+        provenance["origins"]["B/pad"] = dict(kind="observed", sources=["B"])
+        self.data["links"][1]["result"] = "mismatch"
+        self.assertEqual(self.issues(), ["shared_fit_source", "mismatch",
+                                         "unverified_observation", "fit_only"])
+
+    def test_shared_fit_on_another_property_even_without_a_current_link(self):
+        self.source_example()
+        self.data["observations"][0]["property"] = "pose.anchor"
+        self.data["links"].pop(0)
+        self.assertEqual(self.issues(), ["shared_fit_source", "unmatched_observation"])
+
+    def test_provenance_requires_complete_and_unambiguous_declarations(self):
+        for patch in (dict(origins={}), dict(origins=[]), dict(fit_inputs=None),
+                      dict(fit_inputs=["A", "A"]), dict(extra=1)):
+            self.source_example().update(patch)
+            self.check(2)
+        for patch in (dict(sources=[]), dict(sources="A"), dict(sources=["A", "A"]),
+                      dict(sources=[[]]), dict(sources=[" "]), dict(kind="render"), dict(extra=1)):
+            self.source_example()["origins"]["depth-A"].update(patch)
+            self.check(2)
+
     def test_missing_root_and_new_bridge_are_distinct(self):
         self.data["observations"].append(dict(self.obs, id="root", property="rib.root",
                                                origin="section/2"))

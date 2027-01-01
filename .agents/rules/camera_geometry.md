@@ -21,6 +21,7 @@ The mutual `camera_geometry.md ↔ camera-geometry` pair is intentional.
 - Separate a plane measurement, a direction, an unscaled reconstruction and a metric reconstruction. State which constraints remove each ambiguity. Preserve viable mirror, pose, focal and depth alternatives. If viewpoints supply only rotation, do not claim new depth from parallax.
 - Establish scale from a supported physical constraint in the applicable frame. A good fit, EXIF data or an assumed lens alone cannot supply object scale. Keep validation distances out of the solution. Report shared scale and calibration errors.
 - Check direction, handedness, positive depth, field of view, actual visibility and residuals by region. Test predictions against independent observations. Vary uncertain inputs and repeat the solve where permitted. Limit each conclusion to the supported precision and degrees of freedom.
+- For imported or learned geometry distinguish observed rays, predicted points and virtual tracks. Check the actual export path and input dependencies. Confidence, format and track count alone cannot establish metric precision or independent depth. Verify physical matches and sensitivity to the prior or report the dependency.
 - A precomputed pose still needs convention and control checks. Reuse a verified pose within its scope. During review inspect the recorded state and available observations without changing cameras, writing caches or exporting a scene. Report unavailable checks.
 
 ## Optional coordination

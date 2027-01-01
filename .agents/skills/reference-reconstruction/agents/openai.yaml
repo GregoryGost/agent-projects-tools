@@ -1,4 +1,4 @@
 interface:
   display_name: "Reference Reconstruction"
   short_description: "Reconstruct objects and scenes and check feature coverage"
-  default_prompt: "Use $reference-reconstruction to inventory original evidence, reconstruct objects or scenes, and check local properties in both directions against independent evidence."
+  default_prompt: "Use $reference-reconstruction to distinguish compatible views, trace each observation to its sources and check local properties in both directions against independent evidence."

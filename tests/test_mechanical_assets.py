@@ -28,6 +28,7 @@ class ProfileTests(unittest.TestCase):
             "blender-core": None,
             "blender-modeling": "blender-core",
             "blender-hard-surface": "blender-modeling",
+            "blender-materials-texturing": "blender-core",
             "blender-mcp": None,
         }.items():
             with self.subTest(key=key):

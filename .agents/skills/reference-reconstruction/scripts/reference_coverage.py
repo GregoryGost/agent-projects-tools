@@ -41,8 +41,54 @@ def inventory(data, name, fields):
     return by_id
 
 
+def source_ids(values):
+    if not isinstance(values, list):
+        raise ValueError("expected an array of original source IDs")
+    for value in values:
+        require_text(value, "source ID")
+    if len(set(values)) != len(values):
+        raise ValueError("duplicate source ID")
+    return set(values)
+
+
+def check_provenance(data, origins, observations, issues):
+    """Optional leave-source-out check on flattened original acquisition IDs."""
+    require_fields(data, {"fit_inputs", "origins"})
+    require_fields(data["origins"], set(origins))
+    used = source_ids(data["fit_inputs"])
+    inputs = {}
+    for origin, ids in origins.items():
+        record = data["origins"][origin]
+        require_fields(record, {"kind", "sources"})
+        if record["kind"] not in ("observed", "predicted", "virtual", "synthetic"):
+            raise ValueError(f"invalid origin kind for {origin}")
+        inputs[origin] = source_ids(record["sources"])
+        if not inputs[origin]:
+            raise ValueError(f"missing original sources for {origin}")
+        if any(observations[key]["use"] == "fit" for key in ids):
+            used.update(inputs[origin])
+
+    # Include every fit first, even one on another property or without a link.
+    blocked = set()
+    for origin, ids in origins.items():
+        if not any(observations[key]["use"] == "check" for key in ids):
+            continue
+        kind = data["origins"][origin]["kind"]
+        if kind != "observed":
+            issues.append(dict(issue="indirect_check", origin=origin, kind=kind))
+            blocked.add(origin)
+        shared = inputs[origin] & used
+        if shared:
+            issues.append(dict(issue="shared_fit_source", origin=origin, sources=sorted(shared)))
+            blocked.add(origin)
+    return blocked
+
+
 def compare(data):
-    require_fields(data, {"revision", "observations", "features", "links", "exceptions"})
+    fields = {"revision", "observations", "features", "links", "exceptions"}
+    if isinstance(data, dict) and "provenance" in data:
+        fields.add("provenance")
+    require_fields(data, fields)
     revision = data["revision"]
     require_text(revision, "revision")
     observations = inventory(data, "observations", {"id", "property", "origin", "use"})
@@ -71,6 +117,10 @@ def compare(data):
         if len(properties) < len(ids) or {"fit", "check"} <= uses:
             issues.append({"issue": "reused_origin", "origin": origin, "observations": ids})
 
+    excluded_checks = fitted_origins.copy()
+    if "provenance" in data:
+        excluded_checks.update(check_provenance(data["provenance"], origins, observations, issues))
+
     pairs = set()
     linked = {"observation": set(), "feature": set()}
     fitted, checked, confirmed = set(), set(), set()
@@ -95,7 +145,7 @@ def compare(data):
             obscured.append(link)
         else:
             # A contradictory check still took place but cannot confirm the property.
-            if source["use"] == "check" and source["origin"] not in fitted_origins:
+            if source["use"] == "check" and source["origin"] not in excluded_checks:
                 checked.add(feature)
                 if link["result"] == "match":
                     confirmed.add(feature)
@@ -151,6 +201,6 @@ if __name__ == "__main__":
         report = compare(json.load(sys.stdin, object_pairs_hook=unique_keys))
         print(json.dumps(report, indent=2))
         sys.exit(1 if report["issues"] else 0)
-    except ValueError as exc:
+    except (ValueError, RecursionError) as exc:
         print(f"Invalid coverage input: {exc}", file=sys.stderr)
         sys.exit(2)

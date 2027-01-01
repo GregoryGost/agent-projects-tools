@@ -1,4 +1,4 @@
 interface:
   display_name: "Mechanical Assemblies"
   short_description: "Mating interfaces, clearances and coupled motion"
-  default_prompt: "Use $mechanical-assemblies to check machinery interfaces, assembly constraints, degrees of freedom, clearance chains and combined motion."
+  default_prompt: "Use $mechanical-assemblies to identify component frames and states, verify joint hypotheses and check interfaces, clearances and coupled motion."
