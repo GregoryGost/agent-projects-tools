@@ -59,6 +59,12 @@ def segments(curve, closed):
     if points[0] == points[-1]:
         raise ValueError("use closed for a loop and omit the repeated endpoint")
     if closed:
+        if len(set(points)) != len(points):
+            raise ValueError("use distinct vertices for a closed boundary")
+        x0, y0 = points[0]
+        dx, dy = points[1][0] - x0, points[1][1] - y0
+        if all(number(dx * (y - y0) - dy * (x - x0)) == 0 for x, y in points[2:]):
+            raise ValueError("a closed boundary requires noncollinear vertices")
         points.append(points[0])
     result = []
     for a, b in zip(points, points[1:]):
@@ -75,7 +81,9 @@ def directed(source, target, closed, step):
     count = max(3 if closed else 1, math.ceil(length / step))
     samples = count if closed else count + 1
     # Keep a dense scan or a mistaken subpixel step out of this small diagnostic.
-    if samples > 100_000 or samples * len(target) > 5_000_000:
+    # Interior vertices can capture sharp peaks between even very close samples.
+    extra = len(source) - 1
+    if samples > 100_000 or (samples + extra) * len(target) > 5_000_000:
         raise ValueError("split the visible arcs or choose a coarser step")
     distances = []
     worst, location = -1.0, None
@@ -90,8 +98,17 @@ def directed(source, target, closed, step):
         distances.append(distance)
         if distance > worst:
             worst, location = distance, point
+    # Keep percentiles independent of vertex density. Distance to a set changes
+    # by at most the distance travelled, also across the seam of a closed arc.
+    spacing = length / count
+    uniform_max = worst
+    for edge in source[1:]:
+        distance = number(min(other.distance(edge.a) for other in target))
+        if distance > worst:
+            worst, location = distance, edge.a
     distances.sort()
-    return dict(length_px=length, samples=samples, spacing_px=length / count,
+    return dict(length_px=length, samples=samples, spacing_px=spacing,
+                uniform_max_px=uniform_max, upper_bound_px=max(worst, uniform_max + spacing / 2),
                 median_px=statistics.median(distances),
                 p95_px=distances[(95 * samples - 1) // 100],
                 max_px=worst, at_px=location)

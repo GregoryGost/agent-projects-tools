@@ -170,14 +170,22 @@ class ContourTests(Diagnostic):
         self.assertNotIn("start_error_px", outer)
         self.assertEqual(hole["projected_to_observed"]["max_px"], 10)
 
-    def test_refined_sampling_detects_a_short_excursion(self):
+    def test_short_excursion_between_uniform_samples(self):
         self.row.update(observed=[[0, 0], [4, 0]], projected=[[0, 0], [2, 1], [4, 0]])
-        self.data["step_px"] = 5
-        coarse = self.invoke(CONTOURS, self.data)["pairs"][0]
-        self.data["step_px"] /= 2
-        fine = self.invoke(CONTOURS, self.data)["pairs"][0]
-        self.assertAlmostEqual(coarse["projected_to_observed"]["max_px"], 0)
-        self.assertAlmostEqual(fine["projected_to_observed"]["max_px"], 1)
+        for step in (10, 5, 2.5):
+            self.data["step_px"] = step
+            stats = self.invoke(CONTOURS, self.data)["pairs"][0]["projected_to_observed"]
+            self.assertAlmostEqual(stats["max_px"], 1)
+            self.assertEqual(stats["at_px"], [2, 1])
+            self.assertGreaterEqual(stats["upper_bound_px"], 1)
+            if step >= 5:
+                self.assertEqual(stats["uniform_max_px"], 0)
+                self.assertEqual(stats["p95_px"], 0)
+
+    def test_collapsed_loops_are_not_valid_closed_boundaries(self):
+        for loop in ([[0, 0], [1, 0], [2, 0]], [[0, 0], [1, 0], [2, 1], [1, 0]]):
+            self.row.update(closed=True, observed=loop, projected=loop)
+            self.invoke(CONTOURS, self.data, 2)
 
     def test_missing_segments_and_uncertain_visibility(self):
         self.data["intervals"] += [dict(self.row, arc="end", projected="missing"),
