@@ -114,6 +114,62 @@ def directed(source, target, closed, step):
                 max_px=worst, at_px=location)
 
 
+def vertex_errors(source, target):
+    """Distances at source interior vertices for equal fractional arc length."""
+    source_length = math.fsum(edge.length for edge in source)
+    target_length = math.fsum(edge.length for edge in target)
+    offset = position = 0.0
+    j = 0
+    for edge in source[:-1]:
+        position += edge.length
+        s = (position / source_length) * target_length
+        while j + 1 < len(target) and s > offset + target[j].length:
+            offset += target[j].length
+            j += 1
+        along = min(target[j].length, max(0.0, s - offset))
+        yield number(math.dist(edge.b, target[j].at(along)))
+
+
+def turn(a, b, c):
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def inspect_path(edges, closed):
+    # A common power-of-two denominator makes contact tests exact for the
+    # parsed floats. No pixel tolerance or winding convention is assumed.
+    points = [edge.a for edge in edges] + [edges[-1].b]
+    scale = max(v.as_integer_ratio()[1] for point in points for v in point)
+
+    def integer(v):
+        numerator, denominator = v.as_integer_ratio()
+        return numerator * (scale // denominator)
+
+    p = [(integer(x), integer(y)) for x, y in points]
+    n = len(edges)
+    for i in range(n if closed else n - 1):
+        j = (i + 1) % n
+        a, b, c = p[i], p[i + 1], p[j + 1]
+        if turn(a, b, c) == 0 and sum((x - y) * (z - y) for x, y, z in zip(a, b, c)) > 0:
+            return dict(status="retrace", segments=[i, j])
+
+    # A long arc can fit the directed-distance budget against a short one.
+    # Keep its linear diagnostics even if the quadratic check is too large.
+    if n * (n - 1) // 2 > 1_000_000:
+        return dict(status="nonadjacent_unchecked")
+    for i in range(n):
+        a, b = p[i], p[i + 1]
+        for j in range(i + 2, n):
+            if closed and i == 0 and j == n - 1:
+                continue
+            c, d = p[j], p[j + 1]
+            if any(max(x, y) < min(u, v) or max(u, v) < min(x, y)
+                   for x, y, u, v in zip(a, b, c, d)):
+                continue
+            if turn(a, b, c) * turn(a, b, d) <= 0 and turn(c, d, a) * turn(c, d, b) <= 0:
+                return dict(status="self_contact", segments=[i, j])
+    return dict(status="simple")
+
+
 def compare(data):
     fields(data, "revision projected_revision view observed_grid projected_grid step_px intervals")
     result = dict(revision=label(data["revision"]), view=label(data["view"]),
@@ -144,9 +200,18 @@ def compare(data):
             continue
         row["observed_to_projected"] = directed(obs, pred, closed, result["step_px"])
         row["projected_to_observed"] = directed(pred, obs, closed, result["step_px"])
+        row["length_delta_px"] = (row["projected_to_observed"]["length_px"]
+                                  - row["observed_to_projected"]["length_px"])
+        row["observed_path"] = inspect_path(obs, closed)
+        row["projected_path"] = inspect_path(pred, closed)
         if not closed:
             row["start_error_px"] = number(math.dist(obs[0].a, pred[0].a))
             row["end_error_px"] = number(math.dist(obs[-1].b, pred[-1].b))
+            # Between consecutive knots of either arc the difference is
+            # affine, so its norm reaches its maximum at an interval end.
+            row["ordered_max_px"] = max(row["start_error_px"], row["end_error_px"],
+                                        max(vertex_errors(obs, pred), default=0.0),
+                                        max(vertex_errors(pred, obs), default=0.0))
         pairs.append(row)
     result.update(pairs=pairs or None, gaps=gaps)
     return result

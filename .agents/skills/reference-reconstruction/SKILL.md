@@ -1,6 +1,6 @@
 ---
 name: reference-reconstruction
-description: "Reconstruct objects and scenes from photographs, drawings and measurements. Check coverage, camera fit, local shape, independent evidence and uncertainty."
+description: "Reconstruct objects and scenes from photographs, drawings and measurements. Separate variants, trace derived predictions to original sources and check feature coverage and uncertainty."
 ---
 
 # Reference Reconstruction
@@ -20,7 +20,7 @@ The mutual `reference_reconstruction.md ↔ reference-reconstruction` pair is in
 
 ## Workflow
 
-1. Establish use, subject, variant, side, date, state and source priority. Separate incompatible views. For machinery, equipment, furniture, props or environments, identify the features that matter at the intended scale.
+1. Establish use, subject, variant, side, date, state and source priority. Use [source lineage](references/source-lineage.md) to group compatible views and reserve original sources before any joint inference. For machinery, equipment, furniture, props or environments, identify the features that matter at the intended scale.
 2. Before looking at the proposed shape, inventory the original regions and their observable properties using [feature coverage](references/feature-coverage.md). Keep a record of what is hidden or unexamined. Independent reviewers make their own selection.
 3. Use [camera and evidence checks](references/camera-and-evidence.md) to choose constraints and reserve checks. Test plausible alternatives for uncertain boundaries. Record what a further view could distinguish.
 4. For authorized construction, verify the envelope, interfaces, axes, patterns and section changes before fine detail. Back-project into each usable original at matching resolution and crop. Test sensitivity to picking, distortion and scale.

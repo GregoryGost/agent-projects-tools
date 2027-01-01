@@ -1,6 +1,6 @@
 ---
 name: blender-materials-texturing
-description: "Use for Blender 5.2 LTS and 5.3 materials, Shader Nodes lookdev, images, color spaces, texture painting, baking, normal maps, masks, and channel packing."
+description: "Use for Blender 5.2 LTS and 5.3 materials, Shader Nodes lookdev, photographic texture transfer, color spaces, painting, baking, normal maps, masks and channel packing."
 ---
 
 # Blender Materials And Texturing
@@ -36,6 +36,7 @@ Load:
 - `references/painting-baking-and-normal-maps.md`.
 - `references/review-checklist.md`.
 - [Industrial surfaces](references/mechanical-assets.md).
+- For registered photographs use [photo textures](references/photo-textures.md) for visibility, source selection, seam correction and lighting checks.
 - `references/official-sources.md`.
 
 ## Baseline

@@ -1968,6 +1968,7 @@ Keep only when `reference-reconstruction` is active. Requires the active `mechan
 - Subject, date, accepted variants and source priority: `<project-specific / unknown / not applicable>`
 - Camera evidence, reference planes and reliable scale anchors: `<project-specific / unknown / not applicable>`
 - Withheld views, critical landmarks and discrepancy policy: `<project-specific / unknown / not applicable>`
+- For derived inputs: `<original acquisition IDs, shared fit inputs, holdout level and known dependencies>`
 - Intended use and required fidelity by region or property: `<when applicable>`
 - Permitted departures from the original, including artistic or game simplifications, authority and scope: `<when applicable>`
 - Visibility limits, alternative interpretations and treatment of unknowns: `<when applicable>`
@@ -1982,6 +1983,7 @@ Keep only when `camera-geometry` is active. Requires the active `reference_recon
 - Calibration and pose: `<projection, lens treatment, camera groups, world frame, axis directions, version and units>`
 - Measurements and unknowns: `<planar or spatial controls, parallax, independent scale checks, weak directions and uncertainty>`
 - Allowed tools, verification points and withheld observations: `<project-specific or unavailable>`
+- For hybrid solutions: `<matched vs predicted or virtual tracks, model/weights, pose priors, scale and independent checks>`
 
 ## Photogrammetric Meshing Profile
 
@@ -1990,6 +1992,7 @@ Keep only when `photogrammetric-meshing` is active. Requires the active `camera_
 - Active rule/skill: `photogrammetric_meshing.md + photogrammetric-meshing`
 - Subject and coverage: `<rigid subsets, registered images, masks, depth definition, visibility and excluded regions>`
 - Method and resolution: `<solver version, parameters, sampling limits, scale and reproducible settings>`
+- For learned surfaces: `<representation, extraction method, inverse normalization, thin features and gaps to verify at each stage>`
 - Authorized outputs: `<supported patches, inferred fills, closure policy and permissible repairs>`
 - Acceptance: `<surface and completeness checks, free space, independent views, sections and delivery revision>`
 
@@ -2001,6 +2004,7 @@ Keep only when `image-based-model-fitting` is active. Requires the active `camer
 - Intended operation: `<inspection or authorized changes, candidate, evaluation stage and image registration>`
 - Constraints and alternatives: `<fixed controls, variable parameters, bounds, priors, shape families and unresolved properties>`
 - Observations: `<named features, visible intervals, visibility conflicts, fit inputs and withheld checks>`
+- For a connected structure: `<section stations, shared axes and planes, branch order, phase and disputed constraints>`
 - Acceptance: `<local residuals, uncertainty, section and gap checks, changes requiring new evidence>`
 
 ## Blender Hard Surface Profile
@@ -2012,6 +2016,7 @@ Keep only when `blender-hard-surface` is active. Requires the active `blender_mo
 - Silhouette, section, shading and tessellation criteria: `<project-specific / unknown / not applicable>`
 - Approved evaluated mesh, bake and delivery checks: `<project-specific / unknown / not applicable>`
 - Critical roots, transitions, ends, openings, asymmetric details and repeat exceptions: `<when applicable>`
+- For recovered profiles: `<datum mapping, section orientation, supported footprint and editable controls>`
 
 ## Mechanical CAD Profile
 
@@ -2020,6 +2025,7 @@ Keep only when `mechanical-cad` is active. Requires the active `mechanical_geome
 - Active rule/skill: `mechanical_cad.md + mechanical-cad`
 - Native system, version, kernel, units and authoritative model: `<project-specific / unknown / not applicable>`
 - Parameters, design configurations and rebuild checks: `<project-specific / unknown / not applicable>`
+- For reverse engineering: `<support surfaces, trim loops, adjacency, unresolved ends and authorized edit tests>`
 - Exchange formats, healing authorization and mesh deviation limits: `<project-specific / unknown / not applicable>`
 
 ## Mechanical Assemblies Profile
@@ -2029,6 +2035,7 @@ Keep only when `mechanical-assemblies` is active. Requires the active `mechanica
 - Active rule/skill: `mechanical_assemblies.md + mechanical-assemblies`
 - Component revisions, configurations and fixed frame: `<project-specific / unknown / not applicable>`
 - Joints, limits, coupled motion and intentional contacts: `<project-specific / unknown / not applicable>`
+- For multi-state views: `<fixed anchors, local part frames, observed poses, variant and deformation exclusions>`
 - Clearance requirements, uncertainty, inspection method and coverage: `<project-specific / unknown / not applicable>`
 
 ## ESKD Drawings Profile
@@ -2086,6 +2093,7 @@ Keep only when `blender-materials-texturing` is active. This profile requires th
 
 - Blender materials/texturing enabled: `<yes/no>`
 - Blender lookdev render engine: `<Cycles / Eevee / mixed / project-specific / none>`
+- For photographic texture transfer: `<registered sources, visibility, seam/lighting treatment, permitted fills and verification>`
 - Material authoring baseline: `<Principled BSDF / project-specific node groups / mixed / none>`
 - Texture source/output roots: `<paths / project-specific / none>`
 - Color-management policy: `<project-specific / none>`

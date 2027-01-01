@@ -135,6 +135,9 @@ class ContourTests(Diagnostic):
 
     def test_documented_example_measures_segments_and_ignores_vertex_density(self):
         result = self.invoke(CONTOURS, self.data)["pairs"][0]
+        self.assertEqual(result["ordered_max_px"], 3)
+        self.assertEqual(result["length_delta_px"], 0)
+        self.assertEqual(result["projected_path"], {"status": "simple"})
         for key in ("observed_to_projected", "projected_to_observed"):
             stats = result[key]
             self.assertEqual(stats["samples"], 9)
@@ -168,7 +171,50 @@ class ContourTests(Diagnostic):
         self.assertEqual(outer["observed_to_projected"]["samples"], 40)
         self.assertEqual(outer["observed_to_projected"]["max_px"], 0)
         self.assertNotIn("start_error_px", outer)
+        self.assertNotIn("ordered_max_px", outer)
+        self.assertEqual(outer["projected_path"]["status"], "simple")
         self.assertEqual(hole["projected_to_observed"]["max_px"], 10)
+
+    def test_retraced_segment_is_invisible_to_nearest_distance_in_both_directions(self):
+        self.row.update(observed=[[0, 0], [100, 0]],
+                        projected=[[0, 0], [80, 0], [20, 0], [100, 0]])
+        for step in (1, 500):
+            self.data["step_px"] = step
+            row, = self.invoke(CONTOURS, self.data)["pairs"]
+            for name in ("observed_to_projected", "projected_to_observed"):
+                self.assertAlmostEqual(row[name]["max_px"], 0)
+            self.assertEqual(row["length_delta_px"], 120)
+            self.assertEqual(row["projected_path"], dict(status="retrace", segments=[0, 1]))
+            self.assertAlmostEqual(row["ordered_max_px"], 80 - 100 * 80 / 220)
+
+    def test_open_order_is_symmetric_and_does_not_depend_on_vertex_density(self):
+        a = [[0, 0], [4, 0], [4, 3]]
+        b = [[0, 0], [2, 0], [4, 0], [4, 2], [4, 3]]
+        for obs, pred, error in ((a, b, 0), (b, a, 0), (a, b[::-1], 5)):
+            self.row.update(observed=obs, projected=pred)
+            pair, = self.invoke(CONTOURS, self.data)["pairs"]
+            self.assertAlmostEqual(pair["ordered_max_px"], error)
+            self.assertEqual(pair["projected_path"]["status"], "simple")
+
+    def test_crossing_touch_and_retrace_at_loop_seam(self):
+        for closed, points, status in (
+            (True, [[0, 0], [2, 2], [0, 2], [2, 0]], "self_contact"),
+            (False, [[0, 0], [2, 0], [2, 2], [1, 0]], "self_contact"),
+            (True, [[0, 0], [2, 0], [2, 2], [1, 0]], "retrace"),
+            (False, [[0, 0], [2, 0], [1, 0.001], [0, 0.001]], "simple"),
+            (False, [[0, 0], [1, 0], [2, 0], [3, 0]], "simple"),
+        ):
+            self.row.update(closed=closed, observed=points, projected=points[::-1])
+            pair, = self.invoke(CONTOURS, self.data)["pairs"]
+            for side in ("observed_path", "projected_path"):
+                self.assertEqual(pair[side]["status"], status)
+
+    def test_large_unequal_paths_keep_linear_diagnostics_without_claiming_simplicity(self):
+        self.data["step_px"] = 2000
+        self.row.update(observed=[[x, 0] for x in range(1501)], projected=[[0, 0], [1500, 0]])
+        pair, = self.invoke(CONTOURS, self.data)["pairs"]
+        self.assertEqual(pair["observed_path"]["status"], "nonadjacent_unchecked")
+        self.assertAlmostEqual(pair["ordered_max_px"], 0)
 
     def test_short_excursion_between_uniform_samples(self):
         self.row.update(observed=[[0, 0], [4, 0]], projected=[[0, 0], [2, 1], [4, 0]])

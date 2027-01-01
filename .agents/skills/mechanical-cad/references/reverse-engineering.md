@@ -1,0 +1,21 @@
+# From image or scan constraints to an editable part
+
+Use the supplied and checked datum frame, units and feature evidence. Apply camera or meshing procedures only when active and needed. Choose the output explicitly. Analytic patches, a valid solid and a replayable feature program answer different requests.
+
+## Recover a boundary
+
+1. **Segment by physical change.** Group samples by supporting views, normals, curvature, breaks and known sections. Mark missing returns, blends, machining boundaries and scan edges separately. Split touching components. A visible painted line is insufficient reason to split a face. Keep the local fit uncertainty and support extent.
+2. **Fit underlying surfaces.** Compare planes, cylinders, cones, surfaces of revolution and free patches as justified. Use independent sections to test radius, centre, taper and offset. A short arc may fit several radii. Jointly impose parallelism, tangency or coincidence only where established. Preserve alternatives for weakly constrained regions. Avoid extending the fitted support into blind areas as observed material.
+3. **Determine the trims.** Intersect candidate surfaces and retain bounded portions consistent with visible material, endpoints and neighbouring faces. In near-tangent cases test intersection sensitivity. Derive corresponding edge curves on both faces, connect ordered outer and inner wires in each face domain and check curve agreement in 3D within the stated kernel tolerance. Handle seams on periodic surfaces explicitly. The same cylinder can describe a boss or a bore.
+4. **Build adjacency.** Check loop closure, corner incidences, opposite uses of shared regular edges on an oriented manifold shell, face orientation and material side. Investigate free edges, multiple ownership, slivers, self-interference and gaps. Treat periodic seams and degenerate poles according to the actual kernel. Do not silently enlarge sewing tolerances until a gap closes.
+5. **Choose the editable representation.** For a feature history, express the supported surfaces as stable profiles, revolutions, extrusions, cuts and blends. If only a surface is established, return the supported patch or a clearly approved closure. Apply [rebuild and exchange checks](parametric-and-exchange.md) to the actual result.
+
+## Challenge the inference
+
+For a counterbore, track the entry cylinder, annular shoulder, second cylinder and terminal condition. Test a blind floor against a through exit with an independent section or clear ray. Two accurate radii can still give an inverted shoulder, a filled channel or the wrong side of material. Inspect adjacency at both ends. In a permitted copy, change the shoulder depth within the supported design range. Verify the stationary entry and unrelated datums, remaining wall, neighbouring features and actual passage. Restore the parameter and compare the rebuilt baseline. Report unavailable checks.
+
+## Where automated proposals enter
+
+- [Point2CAD](https://arxiv.org/abs/2312.04962) illustrates recovering surfaces and boundaries from points. [BrepGaussian](https://arxiv.org/html/2602.21105v1) starts from views. Inspect the actual [surface fitting implementation](https://github.com/yjx2851/BrepGaussian/blob/7e8619d9cd4f435b932d334f511560adf4a1aba7/BRep/surface_fitting_pipeline.py), supported primitives and emitted representation. A set of triangulated patches still requires topology and solid checks.
+- [CAD-Recode](https://arxiv.org/abs/2412.14042) proposes construction code from points. Inspect generated programs as untrusted outputs. No execution, macro import or changes to project generators follow from requesting an inspection. For an authorized rebuild verify the actual feature dependencies, numerical values and result. Test frequent nominal values against original measurements, especially with methods trained on synthetic renders. [RealCAD](https://arxiv.org/abs/2608.30617) discusses synthetic-to-real transfer.
+- With a retrieved analogue, for example [ROCA](https://arxiv.org/abs/2112.01988) or [Vid2CAD](https://arxiv.org/abs/2012.04641), check version, handedness and local differences after constrained alignment. Nonuniform rescaling can erase evidence of a wrong variant. Keep borrowed topology and dimensions traceable.
