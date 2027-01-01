@@ -12,6 +12,12 @@ A native CAD document can preserve sketches, feature dependencies and design con
 4. For sheet metal identify the referenced surface, thickness, inside radius, bend direction, relief and corner treatment. Under a chosen neutral-axis convention the bend allowance is `|angle in radians| × (inside radius + K × thickness)`. K, tooling, material, grain and springback require a supported process basis. Never release a flat pattern from an unverified visual bend. Compare folded and unfolded lengths at the correct tangency points.
 5. Where allowed, vary controlling parameters within their design envelope, recompute from a clean state and examine the feature tree, sketch status, solids, assembly mates and attached dimensions. Restore and verify the original revision. During read-only review use existing results or independent non-mutating inspection and list untested cases.
 
+## Recover editable features from image or scan evidence
+
+Use datum planes, axes and section stations to drive the native model. Record the estimated interval, source revision and unit for each fit. Distinguish dimensions the project controls from measured deviations, current wear and assumptions. Preserve separate hypotheses for taper versus perspective and blind versus through features. A fully constrained sketch can encode an unsupported choice.
+
+For an inferred circular seat, compare visible arcs in the supported plane and test the axis on another section. Build the shoulder and relief as separate features if supported. Check the rebuilt B-Rep for face type, true axis, end conditions, wall thickness and contact at the stated pose. Reproject sampled analytic boundaries under the verified camera. Recheck after parameter changes and separately after tessellation or exchange. Do not turn fitted scan scatter into a manufacturing tolerance.
+
 ## Validate the actual handoff
 
 - Native checks include closed and oriented shells for solids, invalid edges/faces, self-interference, tolerances in model units and body count. Include a separate intersection check where the kernel's validity checker lacks coverage. Check sections and critical radii. Mass needs supported density and scope. Volume agreement alone can hide a relocated feature.

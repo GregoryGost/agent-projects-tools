@@ -5,3 +5,13 @@
 - For instances inspect evaluated occurrences and their own transforms. Include realized and unrealized procedural components as required. Never multiply the object transform twice. Missing or excluded occurrences invalidate a whole-assembly dimension. Do not realize or apply modifiers to the source as an inspection shortcut.
 - For image comparison match the original projection type, camera parameters, shifts, pixel aspect, resolution percentage, render crop, coordinate origin and distortion treatment. Test positive depth, visibility and occlusion before scoring landmarks. Record signed screen displacement and which correspondences were withheld.
 - The optional `scripts/measure_geometry.py` reports one evaluated mesh component, world-axis bounds, boundary and multi-face edge counts and optional point spans in millimetres. See [input and limitations](measurement-helper.md). It does not infer a CAD dimension, enumerate occurrences or read a different session.
+
+## Transfer and verify an external camera
+
+For a world-to-camera rotation R and translation t using right, down, forward axes in the **same world frame and units**, the Blender camera looks down local -Z with local +Y up. Its world rotation is `Rᵀ diag(1,-1,-1)` and location `-Rᵀt`. Treat the world alignment and scale separately. For a parented or constrained camera verify the evaluated world transform. Avoid assigning the world matrix as a local pose.
+
+1. For a rectified perspective view match field of view, sensor fit, lens shift, pixel aspect and actual output dimensions. Account separately for render region, postprocessing, compositor and crop. Do not copy focal length in pixels into a millimetre field.
+2. In the actual `bpy` runtime check [world_to_camera_view](https://docs.blender.org/api/5.2/bpy_extras.object_utils.html) or the verified equivalent with evaluated camera and world points. For a full W by H frame with bottom-left normalized coordinates (x,y), top-left edge coordinates are `(W x, H (1-y))`. Subtract 0.5 on both axes for first centre (0,0). At 1600 × 1200, (0.25,0.75) maps to (400,300) or (399.5,299.5) respectively.
+3. Compare the principal ray, two distinct axis offsets and near/far points against independent projections. Check depth sign, clipping, render visibility and occlusion separately. A viewport ray may use different geometry or exclusions from the final image. In review use the existing state and report missing evidence without changing the scene.
+
+Verify [camera settings](https://docs.blender.org/manual/en/5.3/render/cameras.html), [evaluated data](https://docs.blender.org/api/5.3/bpy.types.Depsgraph.html) and the [source pose convention](https://colmap.github.io/format.html) against the selected versions.

@@ -34,7 +34,7 @@ Load:
 
 - `references/topology-modifiers-and-transforms.md`.
 - `references/normals-uv-and-lod.md`.
-- [Mechanical mesh checks](references/mechanical-assets.md).
+- [Mechanical mesh checks and scan transfer](references/mechanical-assets.md).
 - `references/official-sources.md`.
 
 ## Modeling decisions

@@ -19,6 +19,9 @@ class ProfileTests(unittest.TestCase):
         for key, base in {
             "mechanical-geometry": None,
             "reference-reconstruction": "mechanical-geometry",
+            "camera-geometry": "reference-reconstruction",
+            "photogrammetric-meshing": "camera-geometry",
+            "image-based-model-fitting": "camera-geometry",
             "mechanical-cad": "mechanical-geometry",
             "mechanical-assemblies": "mechanical-geometry",
             "eskd-drawings": None,
@@ -38,6 +41,19 @@ class ProfileTests(unittest.TestCase):
                 self.assertIn(f"- `{key}`\n", template)
                 meta = (SKILLS / key / "agents/openai.yaml").read_text(encoding="utf-8")
                 self.assertIn(f"Use ${key} ", meta)
+
+    def test_photo_profiles_are_selectable_and_documented(self):
+        template = (ROOT / ".agents/project.template.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        rules, = (line for line in template.splitlines() if line.startswith("- Mechanical and drawing rules:"))
+        skills, = (line for line in template.splitlines() if line.startswith("- Mechanical and drawing skills:"))
+        for key in ("camera-geometry", "photogrammetric-meshing", "image-based-model-fitting"):
+            with self.subTest(key=key):
+                rule = key.replace("-", "_") + ".md"
+                self.assertIn(rule, rules.split(" / "))
+                self.assertIn(key, skills.split(" / "))
+                self.assertIn(f"(.agents/rules/{rule})", readme)
+                self.assertIn(f"(.agents/skills/{key}/SKILL.md)", readme)
 
     def test_role_bindings_and_domain_table(self):
         roles = json.loads((ROOT / ".agents/roles/manifest.json").read_text(encoding="utf-8"))

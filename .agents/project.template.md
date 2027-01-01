@@ -356,6 +356,9 @@ Selection examples:
 - `blender-modeling`
 - `mechanical-geometry`
 - `reference-reconstruction`
+- `camera-geometry`
+- `photogrammetric-meshing`
+- `image-based-model-fitting`
 - `blender-hard-surface`
 - `mechanical-cad`
 - `mechanical-assemblies`
@@ -435,7 +438,7 @@ List only additional rule files active in this project.
 - Simulation rules: `<simulation_core.md / simulation_validation.md / vehicle_dynamics.md / tire_dynamics.md / powertrain_simulation.md / terrain_simulation.md / none>`
 - Unreal Engine rules: `<unreal_core.md / unreal_build.md / unreal_cpp.md / unreal_gameplay.md / unreal_editor.md / unreal_blueprints.md / unreal_testing.md / unreal_mcp.md / unreal_networking.md / unreal_gas.md / unreal_ui.md / unreal_rendering.md / unreal_animation.md / unreal_physics.md / unreal_ai.md / unreal_world.md / unreal_performance.md / none>`
 - DCC/asset rules: `<blender_core.md / blender_modeling.md / blender_materials_texturing.md / blender_rigging_animation.md / blender_mcp.md / blender_unity.md / blender_unreal.md / none>`
-- Mechanical and drawing rules: `<mechanical_geometry.md / reference_reconstruction.md / blender_hard_surface.md / mechanical_cad.md / mechanical_assemblies.md / eskd_drawings.md / none>`
+- Mechanical and drawing rules: `<mechanical_geometry.md / reference_reconstruction.md / camera_geometry.md / photogrammetric_meshing.md / image_based_model_fitting.md / blender_hard_surface.md / mechanical_cad.md / mechanical_assemblies.md / eskd_drawings.md / none>`
 - Framework rules: `<fastify.md / vue3_typescript_vite.md / vue_svg_graphics.md / vue_router.md / pinia.md / vueuse.md / none / other>`
 - Node-RED rules: `<node_red_contrib.md / node_red_contrib_testing.md / none>`
 - Styling rules: `<css.md / css_animation.md / tailwind_css.md / scss_styling.md / none>`
@@ -475,7 +478,7 @@ List only reusable skills active in this project.
 - Simulation skills: `<simulation-core / simulation-validation / vehicle-dynamics / tire-dynamics / powertrain-simulation / terrain-simulation / none>`
 - Unreal Engine skills: `<unreal-core / unreal-build / unreal-cpp / unreal-gameplay / unreal-editor / unreal-blueprints / unreal-testing / unreal-mcp / unreal-networking / unreal-gas / unreal-ui / unreal-rendering / unreal-animation / unreal-physics / unreal-ai / unreal-world / unreal-performance / none>`
 - DCC/asset skills: `<blender-core / blender-modeling / blender-materials-texturing / blender-rigging-animation / blender-mcp / blender-unity / blender-unreal / none>`
-- Mechanical and drawing skills: `<mechanical-geometry / reference-reconstruction / blender-hard-surface / mechanical-cad / mechanical-assemblies / eskd-drawings / none>`
+- Mechanical and drawing skills: `<mechanical-geometry / reference-reconstruction / camera-geometry / photogrammetric-meshing / image-based-model-fitting / blender-hard-surface / mechanical-cad / mechanical-assemblies / eskd-drawings / none>`
 - Framework skills: `<fastify-expert / vue3-typescript-vite-expert / vue-svg-graphics-expert / vue-router-expert / pinia-expert / vueuse-expert / none>`
 - Node-RED skills: `<node-red-contrib-expert / node-red-contrib-testing / none>`
 - Styling skills: `<css-expert / css-animation-expert / tailwind-expert / scss-expert / none>`
@@ -1969,6 +1972,36 @@ Keep only when `reference-reconstruction` is active. Requires the active `mechan
 - Permitted departures from the original, including artistic or game simplifications, authority and scope: `<when applicable>`
 - Visibility limits, alternative interpretations and treatment of unknowns: `<when applicable>`
 - Evidence for both directions of comparison and for affected properties after changes: `<when applicable>`
+
+## Camera Geometry Profile
+
+Keep only when `camera-geometry` is active. Requires the active `reference_reconstruction.md + reference-reconstruction` pair and its dependencies.
+
+- Active rule/skill: `camera_geometry.md + camera-geometry`
+- Image sources and grid transformations: `<originals, orientation, crop, resampling, valid region and pixel convention>`
+- Calibration and pose: `<projection, lens treatment, camera groups, world frame, axis directions, version and units>`
+- Measurements and unknowns: `<planar or spatial controls, parallax, independent scale checks, weak directions and uncertainty>`
+- Allowed tools, verification points and withheld observations: `<project-specific or unavailable>`
+
+## Photogrammetric Meshing Profile
+
+Keep only when `photogrammetric-meshing` is active. Requires the active `camera_geometry.md + camera-geometry` pair and its dependencies.
+
+- Active rule/skill: `photogrammetric_meshing.md + photogrammetric-meshing`
+- Subject and coverage: `<rigid subsets, registered images, masks, depth definition, visibility and excluded regions>`
+- Method and resolution: `<solver version, parameters, sampling limits, scale and reproducible settings>`
+- Authorized outputs: `<supported patches, inferred fills, closure policy and permissible repairs>`
+- Acceptance: `<surface and completeness checks, free space, independent views, sections and delivery revision>`
+
+## Image-Based Model Fitting Profile
+
+Keep only when `image-based-model-fitting` is active. Requires the active `camera_geometry.md + camera-geometry` pair and its dependencies.
+
+- Active rule/skill: `image_based_model_fitting.md + image-based-model-fitting`
+- Intended operation: `<inspection or authorized changes, candidate, evaluation stage and image registration>`
+- Constraints and alternatives: `<fixed controls, variable parameters, bounds, priors, shape families and unresolved properties>`
+- Observations: `<named features, visible intervals, visibility conflicts, fit inputs and withheld checks>`
+- Acceptance: `<local residuals, uncertainty, section and gap checks, changes requiring new evidence>`
 
 ## Blender Hard Surface Profile
 

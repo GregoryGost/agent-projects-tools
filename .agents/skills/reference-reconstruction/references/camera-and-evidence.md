@@ -11,6 +11,13 @@ Keep an original ID, reliable date or range, archive/page or file locator, insta
 | Several views with known 3D points | Estimate each camera against 3D–2D correspondences, check alternatives and positive depth | Planar ambiguity, weak baseline, reused fitting data |
 | Overlapping images of one rigid instance | SfM and dense reconstruction with independent scale and check distances | Repetition, glare, weak texture, moving linkages and mixed variants |
 
+## Route and holdout procedure
+
+1. Decide what would discriminate each disputed property. Before estimating cameras, tracing training masks or choosing a shape, separate solution inputs from observations reserved for evaluation. Record the original plus landmark in `origin`, the precise `property` and the current `revision` using [feature coverage](feature-coverage.md). Track shared exposure, lens and scale separately. Renaming a crop does not create a new control.
+2. When active, use `camera-geometry` to recover or verify measurement rays and coordinates. For isolated views choose supported planes, axes and sections. For a registered, sufficiently covered rigid subset an active `photogrammetric-meshing` can supply measured patches. Use an active `image-based-model-fitting` to compare an existing result or to fit permitted parameters with or without a scan. Stay within the active scope for simpler tasks.
+3. For an unseen view needing a pose, register on unrelated stable anchors. Count those anchors as fit. Withhold the disputed landmarks and disclose shared camera errors. A reviewer with fresh context can still inherit the author's calibration bias.
+4. If a reserved observation informs a correction, threshold, rejection policy, camera, scale or choice of model family, record it as `fit` for the affected revision. Recheck with untouched evidence or report the result as unvalidated. Keep the failed prediction in the history. Reusing the same observation to show that a change helped is a regression check only.
+
 ## Practical sequence
 
 1. Preserve original pixel coordinates. Account for EXIF orientation, later resizing, cropping, pixel aspect and distortion. Compare in one defined image space. Do not undistort twice. A crop can move the principal point. Do not transfer a phone's nominal focal length directly to an unknown crop.

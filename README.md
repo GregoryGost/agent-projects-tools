@@ -696,6 +696,9 @@ Unity CLI может одной командой затрагивать прое
 | --- | --- | --- |
 | [mechanical_geometry.md](.agents/rules/mechanical_geometry.md) + [mechanical-geometry](.agents/skills/mechanical-geometry/SKILL.md) | Единицы, базы, происхождение и неопределённость размеров | Нет |
 | [reference_reconstruction.md](.agents/rules/reference_reconstruction.md) + [reference-reconstruction](.agents/skills/reference-reconstruction/SKILL.md) | Реконструкция по фотографиям и неполным чертежам | `mechanical-geometry` и его правило |
+| [camera_geometry.md](.agents/rules/camera_geometry.md) + [camera-geometry](.agents/skills/camera-geometry/SKILL.md) | Калибровка, проверка камер, масштаб и пространственные ориентиры | `reference-reconstruction` и его правило |
+| [photogrammetric_meshing.md](.agents/rules/photogrammetric_meshing.md) + [photogrammetric-meshing](.agents/skills/photogrammetric-meshing/SKILL.md) | Восстановление поверхности по снимкам, силуэтам и картам глубины | `camera-geometry` и его правило |
+| [image_based_model_fitting.md](.agents/rules/image_based_model_fitting.md) + [image-based-model-fitting](.agents/skills/image-based-model-fitting/SKILL.md) | Сравнение модели с фотографиями и подбор параметров формы | `camera-geometry` и его правило |
 | [blender_hard_surface.md](.agents/rules/blender_hard_surface.md) + [blender-hard-surface](.agents/skills/blender-hard-surface/SKILL.md) | Hard surface, фаски, булевы операции и контроль бликов | `blender-modeling` и его правило |
 | [mechanical_cad.md](.agents/rules/mechanical_cad.md) + [mechanical-cad](.agents/skills/mechanical-cad/SKILL.md) | Параметрические детали, твёрдые тела и обмен CAD | `mechanical-geometry` и его правило |
 | [mechanical_assemblies.md](.agents/rules/mechanical_assemblies.md) + [mechanical-assemblies](.agents/skills/mechanical-assemblies/SKILL.md) | Сопряжения, зазоры, сборка и совместное движение | `mechanical-geometry` и его правило |
@@ -708,6 +711,17 @@ Unity CLI может одной командой затрагивать прое
 - Для сетки в Blender добавьте цепочку hard surface. Для параметрической детали выберите `mechanical-cad`. При совместной работе определите, где хранятся исходные размеры и какие представления пересобираются.
 - При проверке крепления в сборке добавьте `mechanical-assemblies`. Проверьте оси, зазоры и совместные положения. Подключайте материалы, анимацию и обмен с игровым движком по задаче.
 - Для выпуска листов подключите `eskd-drawings`. Можно начать с чертежа без 3D. При изменении модели повторно проверьте затронутые виды, размеры, листы и файлы выдачи. Пример выбора редакций для РФ приведён [в карте стандартов](.agents/skills/eskd-drawings/references/standards.md).
+
+### От фотографий к сетке
+
+Для анализа происхождения и совместимости снимков достаточно базовой пары `mechanical-geometry` и зависящей от неё `reference-reconstruction`. Для расчёта или проверки камер добавьте `camera-geometry`. Укажите исходные кадры, преобразования пикселей, единицы, опоры масштаба и наблюдения, оставленные для проверки. При отсутствии масштаба сохраните относительные размеры.
+
+Дальше выберите нужную ветвь. Каждая требует `camera-geometry` со всей цепочкой зависимостей. Можно подключить обе, если для части объекта есть скан, а затем нужна редактируемая модель.
+
+- **Несколько архивных ракурсов или проверка готовой модели.** Подключите `image-based-model-fitting`. Сравните отдельно оси, видимые кромки, сечения и просветы. При ревью сохраните исходное положение камер и геометрию. Для подбора формы заранее определите разрешённые параметры и независимые проверки. Если проверка подсказала правку, учтите её при подборе и оставьте для нового результата другое наблюдение.
+- **Серия снимков одного неподвижного объекта.** Подключите `photogrammetric-meshing`. Проверьте перекрытие, смещение камер и видимость каждого участка. Сопоставьте поверхность с исходными наблюдениями до и после фильтрации. Отметьте достроенные участки. Если силуэты ограничивают только наружный объём, глубина скрытой выемки останется неизвестной.
+
+Два необязательных инструмента работают на стандартной библиотеке Python. [Проектор точек](.agents/skills/camera-geometry/references/image-coordinates.md) выдаёт пары для `reference_comparison.py` и отдельно перечисляет пропуски. [Сравнение контуров](.agents/skills/image-based-model-fitting/references/feature-residuals.md) измеряет отклонения видимых дуг в обоих направлениях. Примеры входных данных и коды завершения приведены по ссылкам. Установку программ, загрузку снимков во внешние сервисы и создание чертежей эти профили сами по себе не разрешают.
 
 ### Независимая проверка моделей
 

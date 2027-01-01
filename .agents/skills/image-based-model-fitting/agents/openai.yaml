@@ -1,0 +1,4 @@
+interface:
+  display_name: "Image-Based Model Fitting"
+  short_description: "Fit editable geometry to images and test local errors"
+  default_prompt: "Use $image-based-model-fitting to compare named visible features in photographs and, when authorized, fit editable shapes while preserving independent checks."

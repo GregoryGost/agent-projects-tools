@@ -1,0 +1,4 @@
+interface:
+  display_name: "Camera Geometry"
+  short_description: "Recover cameras and verify sparse 3D measurements"
+  default_prompt: "Use $camera-geometry to recover or check cameras, scale and sparse geometry against independent constraints and report ambiguous directions."
