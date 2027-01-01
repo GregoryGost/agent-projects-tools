@@ -1,0 +1,4 @@
+interface:
+  display_name: "Photogrammetric Meshing"
+  short_description: "Reconstruct surfaces and verify photographic support"
+  default_prompt: "Use $photogrammetric-meshing to select a reconstruction method, build supported surface patches and distinguish observed geometry from inferred fills."

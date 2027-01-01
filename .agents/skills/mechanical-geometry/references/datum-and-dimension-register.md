@@ -34,6 +34,10 @@ Use the same register, frame and revision. Split only properties that could chan
 
 For changes compare old and new sections on the same references. Preserve the distinction between an approved substitute for a particular output and the original property. A visual approximation at a hidden tip cannot settle the fit at the seat.
 
+## Shared scale example
+
+Suppose a reference was entered as 102 mm instead of 100 mm in an otherwise exact similarity reconstruction. Spans of 50 and 200 mm become 51 and 204 mm. The ratio remains 1:4. A mating part reconstructed from the same reference may appear to agree. Record the shared scale source once, mark all dependent values and test against a separately measured length. Correct the common transform before adjusting individual features. Recheck affected origins, pitches, clearances and any derivative issued from the old scale.
+
 ## Review decisions
 
 - Keep reported precision separate from storage precision, measurement uncertainty, modeling deviation and manufacturing limits. Do not add independent-looking errors in quadrature without a justified error model. Remeasure against independent anchors where a shared scale bias could cancel in ratios.

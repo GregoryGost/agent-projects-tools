@@ -33,7 +33,7 @@ Read the relevant procedures before acting.
 - `references/context-modes-mesh-and-undo.md`.
 - `references/files-transforms-and-evaluation.md`.
 - `references/review-checklist.md`.
-- [Measured geometry and session identity](references/mechanical-assets.md).
+- [Measured geometry, camera transfer and session identity](references/mechanical-assets.md).
 - `references/official-sources.md`.
 
 ## Baseline

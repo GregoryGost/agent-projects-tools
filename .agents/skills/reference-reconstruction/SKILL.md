@@ -26,4 +26,8 @@ The mutual `reference_reconstruction.md ↔ reference-reconstruction` pair is in
 4. For authorized construction, verify the envelope, interfaces, axes, patterns and section changes before fine detail. Back-project into each usable original at matching resolution and crop. Test sensitivity to picking, distortion and scale.
 5. Account for the original properties in the result. Inspect the result afresh for unsubstantiated forms and missing space. Compare affected properties again after changes. Report local signed errors, decisions, dependencies, unresolved alternatives and the next discriminating measurement.
 
+## Optional routes
+
+Use the [route and holdout procedure](references/camera-and-evidence.md) before numerical work. When independently active, choose `camera-geometry` for camera transfer, scale or sparse geometry, `photogrammetric-meshing` for supported surface patches and `image-based-model-fitting` for comparison or permitted adjustment of an editable form. The last two can be selected independently. Source identification and a qualitative inventory need no solver.
+
 Use the existing report or register. The optional `scripts/reference_comparison.py` measures already paired points. The optional `scripts/reference_coverage.py` checks declared correspondences and their provenance. Neither judges the images. Use mesh, CAD, assembly and drawing workflows only where active.

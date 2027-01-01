@@ -35,6 +35,12 @@ Choose a representative difficult junction first. Inspect the base, an intermedi
 
 Compare equivalent sections at the relevant stack stages. Check the last Array occurrence and any skipped positions, the Mirror seam and unmatched features, Boolean openings, Bevel runout and Solidify's inner clearance. Inspect the realized or instanced result required for delivery. During read-only review use available states and permitted in-memory inspection. Request missing diagnostics instead of changing the scene.
 
+## From projected sections to an editable stack
+
+For a cast rib, establish the seat and root footprint, take transverse sections at the root, a transition and the end, and inspect the adjacent void. Keep any unsupported back profile separate from measured controls. Build the major form before cutters, blends and local shading. Preserve constraints for a later change in height or draft.
+
+For a stepped bore, control axis, entry diameter, ledge, depth and exit separately. Match rim projections against visible arcs. A perspective ellipse centre is generally displaced from the projected axis point. Check cutter extents, web thickness and the opposite face after each Boolean. Compare the same camera and sections before and after the bevel. If a highlight aligns but a gap vanishes, inspect evaluated geometry and identify the first failing stage.
+
 ## Acceptance views
 
 Inspect neutral orthographic views and matching perspective, axial and offset sections, grazing reflection strips and wire overlay. Separate a positional gap (G0 failure), tangent break (G1 failure) and curvature discontinuity (G2 failure). A reflection test is qualitative. A tessellated view cannot certify analytic continuity. Require smooth flow only on intended transitions. Use neutral lighting before paint or wear, then inspect at delivery distance and under the final material. Test representative bevel corners and ends of grooves, not just long straight spans.
