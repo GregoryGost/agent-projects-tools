@@ -56,17 +56,28 @@ def check_provenance(data, origins, observations, issues):
     require_fields(data, {"fit_inputs", "origins"})
     require_fields(data["origins"], set(origins))
     used = source_ids(data["fit_inputs"])
+    originals = used.copy()
+    derived = set()
     inputs = {}
     for origin, ids in origins.items():
         record = data["origins"][origin]
         require_fields(record, {"kind", "sources"})
         if record["kind"] not in ("observed", "predicted", "virtual", "synthetic"):
             raise ValueError(f"invalid origin kind for {origin}")
+        if record["kind"] != "observed":
+            derived.add(origin)
         inputs[origin] = source_ids(record["sources"])
         if not inputs[origin]:
             raise ValueError(f"missing original sources for {origin}")
+        originals.update(inputs[origin])
         if any(observations[key]["use"] == "fit" for key in ids):
             used.update(inputs[origin])
+
+    # A known intermediate masquerading as a root can hide a shared input.
+    # Check after reading all declarations, regardless of inventory order.
+    aliases = originals & derived
+    if aliases:
+        raise ValueError(f"derived origins used as original source IDs: {sorted(aliases)}")
 
     # Include every fit first, even one on another property or without a link.
     blocked = set()

@@ -93,6 +93,26 @@ class CoverageTests(unittest.TestCase):
             self.source_example()["origins"]["depth-A"].update(patch)
             self.check(2)
 
+    def test_known_derivatives_cannot_hide_shared_roots(self):
+        for kind in ("predicted", "virtual", "synthetic"):
+            for position in ("depth-A", "B/pad", "fit_inputs"):
+                with self.subTest(kind=kind, position=position):
+                    provenance = self.source_example()
+                    provenance["origins"]["depth-A"]["kind"] = kind
+                    if position == "fit_inputs":
+                        provenance["fit_inputs"].append("depth-A")
+                    else:
+                        provenance["origins"][position]["sources"] = ["depth-A"]
+                    self.data["observations"].reverse()
+                    self.check(2)
+
+    def test_direct_measurement_can_use_its_own_original_id(self):
+        provenance = self.source_example()
+        self.data["observations"][1]["origin"] = "gauge-3"
+        del provenance["origins"]["B/pad"]
+        provenance["origins"]["gauge-3"] = dict(kind="observed", sources=["gauge-3"])
+        self.check(0)
+
     def test_missing_root_and_new_bridge_are_distinct(self):
         self.data["observations"].append(dict(self.obs, id="root", property="rib.root",
                                                origin="section/2"))
