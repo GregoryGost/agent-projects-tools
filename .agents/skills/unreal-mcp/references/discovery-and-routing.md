@@ -1,6 +1,6 @@
 # Identifying an Editor and discovering tools
 
-The experimental Epic server is hosted inside Unreal Editor. Verify its configured local HTTP transport on the client host. Do not equate an ACP adapter for Unreal Assistant with an MCP connection. A configured Codex or Kimi Code entry alone proves neither reachability nor parity. Use the actual client's supported discovery path. Never overwrite an existing client configuration.
+The experimental Epic server is hosted inside Unreal Editor. Verify its configured local HTTP transport on the client host. Do not equate an ACP adapter for Unreal Assistant with an MCP connection. A configured Codex, Kimi Code or Kilo Code entry alone proves neither reachability nor parity. Use the actual client's supported discovery path. Never overwrite an existing client configuration.
 
 When exposed, inspect `initialize` metadata at `_meta["com.epicgames.unrealengine/instance"]` for instance and process IDs, engine and project folders, version, branch and changelist. Otherwise require equivalent trusted session evidence. If two Editors could match, stop writes until resolved. Check active level, PIE context and dirty packages separately.
 

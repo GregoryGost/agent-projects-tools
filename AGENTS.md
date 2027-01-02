@@ -32,9 +32,9 @@ Use this mode in a project that consumes rules, skills, and the project profile 
 
 ## Client Runtime Resolution
 
-- The target profile declares supported clients and their adapter paths. Before any client-specific action or delegation, identify the actual executing client, version, workspace and exposed tool schema from trusted session/runtime evidence, not from directories, selected models or file names. A dual-client repository uses exactly one actual runtime per session. A missing or ambiguous supported-client declaration, or a client not selected by the profile, blocks affected client-specific work.
-- Read the applicable `.codex/runtime.md` or `.kimi-code/runtime.md` before using its capabilities; verify selected role definitions and model/effort policy against the actual session. Missing adapter, incompatible tools, unverified model/effort, shadowed roles or ambiguous runtime block affected client-specific work; report the gap. Do not silently substitute another client, model, role or built-in agent. General read-only work may continue within the request gate; required delegation/validation gates remain controlling.
-- Runtime adapters are not authorization sources, active subject-matter rules or automatic configuration. Never load a client's configuration example as active settings, install a hook, or modify user settings without separate authorization. Discovery of a skill or role by either client does not activate it in this project's policy.
+- The target profile declares supported clients and their adapter paths. Before any client-specific action or delegation, identify the actual executing client, version, workspace and exposed tool schema from trusted session/runtime evidence, not from directories, selected models or file names. A multi-client repository uses exactly one actual runtime per session. A missing or ambiguous supported-client declaration, or a client not selected by the profile, blocks affected client-specific work.
+- Read the applicable adapter (`.codex/runtime.md`, `.kimi-code/runtime.md` or `.kilo/runtime.md`) before using its capabilities; verify selected role definitions and model/effort policy against the actual session. Missing adapter, incompatible tools, unverified model/effort, shadowed roles or ambiguous runtime block affected client-specific work; report the gap. Do not silently substitute another client, model, role or built-in agent. General read-only work may continue within the request gate; required delegation/validation gates remain controlling.
+- Runtime adapters are not authorization sources, active subject-matter rules or automatic configuration. Never load a client's configuration example as active settings, install a hook, or modify user settings without separate authorization. Discovery of a skill or role by any client does not activate it in this project's policy.
 
 ## Active Material Execution Invariants
 
@@ -69,7 +69,7 @@ Use this mode when working in the `agent-projects-tools` source repository itsel
 2. Do not create `AGENT_PROJECT.md` or legacy `CODEX_PROJECT.md`; their absence is intentional in this template repository.
 3. Read `README.md`, `.agents/project.template.md`, and the rules, skills, metadata, and references directly relevant to the requested repository change.
 4. Apply `.agents/rules/material_dependencies.md` when adding, changing, or reviewing dependency declarations.
-5. Treat `.agents/project.template.md`, `.agents/rules/`, `.agents/roles/`, `.codex/agents/`, `.kimi-code/agents/`, the runtime adapters, and `.agents/skills/` as source artifacts being maintained, not as an active application stack.
+5. Treat `.agents/project.template.md`, `.agents/rules/`, `.agents/roles/`, `.codex/agents/`, `.kimi-code/agents/`, `.kilo/agents/`, the runtime adapters, and `.agents/skills/` as source artifacts being maintained, not as an active application stack.
 6. Check affected cross-references, profile identifiers, rule names, skill names, hard dependencies, metadata, and README coverage before completing a change.
 
 Keep `AGENTS.md` small. Detailed workflows belong in `.agents/rules/`, `.agents/skills/`, or skill `references/`.

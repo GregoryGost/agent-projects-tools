@@ -72,6 +72,7 @@ class ProfileTests(unittest.TestCase):
                 self.assertEqual(definitions[key]["codex"]["disable_request_permissions_tool"],
                                  key != "modeler_3d")
                 self.assertEqual(definitions[key]["kimi"]["name"], key.replace("_", "-"))
+                self.assertEqual(definitions[key]["kilo"]["read_only"], key != "modeler_3d")
 
 
 def run_helper(skill, script, data, encoding="utf-8"):

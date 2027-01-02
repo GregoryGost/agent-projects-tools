@@ -19,6 +19,7 @@ class RoleTests(unittest.TestCase):
             "codex": {"model": "verified-model", "effort": "high",
                       "disable_request_permissions_tool": True},
             "kimi": {"name": "test-role"},
+            "kilo": {"read_only": True},
         }
 
     def test_native_round_trip(self):
@@ -32,6 +33,49 @@ class RoleTests(unittest.TestCase):
         self.assertIn("$" + "{base_prompt}", kimi)
         self.assertIn("subagents: []", kimi)
         self.assertTrue(kimi.endswith(body))
+        kilo = definitions[Path(".kilo/agents/test_role.md")]
+        self.assertIn('description: ' + json.dumps(self.role["description"]), kilo)
+        self.assertIn("mode: subagent\npermission:\n  task: deny\n  edit: deny\n  bash: deny\n", kilo)
+        self.assertTrue(kilo.endswith(body))
+
+    def test_kilo_policy_is_explicit_and_never_grants_permissions(self):
+        body = "Body\n"
+        role = {**self.role, "kilo": {"read_only": False}}
+        native = render(role, body)[Path(".kilo/agents/test_role.md")]
+        self.assertIn("permission:\n  task: deny\n---\n", native)
+        self.assertNotIn(": allow", native)
+        for policy in (None, {}, {"read_only": 1}, {"read_only": "false"},
+                       {"read_only": True, "model": "unapproved"}):
+            with self.subTest(policy=policy), self.assertRaises(ValueError):
+                render({**role, "kilo": policy}, body)
+
+    def test_kilo_rejects_prompt_substitution(self):
+        for token in ("{file:other.md}", "{env:EXAMPLE}"):
+            with self.subTest(token=token):
+                with self.assertRaises(ValueError):
+                    render(self.role, token + "\n")
+                with self.assertRaises(ValueError):
+                    render({**self.role, "description": token}, "Body\n")
+
+    def test_kilo_covers_every_manifest_role_with_its_canonical_body(self):
+        source = ROOT / ".agents/roles"
+        roles = json.loads((source / "manifest.json").read_text(encoding="utf-8"))["roles"]
+        native = ROOT / ".kilo/agents"
+        self.assertEqual({p.stem for p in native.glob("*.md")}, {r["id"] for r in roles})
+        for role in roles:
+            with self.subTest(role=role["id"]):
+                filename = role["id"] + ".md"
+                text = (native / filename).read_text(encoding="utf-8")
+                header, prompt = text.split("\n---\n", 1)
+                self.assertEqual(json.loads(header.splitlines()[1].removeprefix("description: ")),
+                                 role["description"])
+                self.assertIn("mode: subagent\npermission:\n  task: deny", header)
+                self.assertNotIn("model:", header)
+                self.assertNotIn("variant:", header)
+                self.assertNotIn(": allow", header)
+                self.assertEqual("edit: deny" in header, role["kilo"]["read_only"])
+                self.assertEqual("bash: deny" in header, role["kilo"]["read_only"])
+                self.assertTrue(prompt.endswith((source / filename).read_text(encoding="utf-8")))
 
     def test_bad_mapping(self):
         self.role["kimi"]["name"] = "test_role"
@@ -73,6 +117,11 @@ class RoleTests(unittest.TestCase):
 
     def test_recursive_and_alternate_native_roles_are_rejected(self):
         for relative in (".kimi-code/agents/nested/duplicate.md",
+                         ".kilo/agents/nested/duplicate.md",
+                         ".kilo/agent/test_role.md",
+                         ".kilo/modes/test_role.md",
+                         ".kilocode/agents/test_role.md",
+                         ".kilocode/mode/another-name.md",
                          ".agents/agents/another-name.md",
                          ".agents/agents/nested/duplicate.md"):
             with self.subTest(relative=relative), tempfile.TemporaryDirectory() as temp:
@@ -147,13 +196,18 @@ class MaterialTests(unittest.TestCase):
         manifest = {"roles": [{"id": "test_role", "kimi": {"name": "test-role"},
                                "codex": {"model": "verified-model", "effort": "high"}}]}
         profile = (
-            "| Stable role ID | Codex definition | Codex model / effort | Kimi Code definition | Kimi Code model binding / thinking |\n"
-            "| --- | --- | --- | --- | --- |\n"
-            "| test_role | .codex/agents/test_role.toml | verified-model / high | .kimi-code/agents/test-role.md | <binding> |\n"
+            "| Stable role ID | Codex definition | Codex model / effort | Kimi Code definition | "
+            "Kimi Code model binding / thinking | Kilo Code definition | Kilo Code model binding / variant |\n"
+            "| --- | --- | --- | --- | --- | --- | --- |\n"
+            "| test_role | .codex/agents/test_role.toml | verified-model / high | .kimi-code/agents/test-role.md "
+            "| <binding> | .kilo/agents/test_role.md | <variant> |\n"
         )
         self.assertEqual(role_table_issues(manifest, profile, "profile"), [])
         self.assertTrue(role_table_issues(manifest, profile.replace("/ high", "/ low"), "profile"))
         self.assertTrue(role_table_issues(manifest, profile.replace("test-role.md", "wrong.md"), "profile"))
+        self.assertTrue(role_table_issues(manifest, profile.replace("test_role.md", "test-role.md"), "profile"))
+        for field in ("<binding>", "<variant>"):
+            self.assertTrue(role_table_issues(manifest, profile.replace(field, ""), "profile"))
         self.assertTrue(role_table_issues(manifest, profile + profile.splitlines()[-1], "profile"))
 
     def test_repository_skill_layout(self):
@@ -161,6 +215,8 @@ class MaterialTests(unittest.TestCase):
 
     def test_alternate_flat_and_nested_skill_catalogs(self):
         for relative in (".kimi-code/skills/duplicate/SKILL.md",
+                         ".kilo/skills/duplicate/SKILL.md",
+                         ".kilocode/skill/duplicate/SKILL.md",
                          ".agents/skills/flat.md",
                          ".agents/skills/test-skill/nested/SKILL.md"):
             with self.subTest(relative=relative), tempfile.TemporaryDirectory() as temp:
@@ -178,11 +234,15 @@ class MaterialTests(unittest.TestCase):
         self.assertEqual(config_example_issues(ROOT), [])
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            config = root / ".kimi-code/mcp.json"
-            config.parent.mkdir(parents=True)
-            config.write_text("{}", encoding="utf-8")
-            self.assertTrue(any("active client config" in issue
-                                for issue in config_example_issues(root)))
+            for name in (".kimi-code/mcp.json", "kilo.jsonc", ".kilo/kilo.json",
+                         ".kilocode/opencode.jsonc", "opencode.json"):
+                with self.subTest(config=name):
+                    config = root / name
+                    config.parent.mkdir(parents=True, exist_ok=True)
+                    config.write_text("{}", encoding="utf-8")
+                    self.assertTrue(any("active client config" in issue and str(Path(name)) in issue
+                                        for issue in config_example_issues(root)))
+                    config.unlink()
 
 
 if __name__ == "__main__":
