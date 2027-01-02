@@ -22,6 +22,14 @@ class RoleTests(unittest.TestCase):
             "kilo": {"read_only": True},
         }
 
+    def assert_kilo_permissions(self, text, *, read_only):
+        header, _ = text.split("\n---\n", 1)
+        expected = ["  task: deny", "  board_read: deny", "  board_post: deny"]
+        if read_only:
+            expected.extend(["  edit: deny", "  bash: deny"])
+        self.assertIn("mode: subagent\npermission:\n", header)
+        self.assertCountEqual(header.split("\npermission:\n", 1)[1].splitlines(), expected)
+
     def test_native_round_trip(self):
         body = 'Read AGENTS.md.\nPreserve "quotes" and C:\\path.\nThree quotes: """\n'
         definitions = render(self.role, body)
@@ -35,14 +43,14 @@ class RoleTests(unittest.TestCase):
         self.assertTrue(kimi.endswith(body))
         kilo = definitions[Path(".kilo/agents/test_role.md")]
         self.assertIn('description: ' + json.dumps(self.role["description"]), kilo)
-        self.assertIn("mode: subagent\npermission:\n  task: deny\n  edit: deny\n  bash: deny\n", kilo)
+        self.assert_kilo_permissions(kilo, read_only=True)
         self.assertTrue(kilo.endswith(body))
 
     def test_kilo_policy_is_explicit_and_never_grants_permissions(self):
         body = "Body\n"
         role = {**self.role, "kilo": {"read_only": False}}
         native = render(role, body)[Path(".kilo/agents/test_role.md")]
-        self.assertIn("permission:\n  task: deny\n---\n", native)
+        self.assert_kilo_permissions(native, read_only=False)
         self.assertNotIn(": allow", native)
         for policy in (None, {}, {"read_only": 1}, {"read_only": "false"},
                        {"read_only": True, "model": "unapproved"}):
@@ -69,12 +77,10 @@ class RoleTests(unittest.TestCase):
                 header, prompt = text.split("\n---\n", 1)
                 self.assertEqual(json.loads(header.splitlines()[1].removeprefix("description: ")),
                                  role["description"])
-                self.assertIn("mode: subagent\npermission:\n  task: deny", header)
+                self.assert_kilo_permissions(text, read_only=role["kilo"]["read_only"])
                 self.assertNotIn("model:", header)
                 self.assertNotIn("variant:", header)
                 self.assertNotIn(": allow", header)
-                self.assertEqual("edit: deny" in header, role["kilo"]["read_only"])
-                self.assertEqual("bash: deny" in header, role["kilo"]["read_only"])
                 self.assertTrue(prompt.endswith((source / filename).read_text(encoding="utf-8")))
 
     def test_bad_mapping(self):
@@ -82,22 +88,41 @@ class RoleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             render(self.role, "Body\n")
 
+    def generate_test_roles(self, root):
+        canonical = root / ".agents/roles"
+        canonical.mkdir(parents=True)
+        (canonical / "test_role.md").write_text("Body\n", encoding="utf-8")
+        (canonical / "manifest.json").write_text(json.dumps({
+            "schema_version": 1, "roles": [self.role],
+        }), encoding="utf-8")
+        self.assertEqual(synchronize(root, check=False), [])
+
     def test_drift_detected_without_writes(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            canonical = root / ".agents/roles"
-            canonical.mkdir(parents=True)
-            (canonical / "test_role.md").write_text("Body\n", encoding="utf-8")
-            (canonical / "manifest.json").write_text(json.dumps({
-                "schema_version": 1, "roles": [self.role],
-            }), encoding="utf-8")
-            self.assertEqual(synchronize(root, check=False), [])
+            self.generate_test_roles(root)
             target = root / ".kimi-code/agents/test-role.md"
             target.write_text("changed\n", encoding="utf-8")
             self.assertTrue(synchronize(root, check=True))
             self.assertEqual(target.read_text(encoding="utf-8"), "changed\n")
             self.assertEqual(synchronize(root, check=False), [])
             self.assertEqual(synchronize(root, check=True), [])
+
+    def test_kilo_rejects_missing_or_weakened_board_denials(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.generate_test_roles(root)
+            target = root / ".kilo/agents/test_role.md"
+            original = target.read_text(encoding="utf-8")
+            for tool in ("board_read", "board_post"):
+                for action in (None, "ask", "allow"):
+                    with self.subTest(tool=tool, action=action):
+                        replacement = f"  {tool}: {action}\n" if action else ""
+                        changed = original.replace(f"  {tool}: deny\n", replacement)
+                        target.write_text(changed, encoding="utf-8")
+                        self.assertEqual(synchronize(root, check=True),
+                                         [f"Missing or stale generated role: {target.relative_to(root)}"])
+                        self.assertEqual(target.read_text(encoding="utf-8"), changed)
 
     def test_unlisted_native_role_blocks_generation(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -126,13 +151,7 @@ class RoleTests(unittest.TestCase):
                          ".agents/agents/nested/duplicate.md"):
             with self.subTest(relative=relative), tempfile.TemporaryDirectory() as temp:
                 root = Path(temp)
-                canonical = root / ".agents/roles"
-                canonical.mkdir(parents=True)
-                (canonical / "test_role.md").write_text("Body\n", encoding="utf-8")
-                (canonical / "manifest.json").write_text(json.dumps({
-                    "schema_version": 1, "roles": [self.role],
-                }), encoding="utf-8")
-                self.assertEqual(synchronize(root, check=False), [])
+                self.generate_test_roles(root)
                 extra = root / relative
                 extra.parent.mkdir(parents=True, exist_ok=True)
                 extra.write_text("---\nname: test-role\ndescription: Duplicate\n---\n", encoding="utf-8")

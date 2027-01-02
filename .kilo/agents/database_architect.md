@@ -3,6 +3,8 @@ description: "Read-only principal database architect: independently assess data 
 mode: subagent
 permission:
   task: deny
+  board_read: deny
+  board_post: deny
   edit: deny
   bash: deny
 ---

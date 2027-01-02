@@ -3,6 +3,8 @@ description: "Independent read-only review of form, hard-surface geometry, topol
 mode: subagent
 permission:
   task: deny
+  board_read: deny
+  board_post: deny
   edit: deny
   bash: deny
 ---
