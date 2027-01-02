@@ -3,6 +3,8 @@ description: "Read-only causal failure investigator and factual arbiter: diagnos
 mode: subagent
 permission:
   task: deny
+  board_read: deny
+  board_post: deny
   edit: deny
   bash: deny
 ---

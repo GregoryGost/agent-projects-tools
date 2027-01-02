@@ -3,6 +3,8 @@ description: "Read-only full software architect B: independent, evidence-based s
 mode: subagent
 permission:
   task: deny
+  board_read: deny
+  board_post: deny
   edit: deny
   bash: deny
 ---

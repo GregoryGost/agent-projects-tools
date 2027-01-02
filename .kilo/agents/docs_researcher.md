@@ -3,6 +3,8 @@ description: "Read-only documentation and API research engineer: verify versione
 mode: subagent
 permission:
   task: deny
+  board_read: deny
+  board_post: deny
   edit: deny
   bash: deny
 ---

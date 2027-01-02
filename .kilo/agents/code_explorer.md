@@ -3,6 +3,8 @@ description: "Read-only codebase researcher: verify existing behavior, execution
 mode: subagent
 permission:
   task: deny
+  board_read: deny
+  board_post: deny
   edit: deny
   bash: deny
 ---

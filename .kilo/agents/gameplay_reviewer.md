@@ -3,6 +3,8 @@ description: "Independent read-only assessment of player decisions, controls, fe
 mode: subagent
 permission:
   task: deny
+  board_read: deny
+  board_post: deny
   edit: deny
   bash: deny
 ---

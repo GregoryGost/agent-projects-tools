@@ -3,6 +3,8 @@ description: "Read-only reconstruction analyst for dated references, variants, i
 mode: subagent
 permission:
   task: deny
+  board_read: deny
+  board_post: deny
   edit: deny
   bash: deny
 ---
