@@ -26,6 +26,8 @@ This adapter describes project policy for Kilo Code CLI and VS Code. It targets 
 
 ## Integration checks
 
+Check other project sources for collisions and unexpected access. Kilo can load skills from `.claude/skills/`, import modes from `.kilocodemodes` and read MCP settings from `.kilo/mcp.json` or `.kilocode/mcp.json`. Inspect the effective configuration before relying on a role, skill or tool. Leave existing project settings intact unless changes are authorized.
+
 Use only project-authorized tools and configured MCP connections verified on this host. Check the real tool schema and side effects before each operation. Follow the shared dependency, credential, repository and cleanup rules. No provider, hook, live configuration or MCP server is installed by this adapter.
 
 See [project instructions](https://kilo.ai/docs/customize/agents-md), [skills](https://kilo.ai/docs/customize/skills), [subagents](https://kilo.ai/docs/customize/custom-subagents) and [permissions](https://kilo.ai/docs/customize/agent-permissions).

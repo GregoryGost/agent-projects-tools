@@ -172,6 +172,9 @@ def config_example_issues(root: Path) -> list[str]:
     errors = []
     kilo_configs = [directory / f"{name}.{suffix}" for directory in (Path("."), *KILO_DIRS)
                     for name in ("kilo", "opencode") for suffix in ("json", "jsonc")]
+    # Kilo also imports legacy project modes and MCP servers before merging settings.
+    kilo_configs.append(Path(".kilocodemodes"))
+    kilo_configs.extend(directory / "mcp.json" for directory in KILO_DIRS)
     for path in (".codex/config.toml", ".codex/hooks.json",
                  ".kimi-code/config.toml", ".kimi-code/mcp.json", *kilo_configs):
         if (root / path).exists() or (root / path).is_symlink():
@@ -215,7 +218,8 @@ def skill_layout_issues(root: Path) -> list[str]:
     errors = []
     shared = root / SKILL_ROOT
     alternates = [directory / sub for directory in KILO_DIRS for sub in ("skill", "skills")]
-    for relative in (Path(".kimi-code/skills"), *alternates):
+    # Kilo's external skill scan includes .claude/skills as well as .agents/skills.
+    for relative in (Path(".kimi-code/skills"), Path(".claude/skills"), *alternates):
         alternate = root / relative
         if alternate.is_symlink() or alternate.exists():
             errors.append(f"Unexpected alternate project skill catalog: {relative}")
@@ -241,10 +245,14 @@ def skill_layout_issues(root: Path) -> list[str]:
 
 def validate(root: Path) -> list[str]:
     errors = []
+    adapters = [Path(client) / "runtime.md" for client in (".codex", ".kimi-code", ".kilo")]
+    for path in adapters:
+        if (root / path.parent).is_symlink() or (root / path).is_symlink():
+            return [f"Unexpected symlink in runtime adapter: {path}"]
     mandatory = (
         "AGENTS.md", "README.md", ".agents/project.template.md",
         ".agents/rules/request_routing.md", ".agents/rules/material_dependencies.md",
-        ".agents/rules/subagent_coordination.md", ".codex/runtime.md", ".kimi-code/runtime.md", ".kilo/runtime.md",
+        ".agents/rules/subagent_coordination.md", *adapters,
     )
     for path in mandatory:
         if not (root / path).is_file():
@@ -280,11 +288,19 @@ def validate(root: Path) -> list[str]:
 
     errors.extend(graph_issues(materials))
     source_paths = [root / "AGENTS.md", root / "README.md", root / ".agents/project.template.md"]
-    for folder in (".agents/rules", ".agents/skills", ".agents/roles",
-                   ".codex/agents", ".kimi-code/agents", KILO_ROOT):
+    folders = [".agents/rules", ".agents/skills", ".agents/roles"]
+    # Check discovery directories and generated files before following any of their paths.
+    try:
+        role_errors = synchronize(root, check=True)
+        errors.extend(role_errors)
+        if not role_errors:
+            folders.extend([".codex/agents", ".kimi-code/agents", KILO_ROOT])
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        errors.append(f"Role validation: {error}")
+    for folder in folders:
         source_paths.extend(p for p in (root / folder).rglob("*")
                             if p.is_file() and p.suffix in {".md", ".yaml", ".yml", ".toml", ".json", ".mjs", ".py"})
-    source_paths.extend([root / ".codex/runtime.md", root / ".kimi-code/runtime.md", root / ".kilo/runtime.md"])
+    source_paths.extend(root / path for path in adapters)
     for path in source_paths:
         if not path.is_file():
             continue
@@ -295,7 +311,6 @@ def validate(root: Path) -> list[str]:
             if not (root / ref).is_file():
                 errors.append(f"{rel}: missing material reference {ref}")
     try:
-        errors.extend(synchronize(root, check=True))
         manifest = json.loads((root / ".agents/roles/manifest.json").read_text(encoding="utf-8"))
         errors.extend(role_table_issues(manifest, (root / ".agents/project.template.md").read_text(encoding="utf-8"), "profile"))
         errors.extend(role_table_issues(manifest, (root / "README.md").read_text(encoding="utf-8"), "readme"))

@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from sync_roles import ROOT, render, synchronize  # noqa: E402
-from validate_materials import (explicit_dependencies, graph_issues, legacy_issues,
+from validate_materials import (explicit_dependencies, graph_issues, legacy_issues, validate,
                                 role_table_issues, config_example_issues, skill_layout_issues)  # noqa: E402
 
 
@@ -213,8 +213,23 @@ class MaterialTests(unittest.TestCase):
     def test_repository_skill_layout(self):
         self.assertEqual(skill_layout_issues(ROOT), [])
 
+    def test_linked_adapter_is_rejected_before_reading_it(self):
+        for client in (".kilo", ".kimi-code", ".codex"):
+            with self.subTest(client=client), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                target = root / "outside.md"
+                target.write_bytes(b"\xff")
+                adapter = root / client / "runtime.md"
+                adapter.parent.mkdir()
+                try:
+                    adapter.symlink_to(target)
+                except OSError as error:
+                    self.skipTest(f"Cannot create symlinks: {error}")
+                self.assertTrue(any("symlink" in issue and client in issue for issue in validate(root)))
+
     def test_alternate_flat_and_nested_skill_catalogs(self):
         for relative in (".kimi-code/skills/duplicate/SKILL.md",
+                         ".claude/skills/duplicate/SKILL.md",
                          ".kilo/skills/duplicate/SKILL.md",
                          ".kilocode/skill/duplicate/SKILL.md",
                          ".agents/skills/flat.md",
@@ -235,6 +250,7 @@ class MaterialTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             for name in (".kimi-code/mcp.json", "kilo.jsonc", ".kilo/kilo.json",
+                         ".kilocodemodes", ".kilo/mcp.json", ".kilocode/mcp.json",
                          ".kilocode/opencode.jsonc", "opencode.json"):
                 with self.subTest(config=name):
                     config = root / name
