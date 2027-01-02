@@ -1849,7 +1849,7 @@ Keep only for `unreal-mcp`. Requires independently active `unreal_core.md + unre
 - Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
 - Active rule/skill: `unreal_mcp.md + unreal-mcp`
 - Server identity: `<official Unreal MCP, engine/plugin build, approved loopback endpoint and expected project and instance>`
-- Client: `<actual Codex, Kimi Code or Kilo Code host, connection scope, exposed capabilities and constraints>`
+- Client: `<MCP client host, connection scope, exposed capabilities and constraints>`
 - Tool policy: `<allowed toolsets and effects, Python policy, save boundaries, live or isolated session and writer coordination>`
 - Completion: `<progress, deadline, cancellation, recovery checks and task-owned process policy>`
 
