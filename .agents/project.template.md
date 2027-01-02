@@ -68,9 +68,10 @@ If the project type, stack, or intended active profiles cannot be determined wit
 
 ## Agent Runtime Profiles
 
-- Supported clients: <codex / kimi-code / both; explicit selection>.
+- Supported clients: <explicit nonempty subset of codex, kimi-code, kilo>. The legacy value `both` still means only `codex` and `kimi-code`. Select `kilo` explicitly.
 - Codex (if supported): `.codex/runtime.md`; verified version/interface and execution workspace: <value / unverified>; configured primary model/effort: <value / unverified>.
 - Kimi Code (if supported): `.kimi-code/runtime.md`; verified new Kimi Code runtime version/interface, client host and execution workspace: <value / unverified>; environment mode: <direct/local-to-workspace / Kimi remote binding with verified environment ID>; configured primary model/thinking: <value / unverified>; effective instruction/role/skill discovery and safe editor read/save behavior: <verified details / unverified>. Kimi remote bindings do not discover role files on the remote target; require verified matching client-side definitions before delegation. No implicit installation or setting changes.
+- Kilo Code (if supported) uses `.kilo/runtime.md`. Record <verified version, CLI or VS Code, extension host, workspace root, primary provider/model and variant, effective instruction and skill sources, tool schema, permissions and save behavior / unverified>.
 - Select the actual executing runtime from trusted current session/tool evidence. These entries are project policy, not client configuration. Directory presence, a model name or an IDE extension alone does not establish the active client. Missing or unknown runtime capabilities block affected client-specific operations; report gaps without substituting clients or weakening gates.
 - For migration, see README: never combine this profile with `CODEX_PROJECT.md`; legacy-only or dual profiles require an explicit migration before normal affected work.
 
@@ -86,30 +87,31 @@ Keep only when the target project enables delegation for one or more authorized 
 - Selected roles: <explicit stable role identifiers from the table / none>. A role is selected once, with a binding for each explicitly delegated client. Do not infer selection from installed files; no built-in substitute.
 - Model availability: confirm the selected client, actual role identity, model and effort/thinking contract against the executing runtime/account. Do not claim equivalent cross-vendor reasoning levels or silently substitute.
 - Kimi Code model policy (when delegated): <explicit pool aliases per role or explicit configured pool default / inherit-caller without a pool>; record actual verified thinking configuration. With a multi-entry pool use verified role aliases, or an explicitly selected verified default; with a single-entry pool omit model and verify its pinned default; without a pool omit model and verify the explicitly accepted inherited model/thinking. Recheck effective model and effort at each dispatch, including runtime configuration changes. See the runtime adapter for effort precedence and blocking conditions. There is no per-dispatch effort override in the documented Agent tool. Unresolved mandatory role bindings block affected work.
+- Kilo Code model policy (when delegated) records <approved provider/model and variant for each stable ID or explicitly verified inheritance, including verified absence of a variant>. Record local-only or other routing constraints and evidence for the effective child binding. Check overrides before dispatch and on return. The generated definitions do not select a provider or copy another client's reasoning effort. Use `task` with the exact selected ID as `subagent_type` and omit `task_id`.
 - Fresh thread policy: EVERY delegated assignment uses a new no-history context through the verified runtime adapter; no resume, follow-up assignment or reuse.
 - Subagent handoff persistence: <in-session-only / local-ephemeral> (default `in-session-only`; explicitly selected `local-ephemeral` requires publication by each assigned subagent within the narrow authorized implementation workflow in `request_routing.md`).
 - Handoff root when authorized: `.agent-handoffs/` (safe initialized target-project directory, excluded in its `.gitignore`, no tracked reports or automatic commits; setup verified when explicitly enabled).
 
-| Stable role ID | Codex definition | Codex model / effort | Kimi Code definition | Kimi Code model binding / thinking |
-| --- | --- | --- | --- | --- |
-| architect_stability | .codex/agents/architect_stability.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/architect-stability.md | <verified binding / effort> |
-| architect_evolution | .codex/agents/architect_evolution.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/architect-evolution.md | <verified binding / effort> |
-| database_architect | .codex/agents/database_architect.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/database-architect.md | <verified binding / effort> |
-| code_explorer | .codex/agents/code_explorer.toml | gpt-6-luna / high | .kimi-code/agents/code-explorer.md | <verified binding / effort> |
-| docs_researcher | .codex/agents/docs_researcher.toml | gpt-6-luna / high | .kimi-code/agents/docs-researcher.md | <verified binding / effort> |
-| complex_implementer | .codex/agents/complex_implementer.toml | gpt-6.2-sol / high | .kimi-code/agents/complex-implementer.md | <verified binding / effort> |
-| simple_implementer | .codex/agents/simple_implementer.toml | gpt-6-luna / high | .kimi-code/agents/simple-implementer.md | <verified binding / effort> |
-| test_engineer | .codex/agents/test_engineer.toml | gpt-6.2-sol / high | .kimi-code/agents/test-engineer.md | <verified binding / effort> |
-| code_reviewer | .codex/agents/code_reviewer.toml | gpt-6.2-sol / high | .kimi-code/agents/code-reviewer.md | <verified binding / effort> |
-| deep_debugger | .codex/agents/deep_debugger.toml | gpt-6.2-astra / xhigh | .kimi-code/agents/deep-debugger.md | <verified binding / effort> |
-| reference_analyst | .codex/agents/reference_analyst.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/reference-analyst.md | <verified binding / effort> |
-| modeler_3d | .codex/agents/modeler_3d.toml | gpt-6.2-sol / high | .kimi-code/agents/modeler-3d.md | <verified binding / effort> |
-| model_reviewer_3d | .codex/agents/model_reviewer_3d.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/model-reviewer-3d.md | <verified binding / effort> |
-| mechanical_reviewer | .codex/agents/mechanical_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/mechanical-reviewer.md | <verified binding / effort> |
-| eskd_reviewer | .codex/agents/eskd_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/eskd-reviewer.md | <verified binding / effort> |
-| gameplay_reviewer | .codex/agents/gameplay_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/gameplay-reviewer.md | <verified binding / effort> |
-| simulation_reviewer | .codex/agents/simulation_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/simulation-reviewer.md | <verified binding / effort> |
-| game_asset_integrator | .codex/agents/game_asset_integrator.toml | gpt-6.2-sol / high | .kimi-code/agents/game-asset-integrator.md | <verified binding / effort> |
+| Stable role ID | Codex definition | Codex model / effort | Kimi Code definition | Kimi Code model binding / thinking | Kilo Code definition | Kilo Code model binding / variant |
+| --- | --- | --- | --- | --- | --- | --- |
+| architect_stability | .codex/agents/architect_stability.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/architect-stability.md | <verified binding / effort> | .kilo/agents/architect_stability.md | <verified binding / variant> |
+| architect_evolution | .codex/agents/architect_evolution.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/architect-evolution.md | <verified binding / effort> | .kilo/agents/architect_evolution.md | <verified binding / variant> |
+| database_architect | .codex/agents/database_architect.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/database-architect.md | <verified binding / effort> | .kilo/agents/database_architect.md | <verified binding / variant> |
+| code_explorer | .codex/agents/code_explorer.toml | gpt-6-luna / high | .kimi-code/agents/code-explorer.md | <verified binding / effort> | .kilo/agents/code_explorer.md | <verified binding / variant> |
+| docs_researcher | .codex/agents/docs_researcher.toml | gpt-6-luna / high | .kimi-code/agents/docs-researcher.md | <verified binding / effort> | .kilo/agents/docs_researcher.md | <verified binding / variant> |
+| complex_implementer | .codex/agents/complex_implementer.toml | gpt-6.2-sol / high | .kimi-code/agents/complex-implementer.md | <verified binding / effort> | .kilo/agents/complex_implementer.md | <verified binding / variant> |
+| simple_implementer | .codex/agents/simple_implementer.toml | gpt-6-luna / high | .kimi-code/agents/simple-implementer.md | <verified binding / effort> | .kilo/agents/simple_implementer.md | <verified binding / variant> |
+| test_engineer | .codex/agents/test_engineer.toml | gpt-6.2-sol / high | .kimi-code/agents/test-engineer.md | <verified binding / effort> | .kilo/agents/test_engineer.md | <verified binding / variant> |
+| code_reviewer | .codex/agents/code_reviewer.toml | gpt-6.2-sol / high | .kimi-code/agents/code-reviewer.md | <verified binding / effort> | .kilo/agents/code_reviewer.md | <verified binding / variant> |
+| deep_debugger | .codex/agents/deep_debugger.toml | gpt-6.2-astra / xhigh | .kimi-code/agents/deep-debugger.md | <verified binding / effort> | .kilo/agents/deep_debugger.md | <verified binding / variant> |
+| reference_analyst | .codex/agents/reference_analyst.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/reference-analyst.md | <verified binding / effort> | .kilo/agents/reference_analyst.md | <verified binding / variant> |
+| modeler_3d | .codex/agents/modeler_3d.toml | gpt-6.2-sol / high | .kimi-code/agents/modeler-3d.md | <verified binding / effort> | .kilo/agents/modeler_3d.md | <verified binding / variant> |
+| model_reviewer_3d | .codex/agents/model_reviewer_3d.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/model-reviewer-3d.md | <verified binding / effort> | .kilo/agents/model_reviewer_3d.md | <verified binding / variant> |
+| mechanical_reviewer | .codex/agents/mechanical_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/mechanical-reviewer.md | <verified binding / effort> | .kilo/agents/mechanical_reviewer.md | <verified binding / variant> |
+| eskd_reviewer | .codex/agents/eskd_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/eskd-reviewer.md | <verified binding / effort> | .kilo/agents/eskd_reviewer.md | <verified binding / variant> |
+| gameplay_reviewer | .codex/agents/gameplay_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/gameplay-reviewer.md | <verified binding / effort> | .kilo/agents/gameplay_reviewer.md | <verified binding / variant> |
+| simulation_reviewer | .codex/agents/simulation_reviewer.toml | gpt-6.2-sol / xhigh | .kimi-code/agents/simulation-reviewer.md | <verified binding / effort> | .kilo/agents/simulation_reviewer.md | <verified binding / variant> |
+| game_asset_integrator | .codex/agents/game_asset_integrator.toml | gpt-6.2-sol / high | .kimi-code/agents/game-asset-integrator.md | <verified binding / effort> | .kilo/agents/game_asset_integrator.md | <verified binding / variant> |
 
 Remove unused role rows and bindings for clients not explicitly in Delegated clients; retain a verified binding for each selected role in every client where delegation is enabled. Runtime adapter limitations are blockers, not permission to change selection.
 
@@ -1633,7 +1635,7 @@ Keep only when the official Unity CLI is active. This profile does not apply to 
 - Live Editor status discovery: `<unity status --format json / project-specific / none>`
 - Editor/Pipeline command discovery: `<unity list --format json / project-specific / none>`
 - Interactive Editor execution: `<official Unity MCP preferred / unity command / project-specific / none>`
-- MCP client/scope: `<Codex project-local / Kimi Code project-local / global / preconfigured / none>`
+- MCP client/scope: `<Codex project-local / Kimi Code project-local / Kilo Code project-local / global / preconfigured / none>`
 - Open-Editor test execution: `<discovered run_tests + test_status via MCP/Pipeline / project-specific / none>`
 - Batch/CI test execution: `<unity test / project-specific / none>`
 - Project CLI configuration: `<ProjectSettings/UnityCliConfig.json / none>`
@@ -1847,7 +1849,7 @@ Keep only for `unreal-mcp`. Requires independently active `unreal_core.md + unre
 - Unreal Engine version: `<5.9.x, exact patch as in Unreal Engine Core>`
 - Active rule/skill: `unreal_mcp.md + unreal-mcp`
 - Server identity: `<official Unreal MCP, engine/plugin build, approved loopback endpoint and expected project and instance>`
-- Client: `<actual Codex or Kimi Code host, connection scope, exposed capabilities and constraints>`
+- Client: `<MCP client host, connection scope, exposed capabilities and constraints>`
 - Tool policy: `<allowed toolsets and effects, Python policy, save boundaries, live or isolated session and writer coordination>`
 - Completion: `<progress, deadline, cancellation, recovery checks and task-owned process policy>`
 
@@ -2137,7 +2139,7 @@ Keep only when the official Blender Lab MCP is active. This profile does not app
 - Blender MCP target (optional): `<match active Blender Core / independently identified 5.2.x LTS or 5.3.x inspection target>`
 - Priority verified baseline: `<1.0.3 + Blender 5.2.2 LTS for 5.2 / actual verified project combination / none>`
 - MCP server source/install scope: `<project-local ignored runtime / user-local / managed tool / project-specific / none>`
-- MCP client/scope: `<Codex project-local / Kimi Code project-local / global / preconfigured / none>`
+- MCP client/scope: `<Codex project-local / Kimi Code project-local / Kilo Code project-local / global / preconfigured / none>`
 - MCP transport: `<stdio / project-specific / none>`
 - Blender add-on host/port source: `<localhost:9876 / local config / project-specific / none>`
 - Bridge network policy: `<loopback-only / project-specific / none>`

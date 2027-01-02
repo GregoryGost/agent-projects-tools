@@ -131,6 +131,7 @@ class DelegatedReview(unittest.TestCase):
             with self.subTest(role=role):
                 self.assertEqual(roles[role]["codex"]["disable_request_permissions_tool"],
                                  role in REVIEWERS)
+                self.assertEqual(roles[role]["kilo"]["read_only"], role in REVIEWERS)
                 source = read(f".agents/roles/{role}.md")
                 for required in ("request_routing.md", "subagent_coordination.md",
                                  "task_scope_id", "assignment_id", "in-session-only",
@@ -166,7 +167,7 @@ class DelegatedReview(unittest.TestCase):
                        "even with one slot", "Never decide by vote", "invalidate affected results",
                        "Stop on a clean round", "unreviewed changes"):
             self.assertIn(phrase, policy)
-        for path in (".codex/runtime.md", ".kimi-code/runtime.md"):
+        for path in (".codex/runtime.md", ".kimi-code/runtime.md", ".kilo/runtime.md"):
             self.assertIn("isolated control builds", read(path))
             self.assertIn("Exclude prior conclusions", read(path))
 

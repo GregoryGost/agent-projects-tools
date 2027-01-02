@@ -11,6 +11,9 @@
       },
       "kimi": {
         "name": "architect-evolution"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -23,6 +26,9 @@
       },
       "kimi": {
         "name": "architect-stability"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -35,6 +41,9 @@
       },
       "kimi": {
         "name": "code-explorer"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -47,6 +56,9 @@
       },
       "kimi": {
         "name": "code-reviewer"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -59,6 +71,9 @@
       },
       "kimi": {
         "name": "complex-implementer"
+      },
+      "kilo": {
+        "read_only": false
       }
     },
     {
@@ -71,6 +86,9 @@
       },
       "kimi": {
         "name": "database-architect"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -83,6 +101,9 @@
       },
       "kimi": {
         "name": "deep-debugger"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -95,6 +116,9 @@
       },
       "kimi": {
         "name": "docs-researcher"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -107,6 +131,9 @@
       },
       "kimi": {
         "name": "eskd-reviewer"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -119,6 +146,9 @@
       },
       "kimi": {
         "name": "game-asset-integrator"
+      },
+      "kilo": {
+        "read_only": false
       }
     },
     {
@@ -131,6 +161,9 @@
       },
       "kimi": {
         "name": "gameplay-reviewer"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -143,6 +176,9 @@
       },
       "kimi": {
         "name": "mechanical-reviewer"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -155,6 +191,9 @@
       },
       "kimi": {
         "name": "model-reviewer-3d"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -167,6 +206,9 @@
       },
       "kimi": {
         "name": "modeler-3d"
+      },
+      "kilo": {
+        "read_only": false
       }
     },
     {
@@ -179,6 +221,9 @@
       },
       "kimi": {
         "name": "reference-analyst"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -191,6 +236,9 @@
       },
       "kimi": {
         "name": "simple-implementer"
+      },
+      "kilo": {
+        "read_only": false
       }
     },
     {
@@ -203,6 +251,9 @@
       },
       "kimi": {
         "name": "simulation-reviewer"
+      },
+      "kilo": {
+        "read_only": true
       }
     },
     {
@@ -215,6 +266,9 @@
       },
       "kimi": {
         "name": "test-engineer"
+      },
+      "kilo": {
+        "read_only": false
       }
     }
   ]
